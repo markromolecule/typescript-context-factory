@@ -1,1 +1,9 @@
-This is my personal TypeScript context factory.
+---
+title: TypeScript Context Factory
+type: index
+tags: [context-engineering, index]
+---
+
+# Context Factory
+
+This repository
