@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://context-factory.local/schemas/typescript-rule.schema.json",
+  "title": "Context Factory TypeScript rule frontmatter",
+  "type": "object",
+  "required": [
+    "name",
+    "description",
+    "scope",
+    "appliesTo",
+    "layers",
+    "alwaysApply"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appliesTo": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "alwaysApply": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

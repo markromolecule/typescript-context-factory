@@ -1,4 +1,9 @@
-export type DocumentKind = "principle" | "global-rule" | "agent" | "index";
+export type DocumentKind =
+  | "principle"
+  | "global-rule"
+  | "typescript-rule"
+  | "agent"
+  | "index";
 
 export interface SchemaFinding {
   instancePath: string;

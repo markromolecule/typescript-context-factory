@@ -37,6 +37,29 @@ async function listMarkdownFiles(dirPath: string): Promise<string[]> {
     .sort();
 }
 
+async function listMarkdownFilesRecursive(dirPath: string): Promise<string[]> {
+  if (!(await pathExists(dirPath))) {
+    return [];
+  }
+  const entries = await readdir(dirPath, { withFileTypes: true });
+  const files: string[] = [];
+
+  for (const entry of entries) {
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await listMarkdownFilesRecursive(fullPath)));
+    } else if (
+      entry.isFile() &&
+      entry.name.endsWith(".md") &&
+      entry.name !== "README.md"
+    ) {
+      files.push(fullPath);
+    }
+  }
+
+  return files.sort();
+}
+
 async function listAgentSpecFiles(agentsDir: string): Promise<string[]> {
   if (!(await pathExists(agentsDir))) {
     return [];
@@ -98,6 +121,12 @@ export async function validateContextRepository(
     {
       kind: "global-rule",
       files: await listMarkdownFiles(path.resolve(rootDir, ".rules/global")),
+    },
+    {
+      kind: "typescript-rule",
+      files: await listMarkdownFilesRecursive(
+        path.resolve(rootDir, ".rules/typescript"),
+      ),
     },
     {
       kind: "agent",

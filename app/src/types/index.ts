@@ -7,7 +7,12 @@ export type {
   PrincipleStatus,
   PrincipleType,
 } from "./principle.js";
-export type { GlobalRuleDocument, GlobalRuleFrontmatter } from "./rule.js";
+export type {
+  GlobalRuleDocument,
+  GlobalRuleFrontmatter,
+  TypeScriptRuleDocument,
+  TypeScriptRuleFrontmatter,
+} from "./rule.js";
 export type {
   DocumentKind,
   DocumentValidationResult,

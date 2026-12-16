@@ -13,6 +13,7 @@ const addFormats = addFormatsModule.default ?? addFormatsModule;
 export const SCHEMA_FILES: Record<DocumentKind, string> = {
   principle: "schemas/principles.schema.json",
   "global-rule": "schemas/global-rule.schema.json",
+  "typescript-rule": "schemas/typescript-rule.schema.json",
   agent: "schemas/agent.schema.json",
   index: "schemas/index.schema.json",
 };
