@@ -4,6 +4,12 @@ description: Enforce strict type safety, exhaustiveness checking, branded identi
 scope: TypeScript files, type definitions, generic utilities, and type guards.
 appliesTo: ["**/*.ts", "**/*.tsx"]
 layers: ["common", "services", "models", "controllers"]
+principles:
+  [
+    ".principles/open-closed.md",
+    ".principles/liskov-substitution.md",
+    ".principles/kiss.md",
+  ]
 alwaysApply: true
 ---
 
@@ -40,3 +46,9 @@ alwaysApply: true
 - Use generics only when a function or component operates uniformly over multiple types while preserving relationship between inputs and outputs.
 - Avoid overly speculative or deeply recursive type acrobatics that degrade `tsc` compiler performance and obscure IDE error messages.
 - Always provide sensible default type parameters where applicable (`<T = unknown>`).
+
+## Governing Principles
+
+- [Open/Closed Principle](../../../.principles/open-closed.md) — Model closed domain states with discriminated unions and `assertNever` exhaustiveness checks so new variants safely enforce updates at compile time.
+- [Liskov Substitution Principle](../../../.principles/liskov-substitution.md) — Preserve behavioral and type-contract soundness by prohibiting `any`, unsafe `as Type` casts, and silent type suppressions.
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Keep generics focused on real uniform type relationships and ban speculative, deeply recursive type acrobatics.

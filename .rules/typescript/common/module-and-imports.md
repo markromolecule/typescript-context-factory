@@ -4,6 +4,12 @@ description: Standardize module boundary imports, enforce verbatim type imports,
 scope: TypeScript source files, import statements, module declarations, and build boundaries.
 appliesTo: ["**/*.ts", "**/*.tsx"]
 layers: ["common", "services", "modules", "build"]
+principles:
+  [
+    ".principles/law-of-demeter-tell-dont-ask.md",
+    ".principles/interface-segregation.md",
+    ".principles/dependency-inversion.md",
+  ]
 alwaysApply: true
 ---
 
@@ -29,3 +35,9 @@ alwaysApply: true
 
 - Avoid monolithic aggregate `index.ts` barrel files that re-export an entire repository or massive component hierarchies. Monolithic barrel files degrade IDE performance, slow down `tsc` type checking, and defeat bundler tree-shaking.
 - Keep barrel files focused to public module boundaries only.
+
+## Governing Principles
+
+- [Law of Demeter and Tell, Don't Ask](../../../.principles/law-of-demeter-tell-dont-ask.md) — Restrict cross-module imports to explicit public API entry points rather than reaching into internal sub-paths.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Keep barrel files narrow and scoped to public module boundaries instead of monolithic aggregate re-exports that couple unrelated consumers.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Break circular dependencies by extracting shared foundational contracts into lower-level modules.

@@ -4,12 +4,26 @@ title: Dependency Inversion Principle
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/api/controllers-and-routes.md",
+    ".rules/typescript/api/data-access-via-api.md",
+    ".rules/typescript/api/module-architecture.md",
+    ".rules/typescript/api/service-layer.md",
+    ".rules/typescript/api/testing.md",
+    ".rules/typescript/common/error-handling.md",
+    ".rules/typescript/common/module-and-imports.md",
+    ".rules/typescript/database/data-access-via-db.md",
+    ".rules/typescript/database/testing-data-access-layer.md",
+    ".rules/typescript/hooks/mutation-hooks.md",
+    ".rules/typescript/hooks/query-hooks.md",
+    ".rules/typescript/ui/code-organization.md",
+  ]
 supersedes: []
 sources: []
 tags: [solid, dip, dependency-inversion, architecture, principles]
@@ -62,3 +76,16 @@ graph TD
 4. **Pragmatic Persistence Boundaries:** Port and adapter abstractions are required when crossing real architectural boundaries (e.g. payment SDKs, multi-backend persistence, or isolated domain testing). For direct policy-free reads where no domain rules or runtime variations exist, simple direct data access functions are accepted without creating artificial port contracts.
 
 ## Cross-References
+
+- [Backend Module Architecture](../.rules/typescript/api/module-architecture.md)
+- [Controllers and Routes](../.rules/typescript/api/controllers-and-routes.md)
+- [Service Layer](../.rules/typescript/api/service-layer.md)
+- [Data Access via API](../.rules/typescript/api/data-access-via-api.md)
+- [Backend Testing](../.rules/typescript/api/testing.md)
+- [Error Handling and Result Types](../.rules/typescript/common/error-handling.md)
+- [Module Resolution and Import Discipline](../.rules/typescript/common/module-and-imports.md)
+- [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)
+- [Testing Data Access](../.rules/typescript/database/testing-data-access-layer.md)
+- [Query Hooks](../.rules/typescript/hooks/query-hooks.md)
+- [Mutation Hooks](../.rules/typescript/hooks/mutation-hooks.md)
+- [Frontend Code Organization](../.rules/typescript/ui/code-organization.md)

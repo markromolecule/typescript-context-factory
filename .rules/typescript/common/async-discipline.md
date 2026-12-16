@@ -4,6 +4,7 @@ description: Prevent floating promises, eliminate async waterfalls, enforce Abor
 scope: Asynchronous functions, event listeners, promises, background tasks, concurrency pools, and stream processing.
 appliesTo: ["**/*.ts", "**/*.tsx"]
 layers: ["common", "services", "controllers", "data"]
+principles: [".principles/kiss.md", ".principles/single-responsibility.md"]
 alwaysApply: true
 ---
 
@@ -41,3 +42,8 @@ alwaysApply: true
 ## Verification
 
 Test promise rejection handling, AbortSignal cancellation behavior on client disconnect, concurrency pool limits under load, and transaction rollback on error.
+
+## Governing Principles
+
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Prefer clear, deterministic async flows (`Promise.all`, bounded concurrency pools, explicit cancellation) over hidden background work or convoluted orchestration.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep external network I/O and heavy CPU work outside open database transactions so persistence boundaries stay short and focused.

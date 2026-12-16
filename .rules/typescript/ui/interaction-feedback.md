@@ -5,6 +5,11 @@ scope: Loading, empty, success, error, optimistic, disabled, and retry states in
 appliesTo:
   ["**/src/**/components/**/*.tsx", "**/src/**/ui/**/*.tsx", "**/app/**/*.tsx"]
 layers: ["ui", "components"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/kiss.md",
+  ]
 alwaysApply: false
 ---
 
@@ -22,3 +27,8 @@ alwaysApply: false
 - Disabled controls must remain understandable; when the reason is not obvious, expose it in nearby text rather than only a tooltip.
 
 Verify slow, offline, timeout, partial, retry, background-refresh, duplicate-action, reduced-motion, and assistive-technology announcement behavior.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep loading, empty, success, and error feedback local to the initiating control or content while reserving global toasts for cross-page outcomes.
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Provide direct, proportionate states (inline feedback, concise progress indicators, undo for reversible actions) without flashing loaders or heavy confirmation flows.

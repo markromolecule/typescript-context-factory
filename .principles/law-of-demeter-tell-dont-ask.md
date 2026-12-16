@@ -4,12 +4,22 @@ title: Law of Demeter and Tell, Don't Ask
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code, typescript]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-10-10
 lastVerified: 2026-10-10
 reviewAfter: 2027-04-10
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/api/dto-and-serialization.md",
+    ".rules/typescript/api/module-architecture.md",
+    ".rules/typescript/api/service-layer.md",
+    ".rules/typescript/common/module-and-imports.md",
+    ".rules/typescript/common/pragmatic-design.md",
+    ".rules/typescript/common/project-structure.md",
+    ".rules/typescript/common/runtime-validation.md",
+    ".rules/typescript/database/data-access-via-db.md",
+  ]
 supersedes: []
 sources: []
 tags:
@@ -113,3 +123,12 @@ export function mapUserDtoToResponse(dto: CreateUserDto): { email: string } {
 - **Pure Functional Pipelines:** Chaining array methods or pure functional pipes on transparent data structures.
 
 ## Cross-References
+
+- [Backend Module Architecture](../.rules/typescript/api/module-architecture.md)
+- [Service Layer](../.rules/typescript/api/service-layer.md)
+- [DTO and Serialization](../.rules/typescript/api/dto-and-serialization.md)
+- [Pragmatic Design Principles](../.rules/typescript/common/pragmatic-design.md)
+- [Module Resolution and Import Discipline](../.rules/typescript/common/module-and-imports.md)
+- [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
+- [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
+- [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)

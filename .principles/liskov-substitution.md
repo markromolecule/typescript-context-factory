@@ -4,12 +4,18 @@ title: Liskov Substitution Principle
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/api/testing.md",
+    ".rules/typescript/common/error-handling.md",
+    ".rules/typescript/common/type-safety.md",
+    ".rules/typescript/database/testing-data-access-layer.md",
+  ]
 supersedes: []
 sources: []
 tags: [solid, lsp, liskov-substitution, architecture, principles]
@@ -47,3 +53,9 @@ When implementing an interface or extending a base class:
 3. **Avoid Subtype Type-Checking (`instanceof` branching):** If calling code must check `if (service instanceof SpecializedService)` to handle specific behaviors, polymorphism is broken and LSP is violated.
 
 ## Cross-References
+
+- [Backend Testing](../.rules/typescript/api/testing.md)
+- [Error Handling and Result Types](../.rules/typescript/common/error-handling.md)
+- [Type Safety](../.rules/typescript/common/type-safety.md)
+- [Testing Data Access](../.rules/typescript/database/testing-data-access-layer.md)
+- [Interface Segregation Principle](./interface-segregation.md)

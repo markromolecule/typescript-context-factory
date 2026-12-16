@@ -4,6 +4,13 @@ description: Organize backend capabilities as operation-first modules with expli
 scope: Backend modules, DTOs, routes, controllers, services, data access, and their tests.
 appliesTo: ["src/modules/**/*.ts", "src/features/**/*.ts"]
 layers: ["controllers", "services", "data"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/dependency-inversion.md",
+    ".principles/law-of-demeter-tell-dont-ask.md",
+    ".principles/kiss.md",
+  ]
 alwaysApply: true
 ---
 
@@ -87,3 +94,10 @@ Use `testing.md` for operation-boundary test ownership and `testing-data-access-
 ## Verification
 
 Unit-test services with fake data dependencies, test controllers for validation and response mapping, test data behavior at its real boundary, and add a route integration test for authentication, authorization, and middleware composition.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Partition routes, controllers, services, data access, and DTOs by actor and boundary without creating empty placeholder layers.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Maintain strict downward dependency direction (`routes → controllers → services → data`) and isolate cross-module dependencies behind public contracts.
+- [Law of Demeter and Tell, Don't Ask](../../../.principles/law-of-demeter-tell-dont-ask.md) — Consume other modules only through their public `index.ts` contract; prohibit deep or sideways imports into internal operations.
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Create only files that carry a real responsibility and preserve established layer conventions rather than adding ceremony.

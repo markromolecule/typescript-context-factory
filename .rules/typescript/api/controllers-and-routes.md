@@ -10,6 +10,12 @@ appliesTo:
     "pages/api/**/*.ts",
   ]
 layers: ["controllers"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/open-closed.md",
+    ".principles/dependency-inversion.md",
+  ]
 alwaysApply: true
 ---
 
@@ -34,3 +40,9 @@ alwaysApply: true
 ## Verification
 
 Test request validation, authorization, success mapping, expected domain errors, and unexpected-error delegation. Prefer handler tests for mapping and integration tests for middleware/routing composition.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep routes and controllers strictly focused on HTTP transport, boundary validation, auth gates, and response mapping while delegating business policy to services and persistence to data functions.
+- [Open/Closed Principle](../../../.principles/open-closed.md) — Extend route behavior through composable middleware rather than modifying core handler logic.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Keep policy-bearing operations behind service abstractions while allowing direct controller-to-data reads only for policy-free queries.

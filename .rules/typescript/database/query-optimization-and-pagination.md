@@ -5,6 +5,12 @@ scope: Repositories, query builders, pagination DTOs, multi-table joins, search 
 appliesTo:
   ["src/**/db/**/*.ts", "src/**/repositories/**/*.ts", "**/*.repository.ts"]
 layers: ["database", "data"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/interface-segregation.md",
+    ".principles/kiss.md",
+  ]
 alwaysApply: true
 ---
 
@@ -55,3 +61,9 @@ alwaysApply: true
 ## Verification
 
 Test cursor pagination forward and backward traversals, limit boundary capping (`limit=0`, `limit=101`), index seek efficiency via `EXPLAIN ANALYZE`, and empty result handling.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Separate schema/migration ownership (Prisma) from runtime querying (Kysely) and decouple list queries from facet or total count aggregations.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Project only required columns (`select([...])`) at public boundaries instead of using `selectAll()`.
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Prefer direct `limit + 1` cursor seeks and ESR-aligned indexes over complex offset scans or full-table `COUNT(*)` queries.

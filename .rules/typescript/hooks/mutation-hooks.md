@@ -10,6 +10,11 @@ appliesTo:
     "**/use*Mutation*.tsx",
   ]
 layers: ["hooks", "state"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/dependency-inversion.md",
+  ]
 alwaysApply: false
 ---
 
@@ -50,3 +55,8 @@ When implementing optimistic mutations, follow the strict 3-stage lifecycle prot
 ## Verification
 
 Test mutation success, expected error handling, snapshot rollback on server failure, narrow invalidation targeting, and concurrent mutation handling using mocked network adapters.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Restrict mutation hooks to cache coordination, optimistic snapshots, rollbacks, and lifecycle callbacks while keeping navigation in caller components and transport in adapters.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Delegate raw network calls to typed data adapters rather than embedding concrete transport clients directly inside hooks.

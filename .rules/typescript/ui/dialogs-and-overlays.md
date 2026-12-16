@@ -5,6 +5,12 @@ scope: Modal and non-modal dialogs, drawers, sheets, popovers, confirmations, an
 appliesTo:
   ["**/src/**/components/**/*.tsx", "**/src/**/ui/**/*.tsx", "**/app/**/*.tsx"]
 layers: ["ui", "components"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/open-closed.md",
+    ".principles/kiss.md",
+  ]
 alwaysApply: false
 ---
 
@@ -40,3 +46,9 @@ alwaysApply: false
 ## Verification
 
 Test open and close focus, tab containment, `Escape`, outside interaction, unsaved dismissal, long content, virtual-keyboard layout, mutation failure, success focus, nested-overlay prevention, reduced motion, and screen-reader naming.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Scope each modal dialog to one focused task without nesting overlays, moving long or multi-step flows to dedicated routes.
+- [Open/Closed Principle](../../../.principles/open-closed.md) — Compose dialog, sheet, and popover containers with `children` and slot props rather than overloading a single overlay with variant boolean flags.
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Prefer inline editing or immediate actions with undo over unnecessary confirmation dialogs and nested modal flows.

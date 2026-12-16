@@ -4,12 +4,23 @@ title: Interface Segregation Principle
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/api/data-access-via-api.md",
+    ".rules/typescript/api/dto-and-serialization.md",
+    ".rules/typescript/common/module-and-imports.md",
+    ".rules/typescript/database/data-access-via-db.md",
+    ".rules/typescript/database/query-optimization-and-pagination.md",
+    ".rules/typescript/hooks/custom-hooks.md",
+    ".rules/typescript/hooks/query-hooks.md",
+    ".rules/typescript/hooks/zustand-store.md",
+    ".rules/typescript/ui/code-organization.md",
+  ]
 supersedes: []
 sources: []
 tags: [solid, isp, interface-segregation, architecture, principles]
@@ -51,7 +62,12 @@ Instead of passing an entire 30-field `UserRecord` object into an avatar compone
 
 ## Cross-References
 
-- Rule Enforcement: [[rules/global/architecture-conformance|Architecture Conformance Rule]]
-- Code Quality: [[rules/global/code-quality|Code Quality Rule]]
-- UI Organization: [[rules/typescript/ui/code-organization|UI Code Organization]]
-- Refactoring Skill: [[skills/engineering/refactor/SKILL|Refactor Skill]]
+- [Data Access via API](../.rules/typescript/api/data-access-via-api.md)
+- [DTO and Serialization](../.rules/typescript/api/dto-and-serialization.md)
+- [Module Resolution and Import Discipline](../.rules/typescript/common/module-and-imports.md)
+- [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)
+- [Query Optimization and Pagination](../.rules/typescript/database/query-optimization-and-pagination.md)
+- [Custom Hooks](../.rules/typescript/hooks/custom-hooks.md)
+- [Query Hooks](../.rules/typescript/hooks/query-hooks.md)
+- [Zustand Stores](../.rules/typescript/hooks/zustand-store.md)
+- [Frontend Code Organization](../.rules/typescript/ui/code-organization.md)

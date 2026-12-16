@@ -35,7 +35,7 @@ Instead of relying on ad-hoc prompts or scattered guidelines, this factory treat
 
 ## Why Use This for TypeScript Projects?
 
-- **Encode architectural principles once** — Reuse canonical TypeScript guides in [`.rules/principles/`](.rules/principles/) (SOLID, KISS, Composition over Inheritance, Law of Demeter).
+- **Encode architectural principles once** — Reuse canonical TypeScript guides in [`.principles/`](.principles/) (SOLID, KISS, Composition over Inheritance, Law of Demeter).
 - **Standardize agent workflows** — Organize role-specific agents under [`.agents/`](.agents/) with dedicated `AGENT.md` metadata and `prompts/`.
 - **Catch drift automatically** — Validate Markdown frontmatter against `schemas/*.schema.json` using the TypeScript CLI in [`app/src/`](app/src/).
 - **Consistent formatting** — Format `.ts`, `.md`, and `.json` files with shared Prettier rules (`.prettierrc` + `.prettierignore`).
@@ -46,12 +46,13 @@ Instead of relying on ad-hoc prompts or scattered guidelines, this factory treat
 
 All Markdown context documents use YAML frontmatter validated against Draft 2020-12 JSON Schemas in [`schemas/`](schemas/):
 
-| Directory / Files           | Schema                                                               | Key Fields                                                                                                          |
-| --------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `.rules/principles/*.md`    | [`schemas/principles.schema.json`](schemas/principles.schema.json)   | `id`, `title`, `type`, `status`, `scope`, `owner`, `authority`, `created`, `lastVerified`, `reviewAfter`, `sources` |
-| `.rules/global/*.md`        | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json) | `name`, `description`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                                 |
-| `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)             | `name`, `title`, `role`, `description`, `aliases`, `skills`, `workflows`, `rules`                                   |
-| `README.md`, `**/README.md` | [`schemas/index.schema.json`](schemas/index.schema.json)             | `title`, `type: index`, `tags`                                                                                      |
+| Directory / Files           | Schema                                                                       | Key Fields                                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `.principles/*.md`          | [`schemas/principles.schema.json`](schemas/principles.schema.json)           | `id`, `title`, `type`, `status`, `scope`, `owner`, `authority`, `created`, `lastVerified`, `reviewAfter`, `sources` |
+| `.rules/global/*.md`        | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json)         | `name`, `description`, `scope`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                        |
+| `.rules/typescript/**/*.md` | [`schemas/typescript-rule.schema.json`](schemas/typescript-rule.schema.json) | `name`, `description`, `scope`, `appliesTo`, `layers`, `principles`, `alwaysApply`                                  |
+| `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `workflows`, `rules`                                   |
+| `README.md`, `**/README.md` | [`schemas/index.schema.json`](schemas/index.schema.json)                     | `title`, `type: index`, `tags`                                                                                      |
 
 ---
 

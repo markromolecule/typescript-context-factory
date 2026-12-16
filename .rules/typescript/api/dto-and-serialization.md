@@ -14,6 +14,12 @@ appliesTo:
     "src/features/**/*.controller.ts",
   ]
 layers: ["controllers", "services", "data"]
+principles:
+  [
+    ".principles/interface-segregation.md",
+    ".principles/single-responsibility.md",
+    ".principles/law-of-demeter-tell-dont-ask.md",
+  ]
 alwaysApply: true
 ---
 
@@ -31,3 +37,9 @@ alwaysApply: true
 - Reuse the same explicit output mapper for a single result and each item in a collection when their public contract is the same.
 
 Malformed input must not reach the service. Keep request parsing and validation rules in `runtime-validation.md`; keep controller error mapping in `controllers-and-routes.md` rather than repeating either policy here.
+
+## Governing Principles
+
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Whitelist only the fields each public response contract requires instead of exposing full internal or persistence records.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep transport request DTOs, domain values, persistence inputs, and serialized public outputs strictly separated by boundary.
+- [Law of Demeter and Tell, Don't Ask](../../../.principles/law-of-demeter-tell-dont-ask.md) — Apply the documented DTO and serialization mapper exception when projecting passive nested payloads while keeping domain models encapsulated.

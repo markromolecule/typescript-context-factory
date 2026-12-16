@@ -4,6 +4,12 @@ description: Implement typed, observable, and testable access to external or int
 scope: API clients, remote repositories, transport adapters, and response mapping.
 appliesTo: ["**/*.data.ts", "src/**/api/**/*.ts", "src/**/services/**/*.ts"]
 layers: ["data", "services"]
+principles:
+  [
+    ".principles/dependency-inversion.md",
+    ".principles/single-responsibility.md",
+    ".principles/interface-segregation.md",
+  ]
 alwaysApply: true
 ---
 
@@ -19,3 +25,9 @@ alwaysApply: true
 - Keep caching policy above the raw client unless the API contract requires transport caching.
 
 Name operations for domain intent (`getUser`, `searchUsers`) and keep endpoint details inside the adapter. Test request construction, mapping, cancellation, and each meaningful failure class with mocked transport boundaries.
+
+## Governing Principles
+
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Isolate external HTTP transport behind domain-intent adapter functions and accept `fetch`, clock, or client dependencies for testable boundaries.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Confine base URLs, authentication, timeouts, retries, and response decoding to the adapter while keeping business and caching policy above it.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Expose narrow, domain-intent operations (`getUser`, `searchUsers`) instead of leaking raw endpoint or transport surfaces to callers.

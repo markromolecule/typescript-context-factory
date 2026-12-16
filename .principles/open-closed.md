@@ -4,12 +4,20 @@ title: Open/Closed Principle
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/api/controllers-and-routes.md",
+    ".rules/typescript/common/pragmatic-design.md",
+    ".rules/typescript/common/type-safety.md",
+    ".rules/typescript/database/schema-db.md",
+    ".rules/typescript/ui/dialogs-and-overlays.md",
+    ".rules/typescript/ui/frontend.md",
+  ]
 supersedes: []
 sources: []
 tags: [solid, ocp, open-closed, architecture, principles]
@@ -47,7 +55,10 @@ Rather than heavy classical OOP inheritance hierarchies, modern TypeScript and R
 
 ## Cross-References
 
-- Rule Enforcement: [[rules/global/architecture-conformance|Architecture Conformance Rule]]
-- Code Quality: [[rules/global/code-quality|Code Quality Rule]]
-- Pragmatic Design: [[rules/typescript/common/pragmatic-design|Pragmatic Design Rule]]
-- Composition over Inheritance: [[knowledge/principles/composition-over-inheritance|Composition over Inheritance]]
+- [Controllers and Routes](../.rules/typescript/api/controllers-and-routes.md)
+- [Pragmatic Design Principles](../.rules/typescript/common/pragmatic-design.md)
+- [Type Safety](../.rules/typescript/common/type-safety.md)
+- [Prisma and Kysely Schema](../.rules/typescript/database/schema-db.md)
+- [Dialogs and Overlays](../.rules/typescript/ui/dialogs-and-overlays.md)
+- [Frontend Styling and Craftsmanship](../.rules/typescript/ui/frontend.md)
+- [Composition over Inheritance](./composition-over-inheritance.md)

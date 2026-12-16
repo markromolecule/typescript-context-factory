@@ -4,6 +4,12 @@ description: Mandate runtime validation at all I/O boundaries, infer TypeScript 
 scope: Request inputs, route handlers, API client responses, environment variables, webhooks, and local storage.
 appliesTo: ["**/*.ts", "**/*.tsx"]
 layers: ["controllers", "services", "io", "adapters"]
+principles:
+  [
+    ".principles/kiss.md",
+    ".principles/law-of-demeter-tell-dont-ask.md",
+    ".principles/single-responsibility.md",
+  ]
 alwaysApply: true
 ---
 
@@ -29,3 +35,9 @@ alwaysApply: true
 
 - Use schema transformations (`.transform()`, `.trim()`, `.toLowerCase()`, coercion) at the boundary layer so that domain models receive normalized, pristine data.
 - Parse query/header values with explicit accepted representations and bounds. Do not use generic Boolean coercion for textual flags: the string "false" is truthy. Test false, zero, empty, missing, repeated, and malformed input where applicable.
+
+## Governing Principles
+
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Derive TypeScript types directly from declarative runtime schemas as a single source of truth instead of maintaining parallel interfaces or custom validation engines.
+- [Law of Demeter and Tell, Don't Ask](../../../.principles/law-of-demeter-tell-dont-ask.md) — Apply the documented input-validation exception to traverse nested untrusted boundary payloads before handing normalized data to domain code.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Confine zero-trust parsing, sanitization, and error formatting to the I/O boundary so domain logic operates on pristine typed models.

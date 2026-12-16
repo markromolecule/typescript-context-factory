@@ -10,7 +10,7 @@ Draft 2020-12 JSON Schemas used by the TypeScript Context Factory to validate Ma
 
 | Schema                                                         | Validates                                     | Target Files                |
 | -------------------------------------------------------------- | --------------------------------------------- | --------------------------- |
-| [`principles.schema.json`](./principles.schema.json)           | Knowledge & engineering principle frontmatter | `.rules/principles/*.md`    |
+| [`principles.schema.json`](./principles.schema.json)           | Knowledge & engineering principle frontmatter | `.principles/*.md`          |
 | [`global-rule.schema.json`](./global-rule.schema.json)         | Global behavioral rule frontmatter            | `.rules/global/*.md`        |
 | [`typescript-rule.schema.json`](./typescript-rule.schema.json) | TypeScript engineering rule frontmatter       | `.rules/typescript/**/*.md` |
 | [`agent.schema.json`](./agent.schema.json)                     | Agent definition frontmatter                  | `.agents/*/AGENT.md`        |

@@ -10,6 +10,13 @@ appliesTo:
     "**/app/**/*.tsx",
   ]
 layers: ["ui", "components"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/dependency-inversion.md",
+    ".principles/composition-over-inheritance.md",
+    ".principles/interface-segregation.md",
+  ]
 alwaysApply: false
 ---
 
@@ -37,3 +44,10 @@ alwaysApply: false
 `routes/features → composed components → UI primitives`
 
 - Verify new imports respect this direction, no circular dependency is introduced, and the selected framework can tree-shake/server-render the module as intended.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep UI primitives free of feature data access and business policy while grouping code by cohesive route, feature, or shared ownership.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Enforce strict dependency direction (`routes/features → services/hooks → data adapters` and `composed components → UI primitives`) so shared modules never import feature internals.
+- [Composition over Inheritance](../../../.principles/composition-over-inheritance.md) — Build feature views by composing focused UI primitives and components rather than extending monolithic base components.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Keep component prop contracts and public `index.ts` exports narrow and client-driven.

@@ -4,6 +4,8 @@ description: Evolve Prisma schemas and migrations while generating accurate Kyse
 scope: schema.prisma, prisma.config.ts, migrations, generated DB types, and database package exports.
 appliesTo: ["prisma/**/*.prisma", "src/**/db/**/*.ts"]
 layers: ["database", "data"]
+principles:
+  [".principles/single-responsibility.md", ".principles/open-closed.md"]
 alwaysApply: false
 ---
 
@@ -19,3 +21,8 @@ alwaysApply: false
 - Review generated SQL before applying a migration and document data backfills and rollback limitations.
 
 After a schema change, run generation, typecheck all consumers, exercise the migration on disposable data, and update `.env.example` if configuration changed.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep schema definition and migration ownership in Prisma while isolating generated `prisma-kysely` runtime types inside the database package.
+- [Open/Closed Principle](../../../.principles/open-closed.md) — Favor additive, backward-compatible expand/migrate/contract migrations that evolve schemas safely without breaking running consumers.

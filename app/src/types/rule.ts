@@ -1,8 +1,9 @@
 export interface GlobalRuleFrontmatter {
   name: string;
   description: string;
+  scope: string;
   appliesTo: string[];
-  layers?: string[];
+  layers: string[];
   alwaysApply: boolean;
   tags?: string[];
 }
@@ -19,6 +20,7 @@ export interface TypeScriptRuleFrontmatter {
   scope: string;
   appliesTo: string[];
   layers: string[];
+  principles: string[];
   alwaysApply: boolean;
 }
 

@@ -4,12 +4,27 @@ title: Keep It Simple, Stupid (KISS)
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code, typescript]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-10-10
 lastVerified: 2026-10-10
 reviewAfter: 2027-04-10
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/api/module-architecture.md",
+    ".rules/typescript/api/service-layer.md",
+    ".rules/typescript/common/async-discipline.md",
+    ".rules/typescript/common/pragmatic-design.md",
+    ".rules/typescript/common/project-structure.md",
+    ".rules/typescript/common/runtime-validation.md",
+    ".rules/typescript/common/type-safety.md",
+    ".rules/typescript/database/query-optimization-and-pagination.md",
+    ".rules/typescript/hooks/zustand-store.md",
+    ".rules/typescript/ui/dialogs-and-overlays.md",
+    ".rules/typescript/ui/forms-and-validation.md",
+    ".rules/typescript/ui/frontend.md",
+    ".rules/typescript/ui/interaction-feedback.md",
+  ]
 supersedes: []
 sources: []
 tags: [kiss, principles, architecture, typescript, clean-code]
@@ -93,3 +108,17 @@ export function validateSignupInput(input: unknown): SignupInput {
 - **Strict Compliance & Security Isolation:** Hardened isolation barriers required by security standards that necessitate controlled multi-layer handoffs.
 
 ## Cross-References
+
+- [Backend Module Architecture](../.rules/typescript/api/module-architecture.md)
+- [Service Layer](../.rules/typescript/api/service-layer.md)
+- [Async and Concurrency Discipline](../.rules/typescript/common/async-discipline.md)
+- [Pragmatic Design Principles](../.rules/typescript/common/pragmatic-design.md)
+- [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
+- [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
+- [Type Safety](../.rules/typescript/common/type-safety.md)
+- [Query Optimization and Pagination](../.rules/typescript/database/query-optimization-and-pagination.md)
+- [Zustand Stores](../.rules/typescript/hooks/zustand-store.md)
+- [Dialogs and Overlays](../.rules/typescript/ui/dialogs-and-overlays.md)
+- [Forms and Validation](../.rules/typescript/ui/forms-and-validation.md)
+- [Frontend Styling and Craftsmanship](../.rules/typescript/ui/frontend.md)
+- [Interaction Feedback](../.rules/typescript/ui/interaction-feedback.md)

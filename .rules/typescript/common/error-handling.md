@@ -4,6 +4,12 @@ description: Standardize typed error representations, Result patterns for predic
 scope: Error types, exception boundaries, service responses, and catch blocks.
 appliesTo: ["**/*.ts", "**/*.tsx"]
 layers: ["common", "services", "controllers"]
+principles:
+  [
+    ".principles/liskov-substitution.md",
+    ".principles/composition-over-inheritance.md",
+    ".principles/dependency-inversion.md",
+  ]
 alwaysApply: true
 ---
 
@@ -25,3 +31,9 @@ alwaysApply: true
 
 - Ensure unhandled promise rejections are impossible by awaiting or returning promises within `try/catch` or piping through result monads.
 - When wrapping third-party SDK calls that reject promises, encapsulate them in an adapter function that maps SDK exceptions to predictable domain Results.
+
+## Governing Principles
+
+- [Liskov Substitution Principle](../../../.principles/liskov-substitution.md) — Keep error contracts predictable across implementations by returning consistent typed `Result` failures rather than throwing unexpected unchecked exceptions.
+- [Composition over Inheritance](../../../.principles/composition-over-inheritance.md) — Apply the documented language-primitive exception when custom domain fault classes extend `Error`, while preferring discriminated `Result` unions over deep exception hierarchies.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Translate third-party SDK exceptions inside boundary adapters so high-level domain services depend only on domain error types.

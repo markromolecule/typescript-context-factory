@@ -105,18 +105,88 @@ async function listIndexReadmes(rootDir: string): Promise<string[]> {
   return existing;
 }
 
+function extractStringList(data: unknown, key: string): string[] {
+  if (typeof data !== "object" || data === null) {
+    return [];
+  }
+  const entry = Object.entries(data).find(([entryKey]) => entryKey === key);
+  if (entry === undefined || !Array.isArray(entry[1])) {
+    return [];
+  }
+  return entry[1].filter((item): item is string => typeof item === "string");
+}
+
+function validatePrincipleRuleCrossReferences(
+  documents: DocumentValidationResult[],
+  principleAppliesTo: Map<string, Set<string>>,
+  rulePrinciples: Map<string, Set<string>>,
+): void {
+  const docsByPath = new Map(documents.map((doc) => [doc.filePath, doc]));
+
+  for (const [rulePath, principles] of rulePrinciples) {
+    const doc = docsByPath.get(rulePath);
+    if (doc === undefined) {
+      continue;
+    }
+
+    for (const principlePath of principles) {
+      const principleTargets = principleAppliesTo.get(principlePath);
+      if (principleTargets === undefined) {
+        doc.findings.push({
+          instancePath: "/principles",
+          message: `Referenced principle "${principlePath}" does not exist.`,
+        });
+        doc.valid = false;
+      } else if (!principleTargets.has(rulePath)) {
+        doc.findings.push({
+          instancePath: "/principles",
+          message: `Referenced principle "${principlePath}" does not list "${rulePath}" in appliesTo.`,
+        });
+        doc.valid = false;
+      }
+    }
+  }
+
+  for (const [principlePath, rulePaths] of principleAppliesTo) {
+    const doc = docsByPath.get(principlePath);
+    if (doc === undefined) {
+      continue;
+    }
+
+    for (const rulePath of rulePaths) {
+      if (!rulePath.startsWith(".rules/typescript/")) {
+        continue;
+      }
+      const referencedPrinciples = rulePrinciples.get(rulePath);
+      if (referencedPrinciples === undefined) {
+        doc.findings.push({
+          instancePath: "/appliesTo",
+          message: `Referenced rule "${rulePath}" does not exist.`,
+        });
+        doc.valid = false;
+      } else if (!referencedPrinciples.has(principlePath)) {
+        doc.findings.push({
+          instancePath: "/appliesTo",
+          message: `Referenced rule "${rulePath}" does not list "${principlePath}" in principles.`,
+        });
+        doc.valid = false;
+      }
+    }
+  }
+}
+
 export async function validateContextRepository(
   rootDir: string,
 ): Promise<ValidationSummary> {
   const registry = await loadSchemaRegistry(rootDir);
   const documents: DocumentValidationResult[] = [];
+  const principleAppliesTo = new Map<string, Set<string>>();
+  const rulePrinciples = new Map<string, Set<string>>();
 
   const targets: Array<{ kind: DocumentKind; files: string[] }> = [
     {
       kind: "principle",
-      files: await listMarkdownFiles(
-        path.resolve(rootDir, ".rules/principles"),
-      ),
+      files: await listMarkdownFiles(path.resolve(rootDir, ".principles")),
     },
     {
       kind: "global-rule",
@@ -176,6 +246,17 @@ export async function validateContextRepository(
         }
 
         const findings = validateAgainstSchema(validator, parsed.data);
+        if (kind === "principle") {
+          principleAppliesTo.set(
+            filePath,
+            new Set(extractStringList(parsed.data, "appliesTo")),
+          );
+        } else if (kind === "typescript-rule") {
+          rulePrinciples.set(
+            filePath,
+            new Set(extractStringList(parsed.data, "principles")),
+          );
+        }
         documents.push({
           filePath,
           kind,
@@ -196,6 +277,12 @@ export async function validateContextRepository(
       }
     }
   }
+
+  validatePrincipleRuleCrossReferences(
+    documents,
+    principleAppliesTo,
+    rulePrinciples,
+  );
 
   return {
     schemasLoaded: registry.schemasLoaded,

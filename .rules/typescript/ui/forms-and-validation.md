@@ -9,6 +9,11 @@ appliesTo:
     "**/app/**/*.tsx",
   ]
 layers: ["ui", "components"]
+principles:
+  [
+    ".principles/kiss.md",
+    ".principles/single-responsibility.md",
+  ]
 alwaysApply: false
 ---
 
@@ -43,3 +48,8 @@ alwaysApply: false
 ## Verification
 
 Test keyboard-only completion, mobile input behavior, autofill, valid submission, each meaningful validation class, server conflict errors, retry, duplicate-submit prevention, unsaved-change handling, and screen-reader error/status announcements.
+
+## Governing Principles
+
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Ask only for fields required for the current outcome, use progressive disclosure, and share one authoritative validation schema across client and server where practical.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep schema validation, form state management, and field-level error presentation distinct from transport submission and global notifications.

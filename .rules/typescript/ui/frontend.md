@@ -10,6 +10,11 @@ appliesTo:
     "**/app/**/*.css",
   ]
 layers: ["ui", "components"]
+principles:
+  [
+    ".principles/open-closed.md",
+    ".principles/kiss.md",
+  ]
 alwaysApply: false
 ---
 
@@ -108,3 +113,8 @@ This rule defines the core guidelines for frontend styling. It replaces generic 
 ### Reduced Motion
 
 - Wrap all animations in `@media (prefers-reduced-motion: reduce)` to disable or simplify motion for users who request it.
+
+## Governing Principles
+
+- [Open/Closed Principle](../../../.principles/open-closed.md) — Structure colors and themes across layered tokens (primitive → semantic → component) so dark mode and brand variations extend cleanly without rewriting component styles.
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Use disciplined typographic scales, 4px/8px spacing grids, and purposeful transitions instead of ad-hoc one-off styles or decorative animations.

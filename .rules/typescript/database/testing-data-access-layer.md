@@ -16,6 +16,11 @@ appliesTo:
     "tests/**/*.spec.ts",
   ]
 layers: ["database", "data"]
+principles:
+  [
+    ".principles/liskov-substitution.md",
+    ".principles/dependency-inversion.md",
+  ]
 alwaysApply: true
 ---
 
@@ -37,3 +42,8 @@ alwaysApply: true
 - Prevent unhandled outbound network access in the test environment.
 
 Keep fixtures typed and close to the adapter. Run the narrow test first, then the relevant suite. Never weaken assertions to accommodate nondeterminism; remove the nondeterminism.
+
+## Governing Principles
+
+- [Liskov Substitution Principle](../../../.principles/liskov-substitution.md) — Verify that database and API adapters uphold externally observable behavioral contracts (constraints, ordering, empty states, and error classes) under real migrations and boundary mocks.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Mock at the external network or isolated database boundary rather than patching internal functions under test.

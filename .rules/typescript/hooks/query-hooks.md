@@ -10,6 +10,12 @@ appliesTo:
     "**/use*Query*.tsx",
   ]
 layers: ["hooks", "state"]
+principles:
+  [
+    ".principles/dependency-inversion.md",
+    ".principles/single-responsibility.md",
+    ".principles/interface-segregation.md",
+  ]
 alwaysApply: false
 ---
 
@@ -25,3 +31,9 @@ alwaysApply: false
 - Avoid copying server state into Zustand/local component state.
 
 Test key stability, disabled behavior, success, mapped errors, cancellation where relevant, and cache behavior. For Next.js hydration, ensure server and client use identical keys and serializers.
+
+## Governing Principles
+
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Keep raw API and database access outside query hooks by injecting or importing typed data adapters.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Focus each query hook on a single resource or use case without mirroring authoritative server state into local component state.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Narrow cached server payloads with `select` or focused return contracts when consumers only need a slice of the response.

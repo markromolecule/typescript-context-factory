@@ -9,6 +9,7 @@
     "scope",
     "appliesTo",
     "layers",
+    "principles",
     "alwaysApply"
   ],
   "properties": {
@@ -36,6 +37,15 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "principles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^\\.principles/[a-z0-9]+(?:-[a-z0-9]+)*\\.md$"
       }
     },
     "alwaysApply": {

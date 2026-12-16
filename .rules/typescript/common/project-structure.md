@@ -4,6 +4,12 @@ description: Structure React, Next.js, Vite, and Astro applications using featur
 scope: Frontend application directories, feature modules, hooks organization, routes, and framework configuration.
 appliesTo: ["src/**/*.ts", "src/**/*.tsx", "app/**/*.ts", "app/**/*.tsx"]
 layers: ["ui", "common"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/law-of-demeter-tell-dont-ask.md",
+    ".principles/kiss.md",
+  ]
 alwaysApply: false
 ---
 
@@ -74,3 +80,9 @@ Within `hooks/` directories (both in `src/features/<feature>/hooks/` and `src/ho
 - Avoid pinning architecture rules to exact library versions. Follow the repository lockfile and migration plan. Verify route loading, server/client boundaries, and production builds after structural changes.
 - Each feature slice must export only through its `index.ts`; no deep imports from outside the feature are permitted.
 - Do not impose one framework's folder conventions (e.g. `app/`, `pages/`) on a project using a different framework.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Partition vertical feature slices and hooks by domain ownership and lifecycle responsibility (query, mutation, interaction, shared utility).
+- [Law of Demeter and Tell, Don't Ask](../../../.principles/law-of-demeter-tell-dont-ask.md) — Enforce each feature slice's `index.ts` export barrier so external consumers never reach into internal feature files.
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Start from the chosen framework's native directory conventions without imposing foreign structure or version-pinned ceremony.

@@ -4,12 +4,18 @@ title: Composition over Inheritance
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code, typescript]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-10-10
 lastVerified: 2026-10-10
 reviewAfter: 2027-04-10
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/common/error-handling.md",
+    ".rules/typescript/common/pragmatic-design.md",
+    ".rules/typescript/hooks/custom-hooks.md",
+    ".rules/typescript/ui/code-organization.md",
+  ]
 supersedes: []
 sources: []
 tags:
@@ -109,3 +115,9 @@ export async function updateUserEmail(
 - **High-Throughput Prototype Chains:** Extreme micro-optimizations where JavaScript engine hidden classes and prototype inheritance provide measurably superior execution characteristics in vetted hotspots.
 
 ## Cross-References
+
+- [Pragmatic Design Principles](../.rules/typescript/common/pragmatic-design.md)
+- [Error Handling and Result Types](../.rules/typescript/common/error-handling.md)
+- [Custom Hooks](../.rules/typescript/hooks/custom-hooks.md)
+- [Frontend Code Organization](../.rules/typescript/ui/code-organization.md)
+- [Open/Closed Principle](./open-closed.md)

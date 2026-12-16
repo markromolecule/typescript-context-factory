@@ -5,6 +5,12 @@ scope: Custom React hooks, state composition, callback memoization, lifecycle ef
 appliesTo:
   ["src/**/hooks/**/*.ts", "src/**/hooks/**/*.tsx", "**/use*.ts", "**/use*.tsx"]
 layers: ["hooks", "state"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/composition-over-inheritance.md",
+    ".principles/interface-segregation.md",
+  ]
 alwaysApply: false
 ---
 
@@ -37,3 +43,9 @@ alwaysApply: false
 ## Verification
 
 Test custom hook behavior using `@testing-library/react` (`renderHook`), verifying initial state, state transitions, stable callback references across re-renders, and proper cleanup on unmount.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Separate complex state, calculations, and lifecycle subscriptions from declarative JSX rendering, keeping each hook focused on a single domain concern.
+- [Composition over Inheritance](../../../.principles/composition-over-inheritance.md) — Compose multiple small, focused custom hooks rather than building monolithic god-hooks.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Return focused, referentially stable values and callbacks so consuming components only depend on and re-render for what they actually use.

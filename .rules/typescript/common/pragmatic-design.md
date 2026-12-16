@@ -4,6 +4,13 @@ description: "Enforce pragmatic TypeScript design: YAGNI, KISS, composition over
 scope: TypeScript and TSX files across applications, modules, and components.
 appliesTo: ["**/*.ts", "**/*.tsx"]
 layers: ["common", "services", "models", "controllers", "ui"]
+principles:
+  [
+    ".principles/kiss.md",
+    ".principles/composition-over-inheritance.md",
+    ".principles/law-of-demeter-tell-dont-ask.md",
+    ".principles/open-closed.md",
+  ]
 alwaysApply: true
 ---
 
@@ -157,3 +164,10 @@ export function mapUserDtoToResponse(dto: CreateUserDto): { email: string } {
 1. **Accepted Public Contracts & Boundaries:** Stable public APIs, multi-tenant scoping, authorization, and data integrity checks remain strictly binding.
 2. **Passive DTOs & Mappers:** Inspecting nested properties in passive DTOs, API responses, schema parsers, and serialization mappers is fully permitted.
 3. **Fluent Pipelines:** Method chaining on fluent builders, promises, RxJS observables, and array methods (`map().filter()`) does not violate Demeter.
+
+## Governing Principles
+
+- [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Choose the clearest, most direct implementation for present requirements over custom pipelines or premature indirection.
+- [Composition over Inheritance](../../../.principles/composition-over-inheritance.md) — Assemble focused collaborator functions and objects when real variation exists rather than building deep class inheritance hierarchies.
+- [Law of Demeter and Tell, Don't Ask](../../../.principles/law-of-demeter-tell-dont-ask.md) — Command domain state owners directly while explicitly permitting nested reads on passive DTOs, schema validators, mappers, and fluent pipelines.
+- [Open/Closed Principle](../../../.principles/open-closed.md) — Respect the pragmatic extension boundary: introduce polymorphic strategies only when actual variants or accepted contracts require extension.

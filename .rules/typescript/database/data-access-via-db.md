@@ -5,6 +5,13 @@ scope: Repositories, query functions, transactions, persistence mapping, query o
 appliesTo:
   ["src/**/db/**/*.ts", "src/**/repositories/**/*.ts", "**/*.repository.ts"]
 layers: ["database", "data"]
+principles:
+  [
+    ".principles/single-responsibility.md",
+    ".principles/dependency-inversion.md",
+    ".principles/interface-segregation.md",
+    ".principles/law-of-demeter-tell-dont-ask.md",
+  ]
 alwaysApply: true
 ---
 
@@ -21,3 +28,10 @@ alwaysApply: true
 - Do not put HTTP response logic or cross-domain orchestration in the data access layer.
 
 Test query behavior, empty results, constraints, transaction rollback, and soft-delete visibility against an isolated database when SQL semantics matter.
+
+## Governing Principles
+
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep the data-access layer focused on persistence and query mechanics, free of HTTP response logic or cross-domain orchestration.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Accept `Kysely<DB>` or transaction handles explicitly instead of hidden globals to support atomic composition and isolated testing.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Select explicit columns at public boundaries and prohibit `selectAll()` so callers never couple to unrelated table columns.
+- [Law of Demeter and Tell, Don't Ask](../../../.principles/law-of-demeter-tell-dont-ask.md) — Use Kysely's fluent query-builder chains (documented fluent-pipeline exception) while returning domain-oriented values instead of exposing raw persistence internals.

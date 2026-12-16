@@ -3,13 +3,24 @@
   "$id": "https://context-factory.local/schemas/global-rule.schema.json",
   "title": "Context Factory global rule frontmatter",
   "type": "object",
-  "required": ["name", "description", "appliesTo", "alwaysApply"],
+  "required": [
+    "name",
+    "description",
+    "scope",
+    "appliesTo",
+    "layers",
+    "alwaysApply"
+  ],
   "properties": {
     "name": {
       "type": "string",
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
     },
     "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
       "type": "string",
       "minLength": 1
     },

@@ -12,6 +12,12 @@ appliesTo:
     "tests/**/*.spec.ts",
   ]
 layers: ["controllers", "services", "data"]
+principles:
+  [
+    ".principles/liskov-substitution.md",
+    ".principles/dependency-inversion.md",
+    ".principles/single-responsibility.md",
+  ]
 alwaysApply: true
 ---
 
@@ -30,3 +36,9 @@ alwaysApply: true
 - Test the feature public index against deep-import bypasses and test serialized output for excluded internal fields. Do not require a test for an absent layer.
 
 Keep test mechanics such as migrations, fixtures, network interception, and retry limits in `testing-data-access-layer.md`.
+
+## Governing Principles
+
+- [Liskov Substitution Principle](../../../.principles/liskov-substitution.md) — Ensure fake dependencies used in service unit tests match the validation, authorization, and error semantics of real adapters.
+- [Dependency Inversion Principle](../../../.principles/dependency-inversion.md) — Leverage injected dependencies so services can be unit-tested in isolation without real persistence or transport layers.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Assign clear test ownership per architectural boundary (controller, service, data, route) and do not require tests for absent layers.

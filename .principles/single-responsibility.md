@@ -4,12 +4,34 @@ title: Single Responsibility Principle
 type: concept
 status: active
 scope: [software-architecture, context-factory, clean-code]
-owner: context-factory
+owner: Mark Joseph C. Livado
 authority: canonical
 created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
-appliesTo: []
+appliesTo:
+  [
+    ".rules/typescript/api/controllers-and-routes.md",
+    ".rules/typescript/api/data-access-via-api.md",
+    ".rules/typescript/api/dto-and-serialization.md",
+    ".rules/typescript/api/module-architecture.md",
+    ".rules/typescript/api/service-layer.md",
+    ".rules/typescript/api/testing.md",
+    ".rules/typescript/common/async-discipline.md",
+    ".rules/typescript/common/project-structure.md",
+    ".rules/typescript/common/runtime-validation.md",
+    ".rules/typescript/database/data-access-via-db.md",
+    ".rules/typescript/database/query-optimization-and-pagination.md",
+    ".rules/typescript/database/schema-db.md",
+    ".rules/typescript/hooks/custom-hooks.md",
+    ".rules/typescript/hooks/mutation-hooks.md",
+    ".rules/typescript/hooks/query-hooks.md",
+    ".rules/typescript/hooks/zustand-store.md",
+    ".rules/typescript/ui/code-organization.md",
+    ".rules/typescript/ui/dialogs-and-overlays.md",
+    ".rules/typescript/ui/forms-and-validation.md",
+    ".rules/typescript/ui/interaction-feedback.md",
+  ]
 supersedes: []
 sources: []
 tags: [solid, srp, single-responsibility, architecture, principles]
@@ -48,3 +70,24 @@ In full-stack TypeScript systems, responsibility boundaries must be partitioned 
 5. **Cohesion over Artificial File Splits:** SRP mandates responsibility separation by actor and business capability, not arbitrary one-file-per-function fragmentation. For policy-free simple operations, cohesive functions may reside within the same operation module without creating empty pass-through classes or dedicated hooks for trivial local state.
 
 ## Cross-References
+
+- [Backend Module Architecture](../.rules/typescript/api/module-architecture.md)
+- [Controllers and Routes](../.rules/typescript/api/controllers-and-routes.md)
+- [Service Layer](../.rules/typescript/api/service-layer.md)
+- [Data Access via API](../.rules/typescript/api/data-access-via-api.md)
+- [DTO and Serialization](../.rules/typescript/api/dto-and-serialization.md)
+- [Backend Testing](../.rules/typescript/api/testing.md)
+- [Async and Concurrency Discipline](../.rules/typescript/common/async-discipline.md)
+- [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
+- [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
+- [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)
+- [Query Optimization and Pagination](../.rules/typescript/database/query-optimization-and-pagination.md)
+- [Prisma and Kysely Schema](../.rules/typescript/database/schema-db.md)
+- [Custom Hooks](../.rules/typescript/hooks/custom-hooks.md)
+- [Query Hooks](../.rules/typescript/hooks/query-hooks.md)
+- [Mutation Hooks](../.rules/typescript/hooks/mutation-hooks.md)
+- [Zustand Stores](../.rules/typescript/hooks/zustand-store.md)
+- [Frontend Code Organization](../.rules/typescript/ui/code-organization.md)
+- [Dialogs and Overlays](../.rules/typescript/ui/dialogs-and-overlays.md)
+- [Forms and Validation](../.rules/typescript/ui/forms-and-validation.md)
+- [Interaction Feedback](../.rules/typescript/ui/interaction-feedback.md)
