@@ -1,0 +1,101 @@
+name: "CI"
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+    branches:
+      - "main"
+  workflow_dispatch:
+
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: "Format Check"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Check Prettier formatting"
+        run: pnpm format:check
+
+  build:
+    name: "Typecheck & Build (Node ${{ matrix.node-version }})"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: "Typecheck TypeScript"
+        run: pnpm typecheck
+
+      - name: "Build project"
+        run: pnpm build
+
+  validate-context:
+    name: "Validate Context & Schemas"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      # Switch to `pnpm validate:strict` once all draft context documents
+      # satisfy every required schema field (e.g. principle sources & agent specs).
+      - name: "Validate schemas and Markdown frontmatter"
+        run: pnpm validate
+
+  ci-gate:
+    name: "CI Gate"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: always()
+    needs:
+      - format
+      - build
+      - validate-context
+    steps:
+      - name: "Verify all CI jobs succeeded"
+        env:
+          FORMAT_RESULT: ${{ needs.format.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          VALIDATE_RESULT: ${{ needs.validate-context.result }}
+        run: |
+          if [[ "$FORMAT_RESULT" != "success" || "$BUILD_RESULT" != "success" || "$VALIDATE_RESULT" != "success" ]]; then
+            echo "One or more CI jobs failed:"
+            echo "  format:           $FORMAT_RESULT"
+            echo "  build:            $BUILD_RESULT"
+            echo "  validate-context: $VALIDATE_RESULT"
+            exit 1
+          fi

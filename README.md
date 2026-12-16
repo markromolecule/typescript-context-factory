@@ -52,6 +52,8 @@ All Markdown context documents use YAML frontmatter validated against Draft 2020
 | `.rules/global/*.md`        | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json)         | `name`, `description`, `scope`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                        |
 | `.rules/typescript/**/*.md` | [`schemas/typescript-rule.schema.json`](schemas/typescript-rule.schema.json) | `name`, `description`, `scope`, `appliesTo`, `layers`, `principles`, `alwaysApply`                                  |
 | `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `workflows`, `rules`                                   |
+| `.skills/**/SKILL.md`       | [`schemas/skill.schema.json`](schemas/skill.schema.json)                     | `name`, `description`, `compatibility`, `disable-model-invocation`, `tags`                                          |
+| `.evals/**/*.json`          | [`schemas/eval.schema.json`](schemas/eval.schema.json)                       | `id`, `title`, `description`, `targetSkills`, `targetAgents`, `targetRules`, `scenarios`                            |
 | `README.md`, `**/README.md` | [`schemas/index.schema.json`](schemas/index.schema.json)                     | `title`, `type: index`, `tags`                                                                                      |
 
 ---

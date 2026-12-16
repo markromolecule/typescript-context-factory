@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grill with Docs"
+  short_description: "Interrogate a CONTEXT.md design, sharpen docs, and trigger ADRs"
+  default_prompt: "Use $grill-with-docs to interrogate docs/context/<feature>-<date>/CONTEXT.md, resolve ambiguities, update minimal docs, and record architectural forks via $adr."

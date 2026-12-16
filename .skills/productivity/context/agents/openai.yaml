@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context"
+  short_description: "Confirm context and release a plan-ready brief"
+  default_prompt: "Use $context to clarify and document the requirements, then complete grounding and grill handoff to a verified brief for planning."

@@ -3,6 +3,8 @@ export type DocumentKind =
   | "global-rule"
   | "typescript-rule"
   | "agent"
+  | "skill"
+  | "eval"
   | "index";
 
 export interface SchemaFinding {

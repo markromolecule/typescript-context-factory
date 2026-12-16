@@ -1,0 +1,100 @@
+name: "Release"
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+
+concurrency:
+  group: "release-${{ github.ref }}"
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: "Verify Release Candidate"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Verify tag matches package.json version"
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          PKG_VERSION="$(node -p 'require("./package.json").version')"
+          EXPECTED_TAG="v${PKG_VERSION}"
+          if [[ "$RELEASE_TAG" != "$EXPECTED_TAG" ]]; then
+            echo "Tag ${RELEASE_TAG} does not match package.json version (${EXPECTED_TAG})."
+            exit 1
+          fi
+
+      - name: "Check Prettier formatting"
+        run: pnpm format:check
+
+      - name: "Typecheck TypeScript"
+        run: pnpm typecheck
+
+      - name: "Build and validate context repository"
+        run: pnpm validate
+
+  publish-release:
+    name: "Create GitHub Release"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: verify
+    permissions:
+      contents: write
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Build release artifacts"
+        run: pnpm build
+
+      - name: "Package release archive and checksums"
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          ARCHIVE_NAME="typescript-context-factory-${RELEASE_TAG}.tar.gz"
+          tar -czf "$ARCHIVE_NAME" \
+            dist \
+            schemas \
+            .principles \
+            .rules \
+            .agents \
+            .skills \
+            .templates \
+            package.json \
+            README.md
+          sha256sum "$ARCHIVE_NAME" > SHA256SUMS.txt
+
+      - name: "Publish GitHub Release"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          ARCHIVE_NAME="typescript-context-factory-${RELEASE_TAG}.tar.gz"
+          EXTRA_FLAGS=()
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            EXTRA_FLAGS+=(--prerelease)
+          fi
+          gh release create "$RELEASE_TAG" \
+            "$ARCHIVE_NAME" \
+            SHA256SUMS.txt \
+            --title "$RELEASE_TAG" \
+            --generate-notes \
+            "${EXTRA_FLAGS[@]}"

@@ -1,4 +1,10 @@
 export type { AgentDocument, AgentFrontmatter } from "./agent.js";
+export type {
+  EvalAssertion,
+  EvalAssertionType,
+  EvalScenario,
+  EvalSuite,
+} from "./eval.js";
 export type { IndexDocument, IndexFrontmatter } from "./index-doc.js";
 export type {
   PrincipleAuthority,
@@ -13,6 +19,7 @@ export type {
   TypeScriptRuleDocument,
   TypeScriptRuleFrontmatter,
 } from "./rule.js";
+export type { SkillDocument, SkillFrontmatter } from "./skill.js";
 export type {
   DocumentKind,
   DocumentValidationResult,

@@ -15,6 +15,8 @@ export const SCHEMA_FILES: Record<DocumentKind, string> = {
   "global-rule": "schemas/global-rule.schema.json",
   "typescript-rule": "schemas/typescript-rule.schema.json",
   agent: "schemas/agent.schema.json",
+  skill: "schemas/skill.schema.json",
+  eval: "schemas/eval.schema.json",
   index: "schemas/index.schema.json",
 };
 

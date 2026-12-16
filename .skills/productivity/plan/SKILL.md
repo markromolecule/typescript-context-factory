@@ -1,0 +1,63 @@
+---
+name: plan
+description: Turn a ready CONTEXT.md handoff into an isolated Git task branch and a structured, phased implementation plan under docs/tasks/ using TASK.md and PHASE.md templates without writing production code (/plan, [PLAN]).
+compatibility: Requires .templates/TASK.md, .templates/PHASE.md, and .skills/productivity/plan/references/branching.md
+---
+
+# Phased Implementation Planning
+
+Convert a `ready` context brief into an isolated Git branch and clear, phased task files under `docs/tasks/` for user approval. **Do not write production code during planning.**
+
+## Agent Role Ownership
+
+- **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (phase decomposition, module boundaries, rules/principles alignment, verification steps).
+- **Collaborator:** [`pm-agent`](../../../.agents/pm-agent/AGENT.md) (verifies phases trace cleanly back to `CONTEXT.md` scope and non-goals).
+
+## Output Structure
+
+Determine the next 3-digit `<task#>` by scanning `docs/tasks/` (`001`, `002`, ...):
+
+```text
+docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
+├── TASK.md              # Master plan from .templates/TASK.md
+├── 01-<desc>.md         # Phase 1 from .templates/PHASE.md
+└── 02-<desc>.md         # Phase 2 from .templates/PHASE.md
+```
+
+## Procedure
+
+### 1. Consume `context` Handoff
+
+- Read `docs/context/CONTEXT-MAP.md` and the feature's `docs/context/<feature>-<date>/CONTEXT.md` (must be `status: ready`).
+- If `CONTEXT.md` is missing or not `ready`, invoke [`context`](../context/SKILL.md) first—never plan from unverified assumptions.
+- Open linked `docs/adr/ADR-NNNN-*.md` and `docs/glossary.md` only for boundaries relevant to the phases.
+
+### 2. Create the Task Branch
+
+- Follow [`references/branching.md`](./references/branching.md) to verify a clean working tree, capture `target_branch` and `base_commit`, and branch out (`git checkout -b <type>/<task#>-<feature-slug>`) so the base branch remains untouched.
+- Push upstream (`git push -u origin <task_branch>`) when creating the remote branch on GitHub.
+
+### 3. Break Work into Sequential Phases
+
+- Partition the feature into small, independently verifiable phases ordered by dependency (e.g., `01-schema-and-types`, `02-data-and-service`, `03-controller-and-routes`, `04-ui-and-integration`).
+- Select only the applicable [`.rules/typescript/`](../../../.rules/typescript/) and [`.principles/`](../../../.principles/) files for each phase—never dump the entire rules folder.
+- Keep each phase focused on one vertical slice or boundary with explicit `In Scope` / `Out of Scope` paths and exact verification commands.
+
+### 4. Write `TASK.md`, Phase Files & Sync `CONTEXT-MAP.md`
+
+- Create `docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/TASK.md` from [`.templates/TASK.md`](../../../.templates/TASK.md) (target ≤ 70 lines).
+- Create each `01-<desc>.md`, `02-<desc>.md`, etc. from [`.templates/PHASE.md`](../../../.templates/PHASE.md).
+- Update the feature's row in `docs/context/CONTEXT-MAP.md` with the new `TASK.md` link and `task_branch`.
+- Link to `CONTEXT.md` and accepted ADRs rather than copying requirements or ADR rationale.
+
+### 5. Present Structured Plan for Approval
+
+- Show the user the branch name, created task folder, and a concise phase table (`Phase | File | Goal | Depends On | Verification`).
+- Stop and wait for user approval before handing off to `execute` or `test`.
+
+## Quality Gates
+
+- Isolated `task_branch` is created and recorded in `TASK.md` and every phase file.
+- Every phase has clear file boundaries, governing rules/principles, and runnable verification commands.
+- Zero duplicated prose from `CONTEXT.md` or `docs/adr/` (pointers only).
+- No production code is modified during planning.

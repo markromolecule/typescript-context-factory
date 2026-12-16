@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan"
+  short_description: "Create a task branch and phased implementation plan from CONTEXT.md"
+  default_prompt: "Use $plan to branch off the target branch and turn a ready CONTEXT.md handoff into TASK.md and phased task files under docs/tasks/ without coding."

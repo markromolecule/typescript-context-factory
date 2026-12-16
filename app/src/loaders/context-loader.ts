@@ -12,6 +12,10 @@ import {
   SCHEMA_FILES,
   validateAgainstSchema,
 } from "../validators/schema-validator.js";
+import {
+  validateAgentSkillCrossReferences,
+  validateSkillIntegrity,
+} from "../validators/skill-integrity.js";
 
 function toPosixRelative(rootDir: string, fullPath: string): string {
   return path.relative(rootDir, fullPath).split(path.sep).join("/");
@@ -78,6 +82,47 @@ async function listAgentSpecFiles(agentsDir: string): Promise<string[]> {
   }
 
   return specs.sort();
+}
+
+async function listSkillFiles(skillsDir: string): Promise<string[]> {
+  if (!(await pathExists(skillsDir))) {
+    return [];
+  }
+  const entries = await readdir(skillsDir, { withFileTypes: true });
+  const skills: string[] = [];
+
+  for (const entry of entries) {
+    const fullPath = path.join(skillsDir, entry.name);
+    if (entry.isDirectory()) {
+      skills.push(...(await listSkillFiles(fullPath)));
+    } else if (entry.isFile() && entry.name === "SKILL.md") {
+      skills.push(fullPath);
+    }
+  }
+
+  return skills.sort();
+}
+
+async function listEvalJsonFiles(evalsDir: string): Promise<string[]> {
+  if (!(await pathExists(evalsDir))) {
+    return [];
+  }
+  const entries = await readdir(evalsDir, { withFileTypes: true });
+  const evalFiles: string[] = [];
+
+  for (const entry of entries) {
+    if (entry.isDirectory() && entry.name === "results") {
+      continue;
+    }
+    const fullPath = path.join(evalsDir, entry.name);
+    if (entry.isDirectory()) {
+      evalFiles.push(...(await listEvalJsonFiles(fullPath)));
+    } else if (entry.isFile() && entry.name.endsWith(".json")) {
+      evalFiles.push(fullPath);
+    }
+  }
+
+  return evalFiles.sort();
 }
 
 async function listIndexReadmes(rootDir: string): Promise<string[]> {
@@ -182,6 +227,8 @@ export async function validateContextRepository(
   const documents: DocumentValidationResult[] = [];
   const principleAppliesTo = new Map<string, Set<string>>();
   const rulePrinciples = new Map<string, Set<string>>();
+  const agentSkills = new Map<string, Set<string>>();
+  const skillAgents = new Map<string, Set<string>>();
 
   const targets: Array<{ kind: DocumentKind; files: string[] }> = [
     {
@@ -201,6 +248,14 @@ export async function validateContextRepository(
     {
       kind: "agent",
       files: await listAgentSpecFiles(path.resolve(rootDir, ".agents")),
+    },
+    {
+      kind: "skill",
+      files: await listSkillFiles(path.resolve(rootDir, ".skills")),
+    },
+    {
+      kind: "eval",
+      files: await listEvalJsonFiles(path.resolve(rootDir, ".evals")),
     },
     {
       kind: "index",
@@ -228,6 +283,33 @@ export async function validateContextRepository(
 
       try {
         const raw = await readFile(fullPath, "utf8");
+        if (kind === "eval") {
+          const parsedJson: unknown = JSON.parse(raw);
+          const findings = validateAgainstSchema(validator, parsedJson);
+          for (const refKey of [
+            "targetSkills",
+            "targetAgents",
+            "targetRules",
+          ] as const) {
+            for (const targetPath of extractStringList(parsedJson, refKey)) {
+              if (!(await pathExists(path.resolve(rootDir, targetPath)))) {
+                findings.push({
+                  instancePath: `/${refKey}`,
+                  message: `Referenced path "${targetPath}" does not exist.`,
+                });
+              }
+            }
+          }
+          documents.push({
+            filePath,
+            kind,
+            schemaPath,
+            valid: findings.length === 0,
+            findings,
+          });
+          continue;
+        }
+
         const parsed = parseMarkdownFrontmatter(raw);
         if (!parsed.hasFrontmatter) {
           documents.push({
@@ -256,6 +338,20 @@ export async function validateContextRepository(
             filePath,
             new Set(extractStringList(parsed.data, "principles")),
           );
+        } else if (kind === "agent") {
+          agentSkills.set(
+            filePath,
+            new Set(extractStringList(parsed.data, "skills")),
+          );
+        } else if (kind === "skill") {
+          const integrity = await validateSkillIntegrity(
+            rootDir,
+            filePath,
+            raw,
+            parsed.data,
+          );
+          findings.push(...integrity.findings);
+          skillAgents.set(filePath, new Set(integrity.linkedAgents));
         }
         documents.push({
           filePath,
@@ -283,6 +379,7 @@ export async function validateContextRepository(
     principleAppliesTo,
     rulePrinciples,
   );
+  validateAgentSkillCrossReferences(documents, agentSkills, skillAgents);
 
   return {
     schemasLoaded: registry.schemasLoaded,

@@ -25,7 +25,7 @@ async function main(): Promise<void> {
   );
 
   console.log(
-    `\nValidated ${summary.documents.length} Markdown documents (${validDocs.length} passing, ${invalidDocs.length} with findings).`,
+    `\nValidated ${summary.documents.length} context documents (${validDocs.length} passing, ${invalidDocs.length} with findings).`,
   );
 
   if (invalidDocs.length > 0) {

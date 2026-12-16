@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/draft/2020-12/schema",
+  "$id": "https://context-factory.local/schemas/skill.schema.json",
+  "title": "Context Factory skill frontmatter",
+  "type": "object",
+  "required": ["name", "description"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compatibility": {
+      "type": "string",
+      "minLength": 1
+    },
+    "disable-model-invocation": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}
