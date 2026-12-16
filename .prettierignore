@@ -1,0 +1,26 @@
+# Dependencies & package manager artifacts
+node_modules/
+.pnpm-store/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Build outputs & TypeScript caches
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.cache/
+
+# Generated, minified, & snapshot files
+*.min.js
+*.min.css
+*.generated.*
+
+# Eval outputs & logs
+.evals/results/
+*.log
+tmp/
+
+# Version control
+.git/

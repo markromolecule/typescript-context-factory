@@ -1,0 +1,38 @@
+{
+  "name": "typescript-context-factory",
+  "version": "0.1.0",
+  "description": "A structured TypeScript context engineering factory for principles, rules, agents, skills, evals, and JSON schemas.",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "validate": "pnpm build && node dist/cli/validate.js",
+    "validate:strict": "pnpm build && node dist/cli/validate.js --strict",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:ts": "prettier --write \"app/**/*.ts\" \"scripts/**/*.ts\"",
+    "format:md": "prettier --write \"**/*.md\"",
+    "format:json": "prettier --write \"**/*.json\""
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  }
+}
