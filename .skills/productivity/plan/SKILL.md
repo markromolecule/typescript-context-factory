@@ -1,12 +1,12 @@
 ---
 name: plan
-description: Turn a ready CONTEXT.md handoff into an isolated Git task branch and a structured, phased implementation plan under docs/tasks/ using TASK.md and PHASE.md templates without writing production code (/plan, [PLAN]).
+description: Turn a ready, grilled CONTEXT.md handoff into an isolated Git task branch and a structured, phased implementation plan under docs/tasks/ using TASK.md and PHASE.md templates without writing production code (/plan, [PLAN]).
 compatibility: Requires .templates/TASK.md, .templates/PHASE.md, and .skills/productivity/plan/references/branching.md
 ---
 
 # Phased Implementation Planning
 
-Convert a `ready` context brief into an isolated Git branch and clear, phased task files under `docs/tasks/` for user approval. **Do not write production code during planning.**
+Convert a `ready` context brief (with `grill_status: completed` or explicit `user-opted-out`) into an isolated Git branch and clear, phased task files under `docs/tasks/` for user approval. **Do not write production code during planning.**
 
 ## Agent Role Ownership
 
@@ -26,16 +26,19 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 
 ## Procedure
 
-### 1. Consume `context` Handoff
+### 1. Consume & Verify `context` Handoff (Hard Guardrail)
 
-- Read `docs/context/CONTEXT-MAP.md` and the feature's `docs/context/<feature>-<date>/CONTEXT.md` (must be `status: ready`).
-- If `CONTEXT.md` is missing or not `ready`, invoke [`context`](../context/SKILL.md) first—never plan from unverified assumptions.
-- Open linked `docs/adr/ADR-NNNN-*.md` and `docs/glossary.md` only for boundaries relevant to the phases.
+- Read `docs/context/CONTEXT-MAP.md` and the feature's `docs/context/<feature>-<date>/CONTEXT.md`.
+- **Refuse to branch or plan** unless BOTH conditions hold:
+  1. `status: ready` (user confirmed Ready Gate), **and**
+  2. `grill_status` is `completed` or `user-opted-out` (never `pending`; treat missing `grill_status` on legacy `ready` briefs only if Section 8 confirms grilling completed).
+- If `CONTEXT.md` is missing, not `ready`, or has `grill_status: pending`, stop immediately and invoke [`context`](../context/SKILL.md) / `grill-with-docs` first—never plan from ungrilled assumptions.
+- Open linked `docs/adr/ADR-NNNN-*.md` (must be `status: accepted`) and `docs/glossary.md` only for boundaries relevant to the phases.
 
 ### 2. Create the Task Branch
 
 - Follow [`references/branching.md`](./references/branching.md) to verify a clean working tree, capture `target_branch` and `base_commit`, and branch out (`git checkout -b <type>/<task#>-<feature-slug>`) so the base branch remains untouched.
-- Push upstream (`git push -u origin <task_branch>`) when creating the remote branch on GitHub.
+- Push upstream (`git push -u origin <task_branch>`) only when authorized by the user.
 
 ### 3. Break Work into Sequential Phases
 
@@ -50,14 +53,14 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 - Update the feature's row in `docs/context/CONTEXT-MAP.md` with the new `TASK.md` link and `task_branch`.
 - Link to `CONTEXT.md` and accepted ADRs rather than copying requirements or ADR rationale.
 
-### 5. Present Structured Plan for Approval
+### 5. Present Structured Plan & Wait for Approval (`⏸`)
 
 - Show the user the branch name, created task folder, and a concise phase table (`Phase | File | Goal | Depends On | Verification`).
-- Stop and wait for user approval before handing off to `execute` or `test`.
+- **Stop and wait for explicit user approval** before handing off to `execute` or `test`.
 
 ## Quality Gates
 
+- `CONTEXT.md` verified as `status: ready` with `grill_status !== pending` and all linked ADRs `accepted`.
 - Isolated `task_branch` is created and recorded in `TASK.md` and every phase file.
 - Every phase has clear file boundaries, governing rules/principles, and runnable verification commands.
-- Zero duplicated prose from `CONTEXT.md` or `docs/adr/` (pointers only).
-- No production code is modified during planning.
+- Zero duplicated prose from `CONTEXT.md` or `docs/adr/` (pointers only); no production code modified.

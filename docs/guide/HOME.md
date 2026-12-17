@@ -51,7 +51,7 @@ pnpm --dir .context-factory install --frozen-lockfile
 pnpm --dir .context-factory build
 ```
 
-Then expose the canonical skills (`context`, `grill-with-docs`, `adr`, `plan`, `refactor`) to the AI tools you use:
+Then expose the canonical skills (`context`, `grill-with-docs`, `adr`, `plan`, `refactor`, `ui-ux`) to the AI tools you use:
 
 ### Option A — Project-Scoped Install (Recommended for Teams)
 
@@ -119,18 +119,20 @@ Add a short pointer in your host repo's root `AGENTS.md` or `CLAUDE.md` (avoid c
 Once installed, invoke skills directly in your IDE or CLI agent using `/` or `$`:
 
 ```text
-/context (draft) ──► /grill-with-docs (grilling) ──► /adr (if fork) ──► /context (ready) ──► /plan (branch + phases)
+/context (draft) ──► /grill-with-docs (grilling ⏸) ──► /adr (proposed ⏸ → accepted) ──► /context (ready ⏸) ──► /plan (branch + phases ⏸)
 ```
 
-| Skill              | When to Call                                                  | Output in Your Project                                                                           |
-| ------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `/context`         | Starting a new feature or ambiguous change                    | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md`                       |
-| `/grill-with-docs` | Triggered by `context` (or manually) to resolve ambiguities   | Sharpened `CONTEXT.md` + optional `docs/context/<feature>-<date>/docs/glossary.md`               |
-| `/adr`             | Material architectural fork requiring a 1-3-1 tradeoff record | `docs/adr/ADR-NNNN-<slug>.md` (synced back as a 1-line link in `CONTEXT.md`)                     |
-| `/plan`            | Triggered once `CONTEXT.md` is `status: ready`                | New Git branch (`<type>/<NNN>-<slug>`) + `docs/tasks/<NNN>-<feature>-<date>/TASK.md` & `01-*.md` |
-| `/refactor`        | Modularizing controllers, services, data layers, hooks, or UI | Clean, contract-preserving extraction aligned with `.rules/typescript/` & `.principles/`         |
+| Skill              | When to Call                                                                                          | Output in Your Project                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `/context`         | Starting a new feature or change (`pm-agent` primary owner)                                           | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md` (`grill_status: pending`)           |
+| `/grill-with-docs` | Triggered automatically by `context` with stop-and-wait Q&A (`architect-agent`)                       | Sharpened `CONTEXT.md` (`grill_status: completed`) + optional `docs/context/<feature>-<date>/docs/glossary.md` |
+| `/adr`             | Material architectural fork requiring a 1-3-1 tradeoff record (`architect-agent`, collab: `pm-agent`) | `docs/adr/ADR-NNNN-<slug>.md` (`proposed` → user approval → `accepted`, synced as a 1-line link)               |
+| `/plan`            | Triggered once `CONTEXT.md` is `status: ready` and `grill_status !== pending`                         | New Git branch (`<type>/<NNN>-<slug>`) + `docs/tasks/<NNN>-<feature>-<date>/TASK.md` & `01-*.md`               |
+| `/refactor`        | Modularizing controllers, services, data layers, hooks, or UI                                         | Clean, contract-preserving extraction aligned with `.rules/typescript/` & `.principles/`                       |
+| `/ui-ux`           | Auditing mood boards, creating root `DESIGN.md`, and anti-slop UI reviews                             | Repo-root `DESIGN.md` + token-compliant web/mobile components (`ui-ux-agent`)                                  |
 
-- **Fast path:** For small, unambiguous changes with zero blocking unknowns and no architectural fork, `context` skips `grill-with-docs`, `adr`, and `glossary.md` and jumps straight to `plan`.
+- **Mandatory grilling & stop-and-wait gates (`⏸`):** `context` always runs `grill-with-docs` by default and pauses for user replies at every `⏸` gate (grilling Q&A, ADR approval, Ready Gate confirmation, and plan approval).
+- **Explicit user opt-out fast path:** Skipping `grill-with-docs` (`grill_status: user-opted-out`) is allowed **only** when the user explicitly opts out and zero blocking unknowns or architectural forks exist, still pausing at Ready Gate before `plan`.
 - **Token efficiency:** Artifacts stay link-based (`CONTEXT-MAP.md` ≤ 60 lines, `CONTEXT.md` ≤ 120 lines, `ADR` ≤ 80 lines, `TASK.md` ≤ 70 lines) so agents never waste tokens re-reading prose.
 
 ---

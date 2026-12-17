@@ -1,4 +1,4 @@
 interface:
   display_name: "Context"
-  short_description: "Confirm context and release a plan-ready brief"
-  default_prompt: "Use $context to clarify and document the requirements, then complete grounding and grill handoff to a verified brief for planning."
+  short_description: "Ground context, enforce grill-with-docs Q&A & ADR approvals, and release a plan-ready brief"
+  default_prompt: "Use $context to scaffold CONTEXT.md (grill_status: pending), trigger $grill-with-docs to ask clarifying questions and wait for user replies, route architectural forks through $adr for user approval, and confirm the ready gate before handing off to $plan."

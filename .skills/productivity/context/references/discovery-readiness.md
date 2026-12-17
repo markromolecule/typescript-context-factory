@@ -4,6 +4,7 @@ Use this while writing or auditing `docs/context/<feature>-<date>/CONTEXT.md` (s
 
 ## Record in `CONTEXT.md`
 
+- Frontmatter state: `status` (`draft | grilling | ready`) and `grill_status` (`pending | completed | user-opted-out`).
 - Goal, user value, measurable success, affected actors, and decision authority.
 - Primary journey plus applicable edge, failure, abuse, concurrency, and lifecycle scenarios with expected outcome and recovery.
 - Explicit scope and non-goals (with brief exclusion rationale when it protects downstream planning).
@@ -17,13 +18,13 @@ Use this while writing or auditing `docs/context/<feature>-<date>/CONTEXT.md` (s
 - `CONTEXT.md` stays ≤ 120 lines (no pasted source files, repo manuals, or raw grill Q&A transcripts).
 - Optional `docs/` artifacts (e.g., `glossary.md`) exist only when domain ambiguity requires them.
 
-## Ready Gate
+## Ready Gate (Hard Stop Before `plan`)
 
-Set `status: ready` only when:
+Set `status: ready` **only** after pausing for explicit user confirmation and verifying all of the following:
 
+- `grill_status` is `completed` (interactive `grill-with-docs` Q&A resolved all material `unknown` and `conflict` items) **or** `user-opted-out` (explicit user opt-out with zero blocking unknowns or architectural forks).
 - Measurable success, scope, and non-goals are explicit and confirmed by the user (with date).
 - Actors, permissions, and key failure/recovery scenarios are named.
-- `grill-with-docs` resolved all material `unknown` and `conflict` items.
-- Every material architectural fork has an accepted `adr` linked in `CONTEXT.md` and `CONTEXT-MAP.md`.
+- Every material architectural fork has a user-approved (`status: accepted`) `adr` linked in both `CONTEXT.md` and `CONTEXT-MAP.md`.
 
-`ready` authorizes handoff to `plan`. If requirements change after grilling, recheck affected claims and linked ADRs before planning.
+`status: ready` + `grill_status !== pending` authorizes handoff to `plan`. If requirements change after grilling, re-open `grill-with-docs` (`status: grilling`) and recheck affected claims and linked ADRs before planning.

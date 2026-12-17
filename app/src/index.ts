@@ -10,6 +10,11 @@ export {
   type CompiledSchemaRegistry,
 } from "./validators/schema-validator.js";
 export {
+  REQUIRED_AGENT_PROMPTS,
+  validateAgentIntegrity,
+  type AgentIntegrityResult,
+} from "./validators/agent-integrity.js";
+export {
   MAX_SKILL_LINES,
   extractCompatibilityPaths,
   validateSkillIntegrity,

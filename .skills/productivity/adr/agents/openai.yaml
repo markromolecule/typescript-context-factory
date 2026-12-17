@@ -1,4 +1,4 @@
 interface:
   display_name: "ADR"
-  short_description: "Analyze and record durable architecture decisions under docs/adr/"
-  default_prompt: "Use $adr to analyze architectural trade-offs using the 1-3-1 rule, record a durable decision under docs/adr/, and link it back to CONTEXT.md and CONTEXT-MAP.md."
+  short_description: "Analyze and record user-approved architecture decisions under docs/adr/"
+  default_prompt: "Use $adr to analyze architectural trade-offs using the 1-3-1 rule, write docs/adr/ADR-NNNN-<slug>.md with status: proposed, pause for explicit user approval before marking status: accepted, and link it back to CONTEXT.md and CONTEXT-MAP.md."
