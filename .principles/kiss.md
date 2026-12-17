@@ -26,7 +26,9 @@ appliesTo:
     ".rules/typescript/ui/interaction-feedback.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Clarence 'Kelly' Johnson — Lockheed Skunk Works design principle (1960)"
+  - "Andrew Hunt & David Thomas — The Pragmatic Programmer (20th Anniversary ed.)"
 tags: [kiss, principles, architecture, typescript, clean-code]
 ---
 

@@ -1,0 +1,40 @@
+name: "Daily Maintenance"
+
+on:
+  schedule:
+    # Run daily at 02:00 UTC
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: "daily-maintenance"
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  maintenance:
+    name: "Repository Health & Staleness Check"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Check Prettier formatting"
+        run: pnpm format:check
+
+      - name: "Typecheck maintenance scripts"
+        run: pnpm typecheck
+
+      - name: "Validate schemas, integrity, and cross-references (strict)"
+        run: pnpm validate:strict
+
+      - name: "Check principle reviewAfter and stalled contexts"
+        run: pnpm check:staleness

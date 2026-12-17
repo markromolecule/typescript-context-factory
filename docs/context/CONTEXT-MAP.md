@@ -10,25 +10,27 @@ updated: 2026-12-17
 
 ## Active Feature Contexts
 
-| Feature                         | Status  | Context Brief                                                                                                  | Task Plan                                                                  | Task Branch                              | Owner Agent |
-| ------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------- | ----------- |
-| `ui-ux-agent-design-system`     | `ready` | [`ui-ux-agent-design-system-2026-12-17/CONTEXT.md`](./ui-ux-agent-design-system-2026-12-17/CONTEXT.md)         | [`TASK.md`](../tasks/001-ui-ux-agent-design-system-2026-12-17/TASK.md)     | `feat/001-ui-ux-agent-design-system`     | `pm-agent`  |
-| `grill-context-agent-alignment` | `ready` | [`grill-context-agent-alignment-2026-12-17/CONTEXT.md`](./grill-context-agent-alignment-2026-12-17/CONTEXT.md) | [`TASK.md`](../tasks/002-grill-context-agent-alignment-2026-12-17/TASK.md) | `feat/002-grill-context-agent-alignment` | `pm-agent`  |
+| Feature                             | Status  | Context Brief                                                                                                          | Task Plan                                                                      | Task Branch                                      | Owner Agent |
+| ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------ | ----------- |
+| `ui-ux-agent-design-system`         | `ready` | [`ui-ux-agent-design-system-2026-12-17/CONTEXT.md`](./ui-ux-agent-design-system-2026-12-17/CONTEXT.md)                 | [`TASK.md`](../tasks/001-ui-ux-agent-design-system-2026-12-17/TASK.md)         | `feat/001-ui-ux-agent-design-system`             | `pm-agent`  |
+| `grill-context-agent-alignment`     | `ready` | [`grill-context-agent-alignment-2026-12-17/CONTEXT.md`](./grill-context-agent-alignment-2026-12-17/CONTEXT.md)         | [`TASK.md`](../tasks/002-grill-context-agent-alignment-2026-12-17/TASK.md)     | `feat/002-grill-context-agent-alignment`         | `pm-agent`  |
+| `cli-cleanup-and-script-automation` | `ready` | [`cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md`](./cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md) | [`TASK.md`](../tasks/003-cli-cleanup-and-script-automation-2026-12-17/TASK.md) | `refactor/003-cli-cleanup-and-script-automation` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
-| ID         | Decision                                                                  | Status     | ADR                                                                                                                   | Related Feature                 |
-| ---------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| `ADR-0001` | Modular UI/UX Skill Architecture & `DESIGN.md` Enforcement                | `accepted` | [`ADR-0001-ui-ux-design-system-architecture.md`](../adr/ADR-0001-ui-ux-design-system-architecture.md)                 | `ui-ux-agent-design-system`     |
-| `ADR-0002` | Mandatory Grill Stop-Gates, Context State Tracking & Core Agent Alignment | `accepted` | [`ADR-0002-workflow-grill-gates-and-agent-alignment.md`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md) | `grill-context-agent-alignment` |
+| ID         | Decision                                                                  | Status     | ADR                                                                                                                   | Related Feature                     |
+| ---------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `ADR-0001` | Modular UI/UX Skill Architecture & `DESIGN.md` Enforcement                | `accepted` | [`ADR-0001-ui-ux-design-system-architecture.md`](../adr/ADR-0001-ui-ux-design-system-architecture.md)                 | `ui-ux-agent-design-system`         |
+| `ADR-0002` | Mandatory Grill Stop-Gates, Context State Tracking & Core Agent Alignment | `accepted` | [`ADR-0002-workflow-grill-gates-and-agent-alignment.md`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md) | `grill-context-agent-alignment`     |
+| `ADR-0003` | Remove `app/` CLI Package for Zero-Build Native-TS `scripts/` & Daily CI  | `accepted` | [`ADR-0003-scripts-automation-and-cli-removal.md`](../adr/ADR-0003-scripts-automation-and-cli-removal.md)             | `cli-cleanup-and-script-automation` |
 
 ## Key Codebase Pointers
 
-| Boundary / Module      | Path                                       | Why It Matters                                                       |
-| ---------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
-| UI/UX Agent            | `.agents/ui-ux-agent/`                     | Target agent definition and prompt files (`AGENT.md`, `prompts/`).   |
-| UI/UX Skill            | `.skills/engineering/ui-ux/`               | Target skill creating `DESIGN.md` and enforcing anti-slop craft.     |
-| Design System Template | `.templates/DESIGN.md`                     | Machine-readable template for web/mobile design tokens & standards.  |
-| UI Styling Rules       | `.rules/typescript/ui/`                    | Existing frontend, feedback, overlay, form, and code-org UI rules.   |
-| Validators & Schemas   | `app/src/validators/`, `schemas/`          | Enforces 120-line `SKILL.md` cap, frontmatter schemas, and bi-links. |
-| CLI Scaffold/Install   | `app/src/cli/commands/scaffold.command.ts` | Zero-token template scaffolding and portable skill export.           |
+| Boundary / Module      | Path                                                | Why It Matters                                                       |
+| ---------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
+| UI/UX Agent            | `.agents/ui-ux-agent/`                              | Target agent definition and prompt files (`AGENT.md`, `prompts/`).   |
+| UI/UX Skill            | `.skills/engineering/ui-ux/`                        | Target skill creating `DESIGN.md` and enforcing anti-slop craft.     |
+| Design System Template | `.templates/DESIGN.md`                              | Machine-readable template for web/mobile design tokens & standards.  |
+| UI Styling Rules       | `.rules/typescript/ui/`                             | Existing frontend, feedback, overlay, form, and code-org UI rules.   |
+| Validators & Schemas   | `scripts/lib/validators/`, `schemas/`               | Enforces 120-line `SKILL.md` cap, frontmatter schemas, and bi-links. |
+| Maintenance Scripts    | `scripts/{validate,sync-skills,check-staleness}.ts` | Zero-build strict validation, staleness cron, and flat skill sync.   |

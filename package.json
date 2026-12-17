@@ -6,27 +6,17 @@
   "type": "module",
   "packageManager": "pnpm@12.21.0",
   "engines": {
-    "node": ">=22.0.0"
-  },
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
-  "bin": {
-    "ctx": "./dist/cli/index.js",
-    "tcf": "./dist/cli/index.js"
+    "node": ">=22.18.0"
   },
   "scripts": {
-    "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "ctx": "node dist/cli/index.js",
-    "validate": "pnpm build && node dist/cli/validate.js",
-    "validate:strict": "pnpm build && node dist/cli/validate.js --strict",
+    "validate": "node scripts/validate.ts",
+    "validate:strict": "node scripts/validate.ts --strict",
+    "check:staleness": "node scripts/check-staleness.ts",
+    "sync-skills": "node scripts/sync-skills.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "format:ts": "prettier --write \"app/**/*.ts\" \"scripts/**/*.ts\"",
+    "format:ts": "prettier --write \"scripts/**/*.ts\"",
     "format:md": "prettier --write \"**/*.md\"",
     "format:json": "prettier --write \"**/*.json\""
   },

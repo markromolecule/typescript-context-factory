@@ -21,7 +21,9 @@ appliesTo:
     ".rules/typescript/database/data-access-via-db.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Karl Lieberherr & Ian Holland — Assuring Good Style for Object-Oriented Programs, IEEE Software (1989)"
+  - "Martin Fowler — TellDontAsk (martinfowler.com/bliki/TellDontAsk.html)"
 tags:
   [
     law-of-demeter,

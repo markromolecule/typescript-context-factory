@@ -22,7 +22,9 @@ appliesTo:
     ".rules/typescript/ui/code-organization.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Robert C. Martin — The Interface Segregation Principle, C++ Report (1996)"
+  - "Robert C. Martin — Clean Architecture (2017), Ch. 10: ISP"
 tags: [solid, isp, interface-segregation, architecture, principles]
 ---
 

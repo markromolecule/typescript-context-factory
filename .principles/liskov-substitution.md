@@ -17,7 +17,9 @@ appliesTo:
     ".rules/typescript/database/testing-data-access-layer.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Barbara Liskov & Jeannette Wing — A Behavioral Notion of Subtyping, ACM TOPLAS (1994)"
+  - "Robert C. Martin — Clean Architecture (2017), Ch. 9: LSP"
 tags: [solid, lsp, liskov-substitution, architecture, principles]
 ---
 
