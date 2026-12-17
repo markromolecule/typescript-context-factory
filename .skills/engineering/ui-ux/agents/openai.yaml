@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Design System"
+  short_description: "Audit mood boards, create repo DESIGN.md, and enforce anti-slop UI craft"
+  default_prompt: "Use $ui-ux to check user mood boards first, create or update repo-root DESIGN.md, and build or audit web/mobile components using emil-design-eng, apple-design, better-ui, and ui-ux-pro-max."

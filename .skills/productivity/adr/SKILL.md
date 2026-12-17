@@ -11,7 +11,7 @@ Analyze a material architectural choice using the [1-3-1 Decision Framework](../
 ## Agent Role Ownership
 
 - **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (tradeoff evaluation, principles/rules alignment, verification criteria).
-- **Specialist Consultants (lazy-loaded only if touched):** `db-agent` (persistence/schema), `devops-agent` (deployment/infra), `ux-agent` (frontend/UX architecture).
+- **Specialist Consultants (lazy-loaded only if touched):** `db-agent` (persistence/schema), `devops-agent` (deployment/infra), `ui-ux-agent` (frontend/UX architecture).
 
 ## When to Invoke
 

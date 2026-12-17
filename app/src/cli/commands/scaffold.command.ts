@@ -171,25 +171,44 @@ async function scaffoldGlossary(
   await writeNewFile(glossaryPath, glossaryTemplate, ctx.cwd);
 }
 
+/** Scaffolds repo-root `DESIGN.md` from `.templates/DESIGN.md`. */
+async function scaffoldDesign(
+  ctx: CliContext,
+  rawName: string,
+  slug: string,
+  date: string,
+): Promise<void> {
+  const designPath = path.join(ctx.cwd, "DESIGN.md");
+  const designTemplate = (await readTemplate(ctx.factoryRoot, "DESIGN.md"))
+    .replaceAll("{{project_name}}", rawName)
+    .replaceAll("{{project_slug}}", slug)
+    .replaceAll("{{date}}", date)
+    .replaceAll("YYYY-MM-DD", date);
+  await writeNewFile(designPath, designTemplate, ctx.cwd);
+}
+
 /**
- * CLI command (`ctx scaffold`) that stamps context, ADR, task, or glossary
- * documents from `.templates/` into the current project in zero LLM tokens.
+ * CLI command (`ctx scaffold`) that stamps context, ADR, task, glossary, or
+ * design system documents from `.templates/` into the current project in zero LLM tokens.
  */
 export const scaffoldCommand: CliCommand = {
   name: "scaffold",
-  summary: "Create context, adr, task, or glossary files from .templates/",
-  usage: "scaffold <context|adr|task|glossary> <name>",
+  summary:
+    "Create context, adr, task, glossary, or design files from .templates/",
+  usage: "scaffold <context|adr|task|glossary|design> <name>",
   details: [
     "Subcommands:",
     "  context <feature>       Create docs/context/CONTEXT-MAP.md (if missing) & <feature>-<date>/CONTEXT.md",
     "  adr <title>             Create next numbered docs/adr/ADR-NNNN-<slug>.md",
     "  task <feature>          Create next numbered docs/tasks/<NNN>-<feature>-<date>/TASK.md & 01-phase.md",
     "  glossary <feature-dir>  Create docs/context/<feature-dir>/docs/glossary.md",
+    "  design <project>        Create repo-root DESIGN.md from .templates/DESIGN.md",
     "",
     "Examples:",
     "  ctx scaffold context order-webhooks",
     "  ctx scaffold adr webhook-queue",
     "  ctx scaffold task order-webhooks",
+    "  ctx scaffold design acme-web",
   ].join("\n"),
 
   async run(args: readonly string[], ctx: CliContext): Promise<number> {
@@ -197,7 +216,9 @@ export const scaffoldCommand: CliCommand = {
     const rawName = args.slice(1).join(" ").trim();
 
     if (kind === undefined || rawName.length === 0) {
-      console.error("Usage: ctx scaffold <context|adr|task|glossary> <name>");
+      console.error(
+        "Usage: ctx scaffold <context|adr|task|glossary|design> <name>",
+      );
       return 1;
     }
 
@@ -224,9 +245,12 @@ export const scaffoldCommand: CliCommand = {
       case "glossary":
         await scaffoldGlossary(ctx, rawName, slug, date);
         return 0;
+      case "design":
+        await scaffoldDesign(ctx, rawName, slug, date);
+        return 0;
       default:
         console.error(
-          `Unknown scaffold kind "${kind}". Use: context, adr, task, or glossary.`,
+          `Unknown scaffold kind "${kind}". Use: context, adr, task, glossary, or design.`,
         );
         return 1;
     }

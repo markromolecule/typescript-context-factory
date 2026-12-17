@@ -33,6 +33,6 @@ tags: ["architecture", "adr", "grill", "typescript", "principles"]
 
 ## Operating Rules
 
-- Consult `db-agent`, `ux-agent`, or `devops-agent` only when a decision touches their domain (lazy-loading to avoid context bloat).
+- Consult `db-agent`, `ui-ux-agent`, or `devops-agent` only when a decision touches their domain (lazy-loading to avoid context bloat).
 - Keep ADRs compact (≤ 80 lines) and prune raw Q&A transcripts from `CONTEXT.md`.
 - Challenge speculative complexity using [`.principles/kiss.md`](../../.principles/kiss.md) and [`.rules/typescript/common/pragmatic-design.md`](../../.rules/typescript/common/pragmatic-design.md).
