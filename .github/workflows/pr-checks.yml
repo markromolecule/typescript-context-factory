@@ -44,6 +44,8 @@ jobs:
 
   dependency-review:
     name: "Dependency Review"
+    # GitHub Dependency Review API requires a public repo or GitHub Advanced Security.
+    if: ${{ github.event.repository.private == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

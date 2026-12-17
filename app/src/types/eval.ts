@@ -1,9 +1,5 @@
 export type EvalAssertionType =
-  | "workflow"
-  | "artifact"
-  | "token-budget"
-  | "git-branch"
-  | "guardrail";
+  "workflow" | "artifact" | "token-budget" | "git-branch" | "guardrail";
 
 export interface EvalAssertion {
   id: string;

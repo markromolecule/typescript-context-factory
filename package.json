@@ -14,9 +14,14 @@
       "import": "./dist/index.js"
     }
   },
+  "bin": {
+    "ctx": "./dist/cli/index.js",
+    "tcf": "./dist/cli/index.js"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "ctx": "node dist/cli/index.js",
     "validate": "pnpm build && node dist/cli/validate.js",
     "validate:strict": "pnpm build && node dist/cli/validate.js --strict",
     "format": "prettier --write .",
