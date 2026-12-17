@@ -1,0 +1,32 @@
+---
+title: Context Map
+type: context-map
+updated: 2026-12-17
+---
+
+# Context Map
+
+> **Token Budget:** Pointer index only (target ≤ 60 lines). Link to documents with 1-line summaries; never copy specs, ADRs, or source code here.
+
+## Active Feature Contexts
+
+| Feature                     | Status  | Context Brief                                                                                          | Task Plan                                                              | Task Branch                          | Owner Agent |
+| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------ | ----------- |
+| `ui-ux-agent-design-system` | `ready` | [`ui-ux-agent-design-system-2026-12-17/CONTEXT.md`](./ui-ux-agent-design-system-2026-12-17/CONTEXT.md) | [`TASK.md`](../tasks/001-ui-ux-agent-design-system-2026-12-17/TASK.md) | `feat/001-ui-ux-agent-design-system` | `pm-agent`  |
+
+## Architecture Decision Records (`docs/adr/`)
+
+| ID         | Decision                                                   | Status     | ADR                                                                                                   | Related Feature             |
+| ---------- | ---------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- | --------------------------- |
+| `ADR-0001` | Modular UI/UX Skill Architecture & `DESIGN.md` Enforcement | `accepted` | [`ADR-0001-ui-ux-design-system-architecture.md`](../adr/ADR-0001-ui-ux-design-system-architecture.md) | `ui-ux-agent-design-system` |
+
+## Key Codebase Pointers
+
+| Boundary / Module      | Path                                       | Why It Matters                                                       |
+| ---------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
+| UI/UX Agent            | `.agents/ui-ux-agent/`                     | Target agent definition and prompt files (`AGENT.md`, `prompts/`).   |
+| UI/UX Skill            | `.skills/engineering/ui-ux/`               | Target skill creating `DESIGN.md` and enforcing anti-slop craft.     |
+| Design System Template | `.templates/DESIGN.md`                     | Machine-readable template for web/mobile design tokens & standards.  |
+| UI Styling Rules       | `.rules/typescript/ui/`                    | Existing frontend, feedback, overlay, form, and code-org UI rules.   |
+| Validators & Schemas   | `app/src/validators/`, `schemas/`          | Enforces 120-line `SKILL.md` cap, frontmatter schemas, and bi-links. |
+| CLI Scaffold/Install   | `app/src/cli/commands/scaffold.command.ts` | Zero-token template scaffolding and portable skill export.           |

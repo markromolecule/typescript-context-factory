@@ -12,7 +12,7 @@ Sharpen a feature's `CONTEXT.md` through a focused, relentless design interview,
 
 - **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (design interrogation, edge cases, boundaries, rules/principles alignment).
 - **Collaborator:** [`pm-agent`](../../../.agents/pm-agent/AGENT.md) (scope, non-goals, and user-value arbitration).
-- **Specialist Consultants (lazy-loaded only if touched):** `ux-agent` (UI/UX flows), `db-agent` (schema/indexes), `devops-agent` (infra/deploy).
+- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` (UI/UX & design systems), `db-agent` (schema/indexes), `devops-agent` (infra/deploy).
 
 ## Inputs & Outputs
 

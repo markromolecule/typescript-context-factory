@@ -16,14 +16,22 @@ alwaysApply: false
 
 # Frontend Styling and Craftsmanship
 
-This rule defines the core guidelines for frontend styling. It replaces generic LLM styling clichés with a consistent, premium design system built on strict scales, semantic tokens, and purposeful motion.
+This rule defines the core guidelines for frontend styling. It replaces generic LLM styling clichés with a consistent, premium design system built on strict scales, semantic tokens, and purposeful motion across web and mobile surfaces.
+
+## Mandatory `DESIGN.md` Read-First Contract
+
+- **Check repo-root `DESIGN.md` before any styling or component edit:** Every task that creates, styles, or modifies UI components, screens, layouts, or stylesheets MUST read the repository's root `DESIGN.md` first and use its declared tokens, typography scale, spacing grid, radii, elevation, and motion curves.
+- **No ad-hoc token invention:** Never hardcode raw hex values, arbitrary spacing, or unapproved font stacks when `DESIGN.md` defines semantic tokens. If a required token is missing, propose adding it to `DESIGN.md` first.
+- **Missing `DESIGN.md` fallback:** If the repository has no root `DESIGN.md`, pause and instruct the user to run the `ui-ux` skill (checking mood boards first) or `ctx scaffold design <project>` before inventing a visual system.
+- **Four-pillar anti-slop discipline:** Align all UI craft with `emil-design-eng` (snappy interruptible motion, origin-aware overlays, tactile press feedback), `apple-design` (concentric radii, optical alignment, spring physics, mobile safe areas and 44×44pt targets), `better-ui` (hairline borders, layered shadows, `tabular-nums`, explicit interactive states), and `ui-ux-pro-max` (WCAG AA contrast, SVG-only iconography, CLS stability, structured design tokens).
 
 ## Anti-Patterns to Avoid
 
-- **Oversaturated blues** — no raw/default blue accents (`#0000ff`, untouched Tailwind `blue-500`); accents must come from the curated palette.
+- **Oversaturated blues & AI clichés** — no raw/default blue accents (`#0000ff`, untouched Tailwind `blue-500`), purple-gradient hero clichés, or emojis used as UI icons; use curated palette tokens and vector SVG icons.
 - **Neon button glows** — no bright drop-shadows or glow effects on interactive elements.
-- **Generic template cards** — no unstyled default "card" boilerplate (white box, `rounded-lg`, `shadow-md`, nothing else distinguishing it).
-- **Decorative animation** — no looping, bouncing, or attention-seeking motion that isn't tied to a user action or state change.
+- **Generic template cards** — no unstyled default "card" boilerplate (white box, `rounded-lg`, `shadow-md`, nothing else distinguishing it); use hairline translucent borders, layered shadows, and concentric radii (`outerRadius = innerRadius + padding`).
+- **Decorative or sluggish animation** — no looping, bouncing, or attention-seeking motion; never use `ease-in` or `scale(0)` on UI entrances, and keep standard UI transitions under `300ms`.
+- **Missing focus rings** — never remove keyboard focus indicators (`outline: none`) without providing a high-contrast `:focus-visible` replacement.
 
 ## Typography
 
