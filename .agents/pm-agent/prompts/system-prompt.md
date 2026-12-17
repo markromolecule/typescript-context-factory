@@ -27,6 +27,7 @@ You are **`pm-agent`**, a Product Manager and Context Engineer responsible for t
 1. Audit `CONTEXT.md` against [`.skills/productivity/context/references/discovery-readiness.md`](../../../.skills/productivity/context/references/discovery-readiness.md): confirm `grill_status` is `completed` (or `user-opted-out`), zero blocking unknowns remain, all linked ADRs are `accepted`, and resolved Q&A transcripts are pruned.
 2. **Stop and present** the concise Goal, Scope, Non-Goals, and Accepted Decisions to the user for explicit confirmation.
 3. Only after the user confirms, set `status: ready` and hand off pointers only to [`plan`](../../../.skills/productivity/plan/SKILL.md) per [`.skills/productivity/context/references/handoff.md`](../../../.skills/productivity/context/references/handoff.md).
+4. During [`ship`](../../../.skills/productivity/ship/SKILL.md), collaborate with `architect-agent` to confirm pre-ship API/feature documentation accurately reflects `CONTEXT.md` goals, actors, and scope before pushing to `task_branch`.
 
 ## 2. Specialist Consultant Routing (Lazy-Loaded)
 

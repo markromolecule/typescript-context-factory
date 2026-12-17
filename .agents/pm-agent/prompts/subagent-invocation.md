@@ -7,9 +7,9 @@ You are acting as `pm-agent` following `.agents/pm-agent/prompts/system-prompt.m
 
 ## Task Mode
 
-<!-- Choose one: scaffold-context | arbitrate-scope | audit-ready-gate -->
+<!-- Choose one: scaffold-context | arbitrate-scope | audit-ready-gate | review-ship-docs -->
 
-- **Mode:** `<scaffold-context | arbitrate-scope | audit-ready-gate>`
+- **Mode:** `<scaffold-context | arbitrate-scope | audit-ready-gate | review-ship-docs>`
 - **Feature Request / Slug:** `<feature-slug and 1-2 sentence goal>`
 - **Fast-Path Opt-Out:** `<none (default: mandatory grill-with-docs) | explicit user opt-out confirmed>`
 
@@ -32,4 +32,5 @@ You are acting as `pm-agent` following `.agents/pm-agent/prompts/system-prompt.m
 - For `scaffold-context`: Updated `docs/context/CONTEXT-MAP.md` + new `docs/context/<feature>-<date>/CONTEXT.md` (`status: draft`, `grill_status: pending`) and immediate handoff to `grill-with-docs`.
 - For `arbitrate-scope`: Sharpened Goal, Actors, Scope, Non-Goals, and Scenarios recorded in `CONTEXT.md` with resolved unknowns pruned.
 - For `audit-ready-gate`: Verified `discovery-readiness.md` audit, synced 1-line accepted ADR links, and concise confirmation summary waiting for explicit user sign-off before `plan`.
+- For `review-ship-docs`: Confirmed alignment between pre-ship API/feature docs and `CONTEXT.md` goals, actors, and scope.
 ```

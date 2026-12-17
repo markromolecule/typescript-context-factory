@@ -1,0 +1,4 @@
+interface:
+  display_name: "Execute"
+  short_description: "Autonomously execute approved TASK.md phases continuously through testing, review, docs, and branch shipping"
+  default_prompt: "Use $execute to verify HEAD matches task_branch, run Phases 01 through N of the approved TASK.md continuously with targeted per-phase checks and a 3-attempt circuit-breaker, then chain test, review, and ship automatically."

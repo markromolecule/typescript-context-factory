@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test"
+  short_description: "Run targeted affected-module and adversarial end-to-end tests to surface bugs and unconsidered edge cases"
+  default_prompt: "Use $test to scope cleanly to affected modules, write and run end-to-end adversarial tests covering real boundaries and failure modes per references/adversarial-testing.md, treat failing tests as high-value signal without weakening assertions, and fix bugs or escalate unconsidered edge cases."
