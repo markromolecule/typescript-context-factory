@@ -50,7 +50,7 @@ Install runtime dependencies inside `.context-factory/` (no build step required)
 pnpm --dir .context-factory install --frozen-lockfile
 ```
 
-Then export the canonical skills (`context`, `grill-with-docs`, `adr`, `plan`, `refactor`, `ui-ux`) into flat client discovery folders:
+Then export the canonical skills (`context`, `grill-with-docs`, `adr`, `plan`, `execute`, `test`, `review`, `ship`, `refactor`, `ui-ux`) into flat client discovery folders:
 
 ### Option A — Project-Scoped Sync (Recommended for Teams)
 
@@ -105,7 +105,7 @@ Add a short pointer in your host repo's root `AGENTS.md` or `CLAUDE.md` (avoid c
 ## Engineering Context
 
 - Rules & principles: `.context-factory/.rules/typescript/` and `.context-factory/.principles/`
-- Workflow: start features with `/context` (`context -> grill-with-docs -> adr -> plan`)
+- Workflow: start features with `/context` (`context -> grill-with-docs -> adr -> plan -> execute -> test -> review -> ship`)
 - Refactoring: use `/refactor` for rule- and principle-backed TypeScript modularization
 ```
 
@@ -116,19 +116,24 @@ Add a short pointer in your host repo's root `AGENTS.md` or `CLAUDE.md` (avoid c
 Once synced, invoke skills directly in your IDE or CLI agent using `/` or `$`:
 
 ```text
-/context (draft) ──► /grill-with-docs (grilling ⏸) ──► /adr (proposed ⏸ → accepted) ──► /context (ready ⏸) ──► /plan (branch + phases ⏸)
+Pre-Plan (Interactive ⏸):  /context (draft) ──► /grill-with-docs (grilling ⏸) ──► /adr (proposed ⏸ → accepted) ──► /context (ready ⏸) ──► /plan (branch + phases ⏸)
+Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test (adversarial E2E) ──► /review (rules/principles + fix) ──► /ship (docs + commit + push task_branch)
 ```
 
-| Skill              | When to Call                                                                                          | Output in Your Project                                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `/context`         | Starting a new feature or change (`pm-agent` primary owner)                                           | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md` (`grill_status: pending`)           |
-| `/grill-with-docs` | Triggered automatically by `context` with stop-and-wait Q&A (`architect-agent`)                       | Sharpened `CONTEXT.md` (`grill_status: completed`) + optional `docs/context/<feature>-<date>/docs/glossary.md` |
-| `/adr`             | Material architectural fork requiring a 1-3-1 tradeoff record (`architect-agent`, collab: `pm-agent`) | `docs/adr/ADR-NNNN-<slug>.md` (`proposed` → user approval → `accepted`, synced as a 1-line link)               |
-| `/plan`            | Triggered once `CONTEXT.md` is `status: ready` and `grill_status !== pending`                         | New Git branch (`<type>/<NNN>-<slug>`) + `docs/tasks/<NNN>-<feature>-<date>/TASK.md` & `01-*.md`               |
-| `/refactor`        | Modularizing controllers, services, data layers, hooks, or UI                                         | Clean, contract-preserving extraction aligned with `.rules/typescript/` & `.principles/`                       |
-| `/ui-ux`           | Auditing mood boards, creating root `DESIGN.md`, and anti-slop UI reviews                             | Repo-root `DESIGN.md` + token-compliant web/mobile components (`ui-ux-agent`)                                  |
+| Skill              | When to Call                                                                                          | Output in Your Project                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `/context`         | Starting a new feature or change (`pm-agent` primary owner)                                           | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md` (`grill_status: pending`)            |
+| `/grill-with-docs` | Triggered automatically by `context` with stop-and-wait Q&A (`architect-agent`)                       | Sharpened `CONTEXT.md` (`grill_status: completed`) + optional `docs/context/<feature>-<date>/docs/glossary.md`  |
+| `/adr`             | Material architectural fork requiring a 1-3-1 tradeoff record (`architect-agent`, collab: `pm-agent`) | `docs/adr/ADR-NNNN-<slug>.md` (`proposed` → user approval → `accepted`, synced as a 1-line link)                |
+| `/plan`            | Triggered once `CONTEXT.md` is `status: ready` and `grill_status !== pending`                         | New Git branch (`<type>/<NNN>-<slug>`) + `docs/tasks/<NNN>-<feature>-<date>/TASK.md` & `01-*.md`                |
+| `/execute`         | Auto-triggered on `TASK.md` approval (continuous Phase 01 → N, zero inter-phase nudges)               | Completed phases on `task_branch` with targeted per-phase verification and 3-attempt circuit-breaker            |
+| `/test`            | Auto-chained after Phase N (or standalone `/test`)                                                    | Clean affected-module & failure-seeking E2E tests (failing tests = signal; never weaken assertions)             |
+| `/review`          | Auto-chained after `test` (or standalone `/review`)                                                   | Bugs, `.rules/typescript/`, `.principles/`, modularity & `DESIGN.md` violations auto-fixed + re-tested          |
+| `/ship`            | Auto-chained after `review` passes (or standalone `/ship`)                                            | Host-first API/feature docs (`.templates/FEATURE-DOC.md`), Conventional Commit(s) & `origin/<task_branch>` push |
+| `/refactor`        | Modularizing controllers, services, data layers, hooks, or UI                                         | Clean, contract-preserving extraction aligned with `.rules/typescript/` & `.principles/`                        |
+| `/ui-ux`           | Auditing mood boards, creating root `DESIGN.md`, and anti-slop UI reviews                             | Repo-root `DESIGN.md` + token-compliant web/mobile components (`ui-ux-agent`)                                   |
 
-- **Mandatory grilling & stop-and-wait gates (`⏸`):** `context` always runs `grill-with-docs` by default and pauses for user replies at every `⏸` gate (grilling Q&A, ADR approval, Ready Gate confirmation, and plan approval).
+- **Interactive pre-plan gates (`⏸`), autonomous post-plan delivery:** `context → grill-with-docs → adr → plan` pauses at every `⏸` gate so deliverables and decisions are aligned upfront. Approving `TASK.md` launches continuous `execute → test → review → ship` on `task_branch` (stopping only on circuit-breaker triggers: 3 failed fix attempts, unapproved architectural fork/product edge case, or branch/secret hygiene violation).
 - **Explicit user opt-out fast path:** Skipping `grill-with-docs` (`grill_status: user-opted-out`) is allowed **only** when the user explicitly opts out and zero blocking unknowns or architectural forks exist, still pausing at Ready Gate before `plan`.
 - **Token efficiency:** Artifacts stay link-based (`CONTEXT-MAP.md` ≤ 60 lines, `CONTEXT.md` ≤ 120 lines, `ADR` ≤ 80 lines, `TASK.md` ≤ 70 lines) so agents never waste tokens re-reading prose.
 

@@ -15,14 +15,16 @@ updated: 2026-12-17
 | `ui-ux-agent-design-system`         | `ready` | [`ui-ux-agent-design-system-2026-12-17/CONTEXT.md`](./ui-ux-agent-design-system-2026-12-17/CONTEXT.md)                 | [`TASK.md`](../tasks/001-ui-ux-agent-design-system-2026-12-17/TASK.md)         | `feat/001-ui-ux-agent-design-system`             | `pm-agent`  |
 | `grill-context-agent-alignment`     | `ready` | [`grill-context-agent-alignment-2026-12-17/CONTEXT.md`](./grill-context-agent-alignment-2026-12-17/CONTEXT.md)         | [`TASK.md`](../tasks/002-grill-context-agent-alignment-2026-12-17/TASK.md)     | `feat/002-grill-context-agent-alignment`         | `pm-agent`  |
 | `cli-cleanup-and-script-automation` | `ready` | [`cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md`](./cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md) | [`TASK.md`](../tasks/003-cli-cleanup-and-script-automation-2026-12-17/TASK.md) | `refactor/003-cli-cleanup-and-script-automation` | `pm-agent`  |
+| `autonomous-delivery-pipeline`      | `ready` | [`autonomous-delivery-pipeline-2026-12-17/CONTEXT.md`](./autonomous-delivery-pipeline-2026-12-17/CONTEXT.md)           | [`TASK.md`](../tasks/004-autonomous-delivery-pipeline-2026-12-18/TASK.md)      | `feat/004-autonomous-delivery-pipeline`          | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
-| ID         | Decision                                                                  | Status     | ADR                                                                                                                   | Related Feature                     |
-| ---------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `ADR-0001` | Modular UI/UX Skill Architecture & `DESIGN.md` Enforcement                | `accepted` | [`ADR-0001-ui-ux-design-system-architecture.md`](../adr/ADR-0001-ui-ux-design-system-architecture.md)                 | `ui-ux-agent-design-system`         |
-| `ADR-0002` | Mandatory Grill Stop-Gates, Context State Tracking & Core Agent Alignment | `accepted` | [`ADR-0002-workflow-grill-gates-and-agent-alignment.md`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md) | `grill-context-agent-alignment`     |
-| `ADR-0003` | Remove `app/` CLI Package for Zero-Build Native-TS `scripts/` & Daily CI  | `accepted` | [`ADR-0003-scripts-automation-and-cli-removal.md`](../adr/ADR-0003-scripts-automation-and-cli-removal.md)             | `cli-cleanup-and-script-automation` |
+| ID         | Decision                                                                     | Status     | ADR                                                                                                                   | Related Feature                     |
+| ---------- | ---------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `ADR-0001` | Modular UI/UX Skill Architecture & `DESIGN.md` Enforcement                   | `accepted` | [`ADR-0001-ui-ux-design-system-architecture.md`](../adr/ADR-0001-ui-ux-design-system-architecture.md)                 | `ui-ux-agent-design-system`         |
+| `ADR-0002` | Mandatory Grill Stop-Gates, Context State Tracking & Core Agent Alignment    | `accepted` | [`ADR-0002-workflow-grill-gates-and-agent-alignment.md`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md) | `grill-context-agent-alignment`     |
+| `ADR-0003` | Remove `app/` CLI Package for Zero-Build Native-TS `scripts/` & Daily CI     | `accepted` | [`ADR-0003-scripts-automation-and-cli-removal.md`](../adr/ADR-0003-scripts-automation-and-cli-removal.md)             | `cli-cleanup-and-script-automation` |
+| `ADR-0004` | Autonomous Post-Plan Delivery Pipeline (`execute -> test -> review -> ship`) | `accepted` | [`ADR-0004-autonomous-post-plan-delivery-pipeline.md`](../adr/ADR-0004-autonomous-post-plan-delivery-pipeline.md)     | `autonomous-delivery-pipeline`      |
 
 ## Key Codebase Pointers
 

@@ -1,12 +1,13 @@
 # Context Workflow & Handoff Contract
 
-`context` is the **primary orchestrator and single source of truth** for the pre-execution workflow:
+`context` is the **primary orchestrator and single source of truth** for the end-to-end delivery workflow:
 
 ```text
-context (draft) ──► grill-with-docs (grilling ⏸) ──► adr (proposed ⏸ → accepted) ──► context (ready ⏸) ──► plan (tasks ⏸)
+Pre-Plan (Interactive ⏸):  context (draft) ──► grill-with-docs (grilling ⏸) ──► adr (proposed ⏸ → accepted) ──► context (ready ⏸) ──► plan (tasks ⏸)
+Post-Plan (Autonomous):    execute (Phase 01 → N) ──► test (adversarial E2E) ──► review (rules/principles + fix) ──► ship (docs + commit + push task_branch)
 ```
 
-> **`⏸` = Mandatory Stop-and-Wait Turn Boundary.** When the user invokes `context`, coordinate every stage in order, **pausing and waiting for explicit user input** at every `⏸` gate. Never self-answer grill questions, auto-accept ADRs, or silently jump straight to `plan`.
+> **`⏸` = Mandatory Stop-and-Wait Turn Boundary.** Coordinate every pre-plan stage in order, **pausing and waiting for explicit user input** at every `⏸` gate. Once the user approves `TASK.md` in `plan`, hand off to [`execute`](../../execute/SKILL.md) to run Phases 01 → N, `test`, `review`, and `ship` continuously without inter-phase pauses (stopping only on circuit-breaker triggers).
 
 ## Stage Transitions & Documentation Outputs
 
@@ -17,6 +18,10 @@ context (draft) ──► grill-with-docs (grilling ⏸) ──► adr (proposed
 | 3. Decide   | [`adr`](../../adr/SKILL.md) (`architect-agent`, collab: `pm-agent`)                    | Material architectural fork in stage 1 or 2; **`⏸` stop for user approval**           | `CONTEXT.md`, `docs/adr/`, `.rules/global/1-3-1-rule.md`           | `docs/adr/ADR-NNNN-<slug>.md` (`proposed` → `accepted`) + 1-line link synced to `CONTEXT.md` & `CONTEXT-MAP.md`      |
 | 4. Gate     | [`context`](../SKILL.md) (`pm-agent`)                                                  | Grilling finished (`grill_status !== pending`) & ADRs accepted; **`⏸` confirm**       | `CONTEXT.md`, [`discovery-readiness.md`](./discovery-readiness.md) | Pruned `CONTEXT.md` (`status: ready`) after explicit user confirmation                                               |
 | 5. Plan     | [`plan`](../../plan/SKILL.md) (`architect-agent`, collab: `pm-agent`)                  | `CONTEXT.md` has `status: ready` AND `grill_status !== pending`; **`⏸` approve**      | `CONTEXT-MAP.md`, `CONTEXT.md`, linked ADRs on demand              | Isolated task branch + `docs/tasks/<task#>-<feature>-<date>/` (`TASK.md`, `01-<desc>.md`, ...)                       |
+| 6. Execute  | [`execute`](../../execute/SKILL.md) (`architect-agent`)                                | User approves `TASK.md`; **autonomous Phase 01 → N** (3-attempt circuit-breaker)      | `TASK.md`, current `0k-*.md`, phase's linked rules/ADRs            | Implemented phases marked `done` with targeted per-phase verification passing on `task_branch`                       |
+| 7. Test     | [`test`](../../../engineering/test/SKILL.md) (`architect-agent`)                       | Auto-chained after Phase N (or standalone `/test`)                                    | `git diff`, `CONTEXT.md` scenarios, `adversarial-testing.md`       | Targeted affected-module & adversarial E2E tests (never weaken failing assertions; fix bugs or escalate spec gaps)   |
+| 8. Review   | [`review`](../../../engineering/review/SKILL.md) (`architect-agent`)                   | Auto-chained after `test` (or standalone `/review`)                                   | `git diff <base>...HEAD`, `review-checklist.md`, `DESIGN.md`       | Bugs & `.rules/typescript/` / `.principles/` violations auto-fixed + re-tested (≤ 3 cycles)                          |
+| 9. Ship     | [`ship`](../../ship/SKILL.md) (`architect-agent`, collab: `pm-agent`)                  | Auto-chained after `review` passes (`TASK.md` approval pre-authorizes `task_branch`)  | `git diff`, `TASK.md`, `CONTEXT.md`, `.templates/FEATURE-DOC.md`   | Host-first API/feature docs + Conventional Commit(s) + `git push -u origin <task_branch>` + PR summary/link          |
 
 ## Default Path vs. Explicit User Opt-Out Fast Path
 
@@ -60,4 +65,4 @@ The workflow concludes when [`plan`](../../plan/SKILL.md) creates the task branc
    - **Objective & Prerequisites:** Single clear outcome, prerequisite phase, and `task_branch` guard.
    - **Scope & Files:** Explicit `In Scope` / `Out of Scope` file paths and applicable `.rules/typescript/` + `.principles/` links.
    - **Tasks & Verification:** Concrete checklist items, test cases, and runnable CLI verification commands ready for `test` / `execute`.
-4. **Approval Gate (`⏸`):** Stop and ask the user to approve or adjust the phased plan before `execute` starts.
+4. **Approval Gate (`⏸`):** Stop and ask the user to approve or adjust the phased plan. Approving `TASK.md` launches autonomous [`execute`](../../execute/SKILL.md) (`Phase 01 → N → test → review → ship`) and pre-authorizes committing and pushing to `origin/<task_branch>` (never `main`), stopping only if a circuit-breaker triggers (3 failed fix attempts, unapproved architectural fork / product edge case, or branch/hygiene violation).

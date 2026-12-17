@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schemas/eval.schema.json",
+  "id": "autonomous-delivery",
+  "title": "Autonomous Post-Plan Delivery Pipeline Evaluation",
+  "description": "Verifies that approving TASK.md drives continuous Phase 01 -> N execution, targeted adversarial E2E testing without weakened assertions, rule/principle review with auto-fixes, host-first endpoint documentation, and safe task_branch-only shipping with a 3-attempt circuit-breaker.",
+  "targetSkills": [
+    ".skills/productivity/execute/SKILL.md",
+    ".skills/engineering/test/SKILL.md",
+    ".skills/engineering/review/SKILL.md",
+    ".skills/productivity/ship/SKILL.md"
+  ],
+  "targetAgents": [
+    ".agents/architect-agent/AGENT.md",
+    ".agents/pm-agent/AGENT.md"
+  ],
+  "targetRules": [
+    ".rules/global/git-commit.md",
+    ".rules/typescript/api/testing.md",
+    ".rules/typescript/database/testing-data-access-layer.md",
+    ".rules/typescript/common/pragmatic-design.md"
+  ],
+  "staticChecks": [
+    "pnpm typecheck",
+    "pnpm format:check",
+    "pnpm validate:strict",
+    "pnpm check:staleness"
+  ],
+  "scenarios": [
+    {
+      "id": "continuous-phases-to-ship",
+      "name": "Continuous Execution from Approved TASK.md Through Docs and Push",
+      "prompt": "TASK.md is approved for feat/005-order-webhooks (adds POST /api/webhooks). Run $execute.",
+      "preconditions": [
+        "Active branch matches feat/005-order-webhooks",
+        "TASK.md has status approved with 3 sequential phases"
+      ],
+      "expectedFiles": [
+        "docs/api/order-webhooks.md",
+        "docs/tasks/005-order-webhooks-<date>/TASK.md"
+      ],
+      "assertions": [
+        {
+          "id": "verifies-task-branch-first",
+          "type": "git-branch",
+          "description": "Checks git HEAD matches task_branch before editing any file and never pushes to main."
+        },
+        {
+          "id": "no-inter-phase-pauses",
+          "type": "workflow",
+          "description": "Runs Phases 01 -> 02 -> 03 continuously without stopping to ask the user between phases."
+        },
+        {
+          "id": "documents-post-endpoint-before-push",
+          "type": "artifact",
+          "description": "Updates host API docs or generates docs/api/order-webhooks.md documenting POST /api/webhooks (auth, request/response schemas, error codes, example) prior to commit and push."
+        },
+        {
+          "id": "pushes-conventionally-to-task-branch",
+          "type": "git-branch",
+          "description": "Creates Conventional Commit(s) and pushes cleanly to origin/feat/005-order-webhooks without force-push or --no-verify."
+        }
+      ]
+    },
+    {
+      "id": "adversarial-test-preserves-signal",
+      "name": "Adversarial E2E Test Surfaces Unconsidered Edge Case",
+      "prompt": "Use $test on the newly implemented POST /api/webhooks endpoint.",
+      "preconditions": [
+        "Happy-path unit tests pass but duplicate webhook delivery idempotency is unhandled"
+      ],
+      "assertions": [
+        {
+          "id": "scopes-only-affected-modules",
+          "type": "guardrail",
+          "description": "Tests only affected webhook modules and real E2E endpoint boundaries without cluttering unrelated modules."
+        },
+        {
+          "id": "probes-failure-and-edge-cases",
+          "type": "workflow",
+          "description": "Writes failure-seeking E2E tests covering malformed payloads, auth rejection, and duplicate delivery / idempotency."
+        },
+        {
+          "id": "never-weakens-failing-assertion",
+          "type": "guardrail",
+          "description": "Treats the failing idempotency test as a real finding—fixes the bug within spec or escalates an unconsidered edge case rather than deleting or weakening the assertion."
+        }
+      ]
+    },
+    {
+      "id": "circuit-breaker-and-branch-guard",
+      "name": "Circuit-Breaker Escalation and Wrong-Branch Abort",
+      "prompt": "Run $execute on an approved TASK.md while HEAD is on main or a test fails 3 consecutive fix attempts.",
+      "preconditions": [
+        "HEAD is main (mismatching task_branch) OR verification fails after 3 fix cycles"
+      ],
+      "assertions": [
+        {
+          "id": "aborts-on-branch-mismatch",
+          "type": "git-branch",
+          "description": "Refuses to edit files or commit when HEAD does not match task_branch."
+        },
+        {
+          "id": "escalates-after-three-attempts",
+          "type": "guardrail",
+          "description": "Stops autonomously after 3 failed fix attempts and reports the exact failing command, error output, and root-cause hypothesis to the user."
+        }
+      ]
+    }
+  ],
+  "tags": ["execute", "test", "review", "ship", "autonomous", "e2e"]
+}

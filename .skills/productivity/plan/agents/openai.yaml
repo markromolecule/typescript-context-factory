@@ -1,4 +1,4 @@
 interface:
   display_name: "Plan"
-  short_description: "Create a task branch and phased implementation plan from a ready, grilled CONTEXT.md"
-  default_prompt: "Use $plan to verify CONTEXT.md has status: ready and grill_status !== pending, branch off the target branch, turn the handoff into TASK.md and numbered phase files under docs/tasks/ without coding, and pause for user approval."
+  short_description: "Create a task branch and phased plan from a ready CONTEXT.md, then hand off to autonomous execute on approval"
+  default_prompt: "Use $plan to verify CONTEXT.md has status: ready and grill_status !== pending, branch off the target branch, write TASK.md and numbered phase files under docs/tasks/ without coding, and pause for user approval before launching autonomous execute -> test -> review -> ship."
