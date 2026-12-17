@@ -19,6 +19,6 @@ Role-specific agent definitions organized one directory per agent:
 
 ## Registered Agents
 
-- [`architect-agent`](./architect-agent/AGENT.md) — Staff Software Architect Agent (`grill-with-docs`, `adr`, `plan`, `refactor`)
-- [`pm-agent`](./pm-agent/AGENT.md) — Product & Context Discovery Agent (`context`, `grill-with-docs`)
+- [`architect-agent`](./architect-agent/AGENT.md) — Staff Software Architect Agent (`context`, `grill-with-docs`, `adr`, `plan`, `refactor`)
+- [`pm-agent`](./pm-agent/AGENT.md) — Product & Context Discovery Agent (`context`, `grill-with-docs`, `adr`, `plan`)
 - [`ui-ux-agent`](./ui-ux-agent/AGENT.md) — UI/UX & Design Engineering Agent (`ui-ux`)

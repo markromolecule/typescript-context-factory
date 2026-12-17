@@ -10,15 +10,17 @@ updated: 2026-12-17
 
 ## Active Feature Contexts
 
-| Feature                     | Status  | Context Brief                                                                                          | Task Plan                                                              | Task Branch                          | Owner Agent |
-| --------------------------- | ------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------ | ----------- |
-| `ui-ux-agent-design-system` | `ready` | [`ui-ux-agent-design-system-2026-12-17/CONTEXT.md`](./ui-ux-agent-design-system-2026-12-17/CONTEXT.md) | [`TASK.md`](../tasks/001-ui-ux-agent-design-system-2026-12-17/TASK.md) | `feat/001-ui-ux-agent-design-system` | `pm-agent`  |
+| Feature                         | Status  | Context Brief                                                                                                  | Task Plan                                                                  | Task Branch                              | Owner Agent |
+| ------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------- | ----------- |
+| `ui-ux-agent-design-system`     | `ready` | [`ui-ux-agent-design-system-2026-12-17/CONTEXT.md`](./ui-ux-agent-design-system-2026-12-17/CONTEXT.md)         | [`TASK.md`](../tasks/001-ui-ux-agent-design-system-2026-12-17/TASK.md)     | `feat/001-ui-ux-agent-design-system`     | `pm-agent`  |
+| `grill-context-agent-alignment` | `ready` | [`grill-context-agent-alignment-2026-12-17/CONTEXT.md`](./grill-context-agent-alignment-2026-12-17/CONTEXT.md) | [`TASK.md`](../tasks/002-grill-context-agent-alignment-2026-12-17/TASK.md) | `feat/002-grill-context-agent-alignment` | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
-| ID         | Decision                                                   | Status     | ADR                                                                                                   | Related Feature             |
-| ---------- | ---------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- | --------------------------- |
-| `ADR-0001` | Modular UI/UX Skill Architecture & `DESIGN.md` Enforcement | `accepted` | [`ADR-0001-ui-ux-design-system-architecture.md`](../adr/ADR-0001-ui-ux-design-system-architecture.md) | `ui-ux-agent-design-system` |
+| ID         | Decision                                                                  | Status     | ADR                                                                                                                   | Related Feature                 |
+| ---------- | ------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| `ADR-0001` | Modular UI/UX Skill Architecture & `DESIGN.md` Enforcement                | `accepted` | [`ADR-0001-ui-ux-design-system-architecture.md`](../adr/ADR-0001-ui-ux-design-system-architecture.md)                 | `ui-ux-agent-design-system`     |
+| `ADR-0002` | Mandatory Grill Stop-Gates, Context State Tracking & Core Agent Alignment | `accepted` | [`ADR-0002-workflow-grill-gates-and-agent-alignment.md`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md) | `grill-context-agent-alignment` |
 
 ## Key Codebase Pointers
 

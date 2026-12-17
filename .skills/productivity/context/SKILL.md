@@ -1,12 +1,12 @@
 ---
 name: context
-description: Turn an ambiguous feature or change request into lean, verified documentation (CONTEXT-MAP.md, CONTEXT.md, and linked ADRs) by coordinating grill-with-docs and adr before plan handoff (/context, [CONTEXT]).
+description: Turn an ambiguous feature or change request into lean, verified documentation (CONTEXT-MAP.md, CONTEXT.md, and linked ADRs) by enforcing mandatory grill-with-docs interrogation and user-approved adr decisions before plan handoff (/context, [CONTEXT]).
 compatibility: Requires .templates/CONTEXT-MAP.md and .templates/CONTEXT.md
 ---
 
 # Context Before Planning
 
-Establish a single, token-efficient source of truth for a feature and drive the end-to-end documentation workflow (`context → grill-with-docs → adr → plan`) defined in [`references/handoff.md`](./references/handoff.md).
+Establish a single, token-efficient source of truth for a feature and drive the interactive documentation workflow (`context → grill-with-docs → adr → context (ready) → plan`) defined in [`references/handoff.md`](./references/handoff.md).
 
 ## Agent Role Ownership
 
@@ -27,33 +27,38 @@ docs/
     └── ADR-NNNN-<slug>.md             # Created by adr skill for material tradeoffs
 ```
 
+## Mandatory Pre-Requisite Gate (Never Skip User Interrogation)
+
+- **Always run `grill-with-docs` by default** after scaffolding `CONTEXT.md`. Never self-answer open unknowns, assume user preferences, or race straight from `draft` to `plan` in a single turn.
+- **Explicit user opt-out only (Fast Path):** Skip `grill-with-docs` **only** when the user explicitly opts out (e.g., "skip grill / fast path") **and** zero blocking unknowns or architectural forks exist; record `grill_status: user-opted-out` and still pause at Step 5 for user confirmation.
+
 ## Procedure
 
-### 1. Scaffold & Ground (`status: draft`)
+### 1. Scaffold & Ground (`status: draft`, `grill_status: pending`)
 
-- Inspect only the codebase files relevant to the request; record facts as `path:line` pointers (never paste file contents).
+- Inspect only codebase files relevant to the request; record facts as `path:line` pointers (never paste file contents).
 - Create or update `docs/context/CONTEXT-MAP.md` using [`.templates/CONTEXT-MAP.md`](../../../.templates/CONTEXT-MAP.md).
-- Create `docs/context/<feature>-<date>/CONTEXT.md` using [`.templates/CONTEXT.md`](../../../.templates/CONTEXT.md) with initial goal, actors, scope, non-goals, evidence links, and open unknowns.
+- Create `docs/context/<feature>-<date>/CONTEXT.md` using [`.templates/CONTEXT.md`](../../../.templates/CONTEXT.md) with initial goal, actors, scope, non-goals, evidence links, open unknowns, and `grill_status: pending`.
 
-### 2. Trigger `grill-with-docs` (`status: grilling`)
+### 2. Trigger `grill-with-docs` (`status: grilling` — Mandatory Default)
 
-- Hand off `CONTEXT.md` and `CONTEXT-MAP.md` to [`grill-with-docs`](../../engineering/grill-with-docs/SKILL.md) whenever unknowns, edge cases, or design ambiguities remain.
-- Let `grill-with-docs` sharpen requirements directly in `CONTEXT.md` and write supporting `docs/` (such as `glossary.md`) only when terms are ambiguous.
+- Hand off `CONTEXT.md` and `CONTEXT-MAP.md` to [`grill-with-docs`](../../engineering/grill-with-docs/SKILL.md) to interrogate the user one decision branch at a time (1–3 questions per turn, stopping to wait for user replies).
+- Let `grill-with-docs` record confirmed decisions in `CONTEXT.md`, create `docs/glossary.md` only when terms are ambiguous, and set `grill_status: completed` once no blocking unknowns remain.
 
-### 3. Trigger `adr` for Architectural Forks
+### 3. Trigger `adr` for Architectural Forks (`status: proposed` → User Approval)
 
-- Whenever grounding or grilling uncovers a material architectural choice (data model, API contract, state architecture, external dependency, or hard-to-reverse boundary), invoke [`adr`](../adr/SKILL.md) to produce `docs/adr/ADR-NNNN-<slug>.md`.
+- Whenever grounding or grilling uncovers a material architectural fork (data model, API contract, state architecture, external dependency, or hard-to-reverse boundary), invoke [`adr`](../adr/SKILL.md) to write `docs/adr/ADR-NNNN-<slug>.md` (`status: proposed`).
+- **Stop and wait** for explicit user approval to move each ADR to `status: accepted` before proceeding to Step 5.
 
 ### 4. Sync & Prune (Anti-Bloat Pass)
 
 - Ensure every accepted ADR is linked via a **1-line row** in both `CONTEXT.md` and `CONTEXT-MAP.md`—never copy ADR rationale into `CONTEXT.md`.
 - Delete resolved Q&A transcripts and superseded notes from `CONTEXT.md`; keep only final decisions, constraints, and links.
 
-### 5. Ready Gate & Jump to `plan` (`status: ready`)
+### 5. Ready Gate & Jump to `plan` (`status: ready` — Stop & Confirm)
 
-- Audit `CONTEXT.md` against [`references/discovery-readiness.md`](./references/discovery-readiness.md).
-- Obtain explicit user confirmation of the summarized goal, scope, non-goals, and key decisions, then set `status: ready`.
-- Jump to [`plan`](../plan/SKILL.md) using the pointer-only handoff payload in [`references/handoff.md`](./references/handoff.md) so `plan` branches out and outputs the phased plan under `docs/tasks/<task#>-<feature>-<date>/` for user approval.
+- Audit `CONTEXT.md` against [`references/discovery-readiness.md`](./references/discovery-readiness.md) and verify `grill_status` is `completed` (or `user-opted-out`) with zero unapproved ADRs.
+- **Stop and present** the concise goal, scope, non-goals, and key decisions for explicit user confirmation. Only after the user confirms, set `status: ready` and jump to [`plan`](../plan/SKILL.md) using [`references/handoff.md`](./references/handoff.md).
 
 ## Anti-Bloat & Token-Efficiency Rules
 

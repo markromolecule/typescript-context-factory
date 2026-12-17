@@ -20,6 +20,7 @@ import {
   SCHEMA_FILES,
   validateAgainstSchema,
 } from "../validators/schema-validator.js";
+import { validateAgentIntegrity } from "../validators/agent-integrity.js";
 import { validateSkillIntegrity } from "../validators/skill-integrity.js";
 import { discoverRepositoryDocuments } from "./document-discovery.js";
 
@@ -116,6 +117,8 @@ async function validateMarkdownDocument(
       new Set(getStringListField(parsed.data, "principles")),
     );
   } else if (kind === "agent") {
+    const integrity = await validateAgentIntegrity(rootDir, filePath, raw);
+    findings.push(...integrity.findings);
     graph.agentSkills.set(
       filePath,
       new Set(getStringListField(parsed.data, "skills")),
