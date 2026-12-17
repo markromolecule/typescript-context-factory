@@ -40,11 +40,14 @@ jobs:
       - name: "Check Prettier formatting"
         run: pnpm format:check
 
-      - name: "Typecheck TypeScript"
+      - name: "Typecheck maintenance scripts"
         run: pnpm typecheck
 
-      - name: "Build and validate context repository"
-        run: pnpm validate
+      - name: "Validate context repository (strict)"
+        run: pnpm validate:strict
+
+      - name: "Check principle reviewAfter and stalled contexts"
+        run: pnpm check:staleness
 
   publish-release:
     name: "Create GitHub Release"
@@ -59,19 +62,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: "Setup Node.js and pnpm"
-        uses: ./.github/actions/setup
-
-      - name: "Build release artifacts"
-        run: pnpm build
-
       - name: "Package release archive and checksums"
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           ARCHIVE_NAME="typescript-context-factory-${RELEASE_TAG}.tar.gz"
           tar -czf "$ARCHIVE_NAME" \
-            dist \
+            scripts \
             schemas \
             .principles \
             .rules \

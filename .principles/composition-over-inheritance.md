@@ -17,7 +17,9 @@ appliesTo:
     ".rules/typescript/ui/code-organization.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Gamma, Helm, Johnson, Vlissides — Design Patterns: Elements of Reusable Object-Oriented Software (1994), Ch. 1"
+  - "Joshua Bloch — Effective Java (3rd ed.), Item 18: Favor composition over inheritance"
 tags:
   [composition, inheritance, principles, architecture, typescript, clean-code]
 ---

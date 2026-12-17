@@ -19,7 +19,9 @@ appliesTo:
     ".rules/typescript/ui/frontend.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Bertrand Meyer — Object-Oriented Software Construction (1988)"
+  - "Robert C. Martin — Clean Architecture (2017), Ch. 8: OCP"
 tags: [solid, ocp, open-closed, architecture, principles]
 ---
 

@@ -33,7 +33,9 @@ appliesTo:
     ".rules/typescript/ui/interaction-feedback.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Robert C. Martin — Clean Architecture (2017), Ch. 7: SRP"
+  - "David L. Parnas — On the Criteria To Be Used in Decomposing Systems into Modules, CACM (1972)"
 tags: [solid, srp, single-responsibility, architecture, principles]
 ---
 

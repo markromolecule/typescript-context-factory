@@ -37,7 +37,7 @@ Instead of relying on ad-hoc prompts or scattered guidelines, this factory treat
 
 - **Encode architectural principles once** — Reuse canonical TypeScript guides in [`.principles/`](.principles/) (SOLID, KISS, Composition over Inheritance, Law of Demeter).
 - **Standardize agent workflows** — Organize role-specific agents under [`.agents/`](.agents/) with dedicated `AGENT.md` metadata and `prompts/`.
-- **Catch drift automatically** — Validate Markdown frontmatter against `schemas/*.schema.json` using the TypeScript CLI in [`app/src/`](app/src/).
+- **Catch drift automatically** — Validate Markdown frontmatter, skill/agent integrity, cross-references, and `reviewAfter` staleness using zero-build TypeScript scripts in [`scripts/`](scripts/) and automated GitHub Actions (push/PR CI + daily maintenance cron).
 - **Consistent formatting** — Format `.ts`, `.md`, and `.json` files with shared Prettier rules (`.prettierrc` + `.prettierignore`).
 
 ---
@@ -60,7 +60,7 @@ All Markdown context documents use YAML frontmatter validated against Draft 2020
 
 ## Getting Started
 
-Requires **Node.js >= 22** and **pnpm**:
+Requires **Node.js >= 22.18** and **pnpm**:
 
 ```bash
 git clone https://github.com/markromolecule/typescript-context-factory.git
@@ -73,12 +73,13 @@ pnpm install
 ## Formatting & Validation
 
 ```bash
-pnpm typecheck        # Run strict TypeScript type-checking
-pnpm build            # Compile app/src -> dist/
-pnpm validate         # Validate schemas & report frontmatter status across all docs
-pnpm validate:strict  # Fail with exit code 1 on any schema violation
-pnpm format           # Format .ts, .md, and .json files with Prettier
-pnpm format:check     # Verify Prettier formatting without writing changes
+pnpm typecheck          # Run strict TypeScript type-checking (no build step)
+pnpm validate           # Validate schemas, integrity & cross-refs across all docs
+pnpm validate:strict    # Fail with exit code 1 on any schema or integrity violation
+pnpm check:staleness    # Flag overdue principle reviewAfter dates & stalled contexts
+pnpm sync-skills        # Export flat skills with portable links to AI client folders
+pnpm format             # Format .ts, .md, and .json files with Prettier
+pnpm format:check       # Verify Prettier formatting without writing changes
 ```
 
 ---
@@ -86,5 +87,5 @@ pnpm format:check     # Verify Prettier formatting without writing changes
 ## Contributing
 
 1. Keep every context document modular and aligned with its schema in [`schemas/`](schemas/).
-2. Run `pnpm typecheck`, `pnpm validate`, and `pnpm format:check` before committing.
+2. Run `pnpm typecheck`, `pnpm validate:strict`, `pnpm check:staleness`, and `pnpm format:check` before committing.
 3. Follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat:`, `docs:`, `chore:`).

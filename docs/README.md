@@ -10,4 +10,4 @@ Architecture decision records (ADRs), onboarding guides, and deep-dive documenta
 
 ## Guides
 
-- [Usage & Submodule Setup Guide (`HOME.md`)](./guide/HOME.md) — How to add `typescript-context-factory` as a Git submodule, install skills across AI tools, and run the `ctx` CLI.
+- [Usage & Submodule Setup Guide (`HOME.md`)](./guide/HOME.md) — How to add `typescript-context-factory` as a Git submodule, sync skills across AI tools, and run maintenance scripts.

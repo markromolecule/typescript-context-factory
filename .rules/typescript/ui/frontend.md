@@ -22,7 +22,7 @@ This rule defines the core guidelines for frontend styling. It replaces generic 
 
 - **Check repo-root `DESIGN.md` before any styling or component edit:** Every task that creates, styles, or modifies UI components, screens, layouts, or stylesheets MUST read the repository's root `DESIGN.md` first and use its declared tokens, typography scale, spacing grid, radii, elevation, and motion curves.
 - **No ad-hoc token invention:** Never hardcode raw hex values, arbitrary spacing, or unapproved font stacks when `DESIGN.md` defines semantic tokens. If a required token is missing, propose adding it to `DESIGN.md` first.
-- **Missing `DESIGN.md` fallback:** If the repository has no root `DESIGN.md`, pause and instruct the user to run the `ui-ux` skill (checking mood boards first) or `ctx scaffold design <project>` before inventing a visual system.
+- **Missing `DESIGN.md` fallback:** If the repository has no root `DESIGN.md`, pause and instruct the user to run the `ui-ux` skill (checking mood boards first) and scaffold from `.templates/DESIGN.md` before inventing a visual system.
 - **Four-pillar anti-slop discipline:** Align all UI craft with `emil-design-eng` (snappy interruptible motion, origin-aware overlays, tactile press feedback), `apple-design` (concentric radii, optical alignment, spring physics, mobile safe areas and 44×44pt targets), `better-ui` (hairline borders, layered shadows, `tabular-nums`, explicit interactive states), and `ui-ux-pro-max` (WCAG AA contrast, SVG-only iconography, CLS stability, structured design tokens).
 
 ## Anti-Patterns to Avoid

@@ -35,7 +35,7 @@ Establish a mood-board-grounded `DESIGN.md` at the user's repository root and en
 
 ### 2. Create or Update Repo-Root `DESIGN.md`
 
-- Scaffold repo-root `DESIGN.md` from [`.templates/DESIGN.md`](../../../.templates/DESIGN.md) (or run `ctx scaffold design <project>`).
+- Scaffold repo-root `DESIGN.md` from [`.templates/DESIGN.md`](../../../.templates/DESIGN.md).
 - Populate every section with concrete values derived from the mood board: Design Dials, Primitive/Semantic/Component color tokens (Light + Dark), Web + Mobile typography scale, 4px/8px spacing & safe areas, concentric radii, shadows/materials, motion/spring tokens, component state contracts, and anti-slop rules.
 - Verify WCAG AA contrast (≥ 4.5:1 body, ≥ 3:1 large/UI) and present `DESIGN.md` for user approval before component implementation.
 

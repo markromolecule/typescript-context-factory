@@ -33,8 +33,8 @@ jobs:
       - name: "Check Prettier formatting"
         run: pnpm format:check
 
-  build:
-    name: "Typecheck & Build (Node ${{ matrix.node-version }})"
+  typecheck:
+    name: "Typecheck (Node ${{ matrix.node-version }})"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -52,11 +52,8 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
 
-      - name: "Typecheck TypeScript"
+      - name: "Typecheck maintenance scripts"
         run: pnpm typecheck
-
-      - name: "Build project"
-        run: pnpm build
 
   validate-context:
     name: "Validate Context & Schemas"
@@ -71,10 +68,8 @@ jobs:
       - name: "Setup Node.js and pnpm"
         uses: ./.github/actions/setup
 
-      # Switch to `pnpm validate:strict` once all draft context documents
-      # satisfy every required schema field (e.g. principle sources & agent specs).
-      - name: "Validate schemas and Markdown frontmatter"
-        run: pnpm validate
+      - name: "Validate schemas, integrity, and cross-references (strict)"
+        run: pnpm validate:strict
 
   ci-gate:
     name: "CI Gate"
@@ -83,19 +78,19 @@ jobs:
     if: always()
     needs:
       - format
-      - build
+      - typecheck
       - validate-context
     steps:
       - name: "Verify all CI jobs succeeded"
         env:
           FORMAT_RESULT: ${{ needs.format.result }}
-          BUILD_RESULT: ${{ needs.build.result }}
+          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           VALIDATE_RESULT: ${{ needs.validate-context.result }}
         run: |
-          if [[ "$FORMAT_RESULT" != "success" || "$BUILD_RESULT" != "success" || "$VALIDATE_RESULT" != "success" ]]; then
+          if [[ "$FORMAT_RESULT" != "success" || "$TYPECHECK_RESULT" != "success" || "$VALIDATE_RESULT" != "success" ]]; then
             echo "One or more CI jobs failed:"
             echo "  format:           $FORMAT_RESULT"
-            echo "  build:            $BUILD_RESULT"
+            echo "  typecheck:        $TYPECHECK_RESULT"
             echo "  validate-context: $VALIDATE_RESULT"
             exit 1
           fi

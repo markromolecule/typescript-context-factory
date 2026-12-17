@@ -25,7 +25,9 @@ appliesTo:
     ".rules/typescript/ui/code-organization.md",
   ]
 supersedes: []
-sources: []
+sources:
+  - "Robert C. Martin — The Dependency Inversion Principle, C++ Report (1996)"
+  - "Robert C. Martin — Clean Architecture (2017), Ch. 11: DIP"
 tags: [solid, dip, dependency-inversion, architecture, principles]
 ---
 
