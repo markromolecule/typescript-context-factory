@@ -41,7 +41,10 @@ interface Repository<T> {
   findBatch(ids: string[]): Promise<T[]>;
 }
 export class SpeculativeUserRepository implements Repository<User> {
-  async findById(id: string, options?: QueryOptions<User>): Promise<User | null> {
+  async findById(
+    id: string,
+    options?: QueryOptions<User>,
+  ): Promise<User | null> {
     return db.querySingle("SELECT * FROM users WHERE id = $1", [id]);
   }
   async findBatch(ids: string[]): Promise<User[]> {
@@ -50,8 +53,14 @@ export class SpeculativeUserRepository implements Repository<User> {
 }
 
 // CONFORMING: Direct, focused implementation satisfying the present requirement
-export async function findUserById(db: SqlClient, id: string): Promise<User | null> {
-  const row = await db.querySingle<UserRow>("SELECT id, email, name FROM users WHERE id = $1", [id]);
+export async function findUserById(
+  db: SqlClient,
+  id: string,
+): Promise<User | null> {
+  const row = await db.querySingle<UserRow>(
+    "SELECT id, email, name FROM users WHERE id = $1",
+    [id],
+  );
   return row ? toUser(row) : null;
 }
 ```
@@ -66,8 +75,13 @@ interface Rule<T> {
 }
 class Pipeline<T> {
   private rules: Rule<T>[] = [];
-  add(rule: Rule<T>): this { this.rules.push(rule); return this; }
-  run(target: T): string[] { return this.rules.filter((r) => !r.eval(target)).map((r) => r.code); }
+  add(rule: Rule<T>): this {
+    this.rules.push(rule);
+    return this;
+  }
+  run(target: T): string[] {
+    return this.rules.filter((r) => !r.eval(target)).map((r) => r.code);
+  }
 }
 
 // CONFORMING: Direct declarative schema validation
@@ -88,11 +102,19 @@ export function validateSignupInput(input: unknown): SignupInput {
 
 ```typescript
 // NON-CONFORMING: Fragile multi-level inheritance hierarchy
-abstract class BaseEntity { id = crypto.randomUUID(); }
-abstract class AuditableEntity extends BaseEntity { abstract logAudit(action: string): void; }
-abstract class NotifiableEntity extends AuditableEntity { abstract sendNotification(msg: string): Promise<void>; }
+abstract class BaseEntity {
+  id = crypto.randomUUID();
+}
+abstract class AuditableEntity extends BaseEntity {
+  abstract logAudit(action: string): void;
+}
+abstract class NotifiableEntity extends AuditableEntity {
+  abstract sendNotification(msg: string): Promise<void>;
+}
 export class UserAccount extends NotifiableEntity {
-  constructor(public email: string) { super(); }
+  constructor(public email: string) {
+    super();
+  }
   logAudit(action: string): void {}
   async sendNotification(msg: string): Promise<void> {}
 }
@@ -111,12 +133,15 @@ export interface Notifier {
 export async function updateUserEmail(
   user: UserAccount,
   newEmail: string,
-  deps: { logger: AuditLogger; notifier?: Notifier }
+  deps: { logger: AuditLogger; notifier?: Notifier },
 ): Promise<UserAccount> {
   const updated = { ...user, email: newEmail };
   deps.logger.log(user.id, `email_updated_to_${newEmail}`);
   if (deps.notifier) {
-    await deps.notifier.notify(newEmail, "Your email address has been updated.");
+    await deps.notifier.notify(
+      newEmail,
+      "Your email address has been updated.",
+    );
   }
   return updated;
 }
@@ -130,7 +155,10 @@ class OrderProcessor {
   processDiscount(order: Order, discountRate: number): void {
     if (order.getCustomer().getLoyaltyAccount().getTier() === "VIP") {
       const pts = order.getCustomer().getLoyaltyAccount().getPoints();
-      order.getCustomer().getLoyaltyAccount().setPoints(pts + 100);
+      order
+        .getCustomer()
+        .getLoyaltyAccount()
+        .setPoints(pts + 100);
       order.getPaymentDetails().setDiscount(discountRate);
     }
   }

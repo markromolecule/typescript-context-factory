@@ -10,11 +10,7 @@ appliesTo:
     "**/app/**/*.css",
   ]
 layers: ["ui", "components"]
-principles:
-  [
-    ".principles/open-closed.md",
-    ".principles/kiss.md",
-  ]
+principles: [".principles/open-closed.md", ".principles/kiss.md"]
 alwaysApply: false
 ---
 

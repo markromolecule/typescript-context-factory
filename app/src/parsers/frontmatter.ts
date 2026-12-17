@@ -7,9 +7,12 @@ export interface ParsedFrontmatter {
 }
 
 /**
- * Extracts and parses YAML frontmatter delimited by `---` from a Markdown file.
+ * Extracts and parses a leading YAML frontmatter block delimited by `---`
+ * from a Markdown string, returning both the parsed data and remaining body.
+ * Throws if an opening `---` delimiter has no matching closing `---`.
  */
 export function parseMarkdownFrontmatter(markdown: string): ParsedFrontmatter {
+  // Normalize Windows CRLF endings before slicing delimiters.
   const normalized = markdown.replace(/\r\n/g, "\n");
   if (!normalized.startsWith("---\n")) {
     return {
@@ -19,6 +22,7 @@ export function parseMarkdownFrontmatter(markdown: string): ParsedFrontmatter {
     };
   }
 
+  // Match a closing `---` followed by body content or immediately at EOF.
   const closingIndex = normalized.indexOf("\n---\n", 4);
   const closingAtEnd = normalized.endsWith("\n---")
     ? normalized.length - 4

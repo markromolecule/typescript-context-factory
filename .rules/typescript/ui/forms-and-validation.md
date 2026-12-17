@@ -9,11 +9,7 @@ appliesTo:
     "**/app/**/*.tsx",
   ]
 layers: ["ui", "components"]
-principles:
-  [
-    ".principles/kiss.md",
-    ".principles/single-responsibility.md",
-  ]
+principles: [".principles/kiss.md", ".principles/single-responsibility.md"]
 alwaysApply: false
 ---
 

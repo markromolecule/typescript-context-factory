@@ -5,11 +5,7 @@ scope: Loading, empty, success, error, optimistic, disabled, and retry states in
 appliesTo:
   ["**/src/**/components/**/*.tsx", "**/src/**/ui/**/*.tsx", "**/app/**/*.tsx"]
 layers: ["ui", "components"]
-principles:
-  [
-    ".principles/single-responsibility.md",
-    ".principles/kiss.md",
-  ]
+principles: [".principles/single-responsibility.md", ".principles/kiss.md"]
 alwaysApply: false
 ---
 

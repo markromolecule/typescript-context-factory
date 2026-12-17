@@ -38,6 +38,8 @@ jobs:
 
   codeql:
     name: "CodeQL Analysis"
+    # GitHub Code Scanning requires a public repo or GitHub Advanced Security.
+    if: ${{ github.event.repository.private == false }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

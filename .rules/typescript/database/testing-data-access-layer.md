@@ -17,10 +17,7 @@ appliesTo:
   ]
 layers: ["database", "data"]
 principles:
-  [
-    ".principles/liskov-substitution.md",
-    ".principles/dependency-inversion.md",
-  ]
+  [".principles/liskov-substitution.md", ".principles/dependency-inversion.md"]
 alwaysApply: true
 ---
 
