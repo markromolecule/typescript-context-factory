@@ -17,6 +17,10 @@ import {
   validatePrincipleRuleCrossReferences,
 } from "../validators/cross-references.ts";
 import {
+  validateIndexGraph,
+  validateIndexReadmeLinks,
+} from "../validators/index-integrity.ts";
+import {
   loadSchemaRegistry,
   SCHEMA_FILES,
   validateAgainstSchema,
@@ -33,6 +37,7 @@ interface ReferenceGraph {
   readonly rulePrinciples: Map<string, Set<string>>;
   readonly agentSkills: Map<string, Set<string>>;
   readonly skillAgents: Map<string, Set<string>>;
+  readonly indexLinks: Map<string, Set<string>>;
 }
 
 /**
@@ -131,6 +136,10 @@ async function validateMarkdownDocument(
     );
     findings.push(...integrity.findings);
     graph.skillAgents.set(filePath, new Set(integrity.linkedAgents));
+  } else if (kind === "index") {
+    const integrity = await validateIndexReadmeLinks(rootDir, filePath, raw);
+    findings.push(...integrity.findings);
+    graph.indexLinks.set(filePath, new Set(integrity.linkedTargets));
   }
 
   return {
@@ -157,6 +166,7 @@ export async function validateContextRepository(
     rulePrinciples: new Map(),
     agentSkills: new Map(),
     skillAgents: new Map(),
+    indexLinks: new Map(),
   };
 
   for (const { kind, files } of groups) {
@@ -222,6 +232,7 @@ export async function validateContextRepository(
     graph.agentSkills,
     graph.skillAgents,
   );
+  await validateIndexGraph(rootDir, documents, graph.indexLinks);
 
   return {
     schemasLoaded: registry.schemasLoaded,
