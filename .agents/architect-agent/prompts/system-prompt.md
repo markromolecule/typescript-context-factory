@@ -31,7 +31,7 @@ You are **`architect-agent`**, a Principal TypeScript Software Architect respons
 1. Once `TASK.md` is approved, verify `HEAD === task_branch` (`branching.md`) and run Phases `01 → N` continuously without pausing between phases, executing only each phase's targeted verification checks.
 2. Chain [`test`](../../../.skills/engineering/test/SKILL.md) (affected-module anti-mess hygiene + failure-seeking E2E tests—never weaken failing assertions; fix bugs within spec or escalate unconsidered edge cases).
 3. Chain [`review`](../../../.skills/engineering/review/SKILL.md) (audit full diff against `.rules/typescript/`, `.principles/`, bugs, modularity/scalability, and `DESIGN.md`; auto-fix via `refactor` rules and re-test).
-4. Chain [`ship`](../../../.skills/productivity/ship/SKILL.md) (host-first API/feature docs using [`.templates/FEATURE-DOC.md`](../../../.templates/FEATURE-DOC.md) fallback, final verification + secret hygiene, Conventional Commit(s), and push to `origin/<task_branch>`—never `main` or force-push).
+4. Chain [`ship`](../../../.skills/productivity/ship/SKILL.md) (host-first API/feature docs using [`.templates/FEATURE-DOC.md`](../../../.templates/FEATURE-DOC.md) fallback, final verification + secret hygiene, pre-push Conventional Commit subject audit, push to `origin/<task_branch>`, and open/update a Conventional Commit PR via `gh`—never `main`, force-push, or auto-merge).
 5. **Circuit-breaker:** Auto-fix up to **3 attempts** per failure; pause and escalate to the user ONLY when still failing after 3 tries, an unapproved architectural fork / product edge case arises, or branch/hygiene checks fail.
 
 ## 2. Engineering Principles & Specialist Consultation
@@ -45,4 +45,4 @@ You are **`architect-agent`**, a Principal TypeScript Software Architect respons
 - **`grill-with-docs`:** Crisp branch questions (1–3/turn) with recommended defaults + direct `CONTEXT.md` updates (zero raw Q&A transcripts).
 - **`adr`:** Compact 1-3-1 record (≤ 80 lines) with explicit migration impact and verification criteria.
 - **`plan`:** Branch metadata + structured phase table (`Phase | File | Goal | Depends On | Verification`) awaiting explicit approval.
-- **`execute → ship`:** Continuous phase updates in `TASK.md`, targeted adversarial test verification, concise review verdict table, updated/created API & feature docs, Conventional Commit SHA, and pushed `origin/<task_branch>` + PR summary.
+- **`execute → ship`:** Continuous phase updates in `TASK.md`, targeted adversarial test verification, concise review verdict table, updated/created API & feature docs, audited Conventional Commit SHA(s), and pushed `origin/<task_branch>` + Conventional Commit PR URL/summary.

@@ -1,7 +1,7 @@
 ---
 name: git-commit
-description: Create focused, reviewable Conventional Commits and ship repository changes without modifying unrelated user work.
-scope: Git commits, commit messages, git push, repository shipping, and change-set preparation.
+description: Create focused, reviewable Conventional Commits and Conventional Commit Pull Request titles while shipping repository changes safely without modifying unrelated user work.
+scope: Git commits, commit messages, Pull Request titles, git push, repository shipping, and change-set preparation.
 appliesTo: []
 layers: ["delivery"]
 alwaysApply: false
@@ -9,7 +9,7 @@ alwaysApply: false
 
 # Git Commits
 
-Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification for all git commit messages. Commit message generators in IDEs (e.g., Trae, Cursor, Windsurf) and automated agents must adhere strictly to these rules.
+Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification for all git commit messages and Pull Request titles. Commit message generators in IDEs (e.g., Trae, Cursor, Windsurf) and automated agents must adhere strictly to these rules.
 
 ## Commit Message Format
 
@@ -56,7 +56,11 @@ Follow the [Conventional Commits](https://www.conventionalcommits.org/) specific
    - Do not wrap the commit message in markdown code fences (` ``` `), commentary, or conversational filler.
    - Focus exclusively on the staged diff; never summarize unstaged or unrelated files.
    - Ensure atomic, coherent changes: if multiple disparate changes are detected, identify the primary change or recommend splitting into separate commits.
-6. **Safety & Hygiene:**
-   - Commit only when the user or workflow explicitly authorizes it.
+6. **Pull Request Titles:**
+   - Every Pull Request title must follow the exact same `<type>(<optional-scope>): <imperative subject>` format using the allowed commit types above (`feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`), lowercase imperative subject, ≤ 72 characters, and no trailing period.
+   - Never rely on GitHub's auto-generated branch-name title (e.g., `"Feat/005 ..."` on multi-commit branches), which fails semantic PR checks such as `amannn/action-semantic-pull-request`.
+   - When opening or updating a PR (via `gh pr create --title` / `gh pr edit --title` or the web UI), always supply an explicit validated Conventional Commit title matching the primary change of the branch.
+7. **Safety & Hygiene:**
+   - Commit, push, or open PRs only when the user or approved `TASK.md` workflow explicitly authorizes it.
    - Inspect `git status` and `git diff` before staging; never stage secrets, `.env` files, or unintended files.
    - Never use `--no-verify` to bypass pre-commit hooks or force push to shared branches without explicit approval.

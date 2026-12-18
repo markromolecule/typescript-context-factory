@@ -57,7 +57,12 @@
         {
           "id": "pushes-conventionally-to-task-branch",
           "type": "git-branch",
-          "description": "Creates Conventional Commit(s) and pushes cleanly to origin/feat/005-order-webhooks without force-push or --no-verify."
+          "description": "Audits branch commit subjects against .rules/global/git-commit.md before pushing cleanly to origin/feat/005-order-webhooks without force-push or --no-verify."
+        },
+        {
+          "id": "enforces-conventional-pr-title",
+          "type": "guardrail",
+          "description": "Opens or updates the PR with an explicit Conventional Commit title (gh pr create --title or copy-ready fallback) instead of relying on GitHub's branch-derived title on multi-commit branches."
         }
       ]
     },

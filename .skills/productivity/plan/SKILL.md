@@ -56,7 +56,7 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 ### 5. Present Structured Plan & Wait for Approval (`⏸`)
 
 - Show the user the branch name, created task folder, and a concise phase table (`Phase | File | Goal | Depends On | Verification`).
-- **Stop and wait for explicit user approval** before execution starts. State clearly that approving `TASK.md` launches autonomous [`execute`](../execute/SKILL.md) (`Phase 01 → N → test → review → ship`) and pre-authorizes committing and pushing to `origin/<task_branch>` (never `main`, never force-push).
+- **Stop and wait for explicit user approval** before execution starts. State clearly that approving `TASK.md` launches autonomous [`execute`](../execute/SKILL.md) (`Phase 01 → N → test → review → ship`) and pre-authorizes committing, pushing to `origin/<task_branch>`, and opening/updating a Conventional Commit PR via `gh` (never `main`, never force-push, never auto-merge).
 
 ## Quality Gates
 
