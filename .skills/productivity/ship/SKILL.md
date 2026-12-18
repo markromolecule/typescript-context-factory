@@ -13,6 +13,7 @@ Ensure every new public interface, API endpoint, and user-facing feature is accu
 
 - **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (final verification gate, technical accuracy of API/contract docs, clean Git delivery).
 - **Collaborator:** [`pm-agent`](../../../.agents/pm-agent/AGENT.md) (verifies shipped documentation aligns with `CONTEXT.md` goals, actors, and scope).
+- **Specialist Consultants (lazy-loaded only if touched):** [`devops-agent`](../../../.agents/devops-agent/AGENT.md) (CI checks, env/secrets hygiene, deploy & rollback readiness).
 
 ## Procedure
 
@@ -20,9 +21,9 @@ Ensure every new public interface, API endpoint, and user-facing feature is accu
 
 Inspect `git diff <base_commit>...HEAD` for any added or modified HTTP/RPC endpoints (e.g., `POST /api/<feature>`), CLI commands, schemas, configuration, or user-facing workflows:
 
-- **Host-first rule:** If the repository already maintains API/feature docs (OpenAPI/Swagger specs, `docs/api/`, `docs/features/`, `README.md`), **update those existing docs in place** instead of creating duplicate doc trees.
+- **Host-first rule ([`api-documentation.md`](../../../.rules/typescript/api/api-documentation.md)):** Ensure every added or modified HTTP endpoint is registered in the project's **OpenAPI 3.1 (Scalar/Swagger)** spec AND update existing host docs (`docs/api/`, `docs/features/`, `README.md`) in place instead of creating duplicate doc trees.
 - **Template fallback:** If no host doc exists for the added surface, create a lean doc from [`.templates/FEATURE-DOC.md`](../../../.templates/FEATURE-DOC.md):
-  - HTTP/RPC endpoints → `docs/api/<feature>.md` (method + path, auth/permissions, request/response schemas, status/error codes, runnable curl/TS examples).
+  - HTTP/RPC endpoints → `docs/api/<domain>/<resource>.md` (plus link in `docs/api/README.md` alongside the live Scalar/Swagger UI URL; include auth/RBAC, behavior, error recovery, and runnable curl/TS examples).
   - Non-API features → `docs/features/<feature>.md` (purpose, entry points, config/env, verified edge cases).
 - Skip creating a new doc file when the change is purely internal refactoring with zero public API, route, config, or behavioral change.
 
@@ -53,6 +54,6 @@ Present a concise final summary with:
 
 ## Quality Gates
 
-- All newly added or changed endpoints/features are accurately documented (host-first or `.templates/FEATURE-DOC.md`).
+- All newly added or changed endpoints/features are accurately documented in both OpenAPI (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` (or `.templates/FEATURE-DOC.md` fallback).
 - Zero failing checks, zero secrets/stray files, and `HEAD === task_branch !== main`.
 - Conventional Commits strictly followed; pushed cleanly to `origin/<task_branch>` without force-push or `--no-verify`.

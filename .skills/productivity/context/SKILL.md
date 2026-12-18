@@ -12,7 +12,7 @@ Establish a single, token-efficient source of truth for a feature and drive the 
 
 - **Primary Owner:** [`pm-agent`](../../../.agents/pm-agent/AGENT.md) (requirements, actors, scope, non-goals, ready gate).
 - **Collaborator:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (invoked via `grill-with-docs` and `adr` for technical boundaries and tradeoffs).
-- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` (UI/UX & design systems), `db-agent` (schema/queries), `devops-agent` (infra/CI).
+- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` (UI/UX & design systems), [`db-agent`](../../../.agents/db-agent/AGENT.md) (schema/Prisma/Kysely queries), [`devops-agent`](../../../.agents/devops-agent/AGENT.md) (CI/CD, env/secrets, deploys).
 
 ## Output Layout
 

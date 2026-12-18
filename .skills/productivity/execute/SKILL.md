@@ -12,7 +12,7 @@ Run an approved `docs/tasks/<NNN>-<feature>-<date>/TASK.md` continuously from **
 ## Agent Role Ownership
 
 - **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (continuous phase execution, rule/principle adherence, circuit-breaker judgment, post-phase orchestration).
-- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` when a phase creates or styles UI components (`DESIGN.md` read-first); `db-agent` / `devops-agent` (future stubs).
+- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` (UI/DESIGN.md read-first), [`db-agent`](../../../.agents/db-agent/AGENT.md) (schemas/migrations/Prisma-Kysely), [`devops-agent`](../../../.agents/devops-agent/AGENT.md) (CI/CD, env/secrets, deploy configs).
 
 ## Entry Guardrails (Verify Before Editing Any File)
 

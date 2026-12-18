@@ -12,7 +12,7 @@ Audit the branch diff for bugs, security gaps, `.rules/typescript/` compliance, 
 ## Agent Role Ownership
 
 - **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (correctness, TypeScript rules, modularity/scalability, auto-remediation).
-- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` when UI components or stylesheets changed (verify against repo-root `DESIGN.md`).
+- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` (UI components & `DESIGN.md`), [`db-agent`](../../../.agents/db-agent/AGENT.md) (Prisma/Kysely split, N+1, ESR indexes), [`devops-agent`](../../../.agents/devops-agent/AGENT.md) (CI, secrets/env, healthchecks, release safety).
 - **Supporting Skills & Reference:** [`references/review-checklist.md`](./references/review-checklist.md), [`refactor`](../refactor/SKILL.md), [`test`](../test/SKILL.md).
 
 ## Procedure
