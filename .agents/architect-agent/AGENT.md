@@ -18,6 +18,7 @@ workflows:
   - "context (draft) -> grill-with-docs (grilling ⏸) -> adr (proposed ⏸ -> accepted) -> context (ready ⏸) -> plan (tasks ⏸) -> execute (Phase 01..N) -> test -> review -> ship"
 rules:
   - ".rules/global/1-3-1-rule.md"
+  - ".rules/typescript/api/api-documentation.md"
   - ".rules/typescript/api/module-architecture.md"
   - ".rules/typescript/api/controllers-and-routes.md"
   - ".rules/typescript/api/service-layer.md"

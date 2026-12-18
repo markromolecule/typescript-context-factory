@@ -18,6 +18,7 @@ appliesTo:
     ".rules/typescript/common/project-structure.md",
     ".rules/typescript/common/runtime-validation.md",
     ".rules/typescript/common/type-safety.md",
+    ".rules/typescript/database/prisma-orm.md",
     ".rules/typescript/database/query-optimization-and-pagination.md",
     ".rules/typescript/hooks/zustand-store.md",
     ".rules/typescript/ui/dialogs-and-overlays.md",

@@ -11,10 +11,13 @@ lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
 appliesTo:
   [
+    ".rules/typescript/api/api-documentation.md",
     ".rules/typescript/api/data-access-via-api.md",
     ".rules/typescript/api/dto-and-serialization.md",
     ".rules/typescript/common/module-and-imports.md",
     ".rules/typescript/database/data-access-via-db.md",
+    ".rules/typescript/database/kysely-queries.md",
+    ".rules/typescript/database/prisma-orm.md",
     ".rules/typescript/database/query-optimization-and-pagination.md",
     ".rules/typescript/hooks/custom-hooks.md",
     ".rules/typescript/hooks/query-hooks.md",

@@ -1,6 +1,6 @@
 ---
 name: query-optimization-and-pagination
-description: Enforce high-performance database querying, Kysely runtime standards, cursor/keyset pagination, bounded limits, ESR composite indexing, and isolated facet aggregations.
+description: Enforce high-performance database querying across hybrid Prisma/Kysely boundaries, cursor/keyset pagination, bounded limits, ESR composite indexing, and isolated facet aggregations.
 scope: Repositories, query builders, pagination DTOs, multi-table joins, search facets, and query indexes.
 appliesTo:
   ["src/**/db/**/*.ts", "src/**/repositories/**/*.ts", "**/*.repository.ts"]
@@ -18,10 +18,9 @@ alwaysApply: true
 
 ## Runtime query layer boundary
 
-- Use Prisma exclusively for schema definitions (`schema.prisma`), migrations, seeders, and generated TypeScript types (`prisma-kysely`).
-- Use Kysely as the sole runtime query builder for all read and write queries (simple lookups, multi-table joins, dynamic filters, aggregations, CTEs, and bulk mutations).
-- Never use Prisma Client for runtime queries in production data layers to prevent runtime object hydration bloat and unmonitored N+1 query loops.
-- Select explicit columns at public boundaries (`select(['id', 'title', 'status'])`); strictly prohibit `selectAll()` across tables or relations.
+- Use **Prisma** for schema definitions (`schema.prisma`), migrations, seeders, generated types (`prisma-kysely`), and standard runtime CRUD (`prisma-orm.md`).
+- Use **Kysely** (`kysely-queries.md`) for complex multi-table joins, dynamic filters, CTEs/window functions, aggregations/facet counts, high-volume cursor/keyset pagination, and bulk mutations.
+- Select explicit columns at public boundaries (Prisma `select` or Kysely `select(['id', 'title', 'status'])`); strictly prohibit `selectAll()`, unbounded nested `include` trees, and N+1 query loops.
 
 ## Keyset and cursor pagination
 
@@ -64,6 +63,6 @@ Test cursor pagination forward and backward traversals, limit boundary capping (
 
 ## Governing Principles
 
-- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Separate schema/migration ownership (Prisma) from runtime querying (Kysely) and decouple list queries from facet or total count aggregations.
-- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Project only required columns (`select([...])`) at public boundaries instead of using `selectAll()`.
+- [Single Responsibility Principle](../../../.principles/single-responsibility.md) — Keep standard CRUD in Prisma (`prisma-orm.md`), route complex SQL and high-volume queries to Kysely (`kysely-queries.md`), and decouple list queries from facet or total count aggregations.
+- [Interface Segregation Principle](../../../.principles/interface-segregation.md) — Project only required columns (`select`) at public boundaries instead of using `selectAll()` or unbounded `include` trees.
 - [Keep It Simple, Stupid (KISS)](../../../.principles/kiss.md) — Prefer direct `limit + 1` cursor seeks and ESR-aligned indexes over complex offset scans or full-table `COUNT(*)` queries.

@@ -19,6 +19,7 @@ appliesTo:
     ".rules/typescript/common/project-structure.md",
     ".rules/typescript/common/runtime-validation.md",
     ".rules/typescript/database/data-access-via-db.md",
+    ".rules/typescript/database/kysely-queries.md",
   ]
 supersedes: []
 sources:
