@@ -80,26 +80,127 @@ export function validatePrincipleRuleCrossReferences(
 }
 
 /**
- * Enforces bidirectional consistency between `.agents/<name>/AGENT.md` (`skills`)
- * and `.skills/` (`SKILL.md` agent links):
- * - Every skill listed by an agent must exist and link back to that agent.
- * - Every agent linked by a skill must exist and declare that skill in `skills`.
+ * Enforces parity between YAML frontmatter cross-reference lists and Markdown
+ * body links inside `.principles/*.md` (`appliesTo`) and `.rules/typescript/`
+ * (`principles`) so human-readable cross-references never drift from metadata.
+ */
+export function validatePrincipleRuleBodyParity(
+  documents: DocumentValidationResult[],
+  principleAppliesTo: ReadonlyMap<string, ReadonlySet<string>>,
+  principleBodyLinks: ReadonlyMap<string, ReadonlySet<string>>,
+  rulePrinciples: ReadonlyMap<string, ReadonlySet<string>>,
+  ruleBodyLinks: ReadonlyMap<string, ReadonlySet<string>>,
+): void {
+  const docsByPath = new Map(documents.map((doc) => [doc.filePath, doc]));
+
+  for (const [principlePath, appliesTo] of principleAppliesTo) {
+    const doc = docsByPath.get(principlePath);
+    const bodyLinks = principleBodyLinks.get(principlePath);
+    if (doc === undefined || bodyLinks === undefined) {
+      continue;
+    }
+
+    const bodyTsRules = new Set(
+      [...bodyLinks].filter((link) => link.startsWith(".rules/typescript/")),
+    );
+
+    for (const rulePath of appliesTo) {
+      if (
+        rulePath.startsWith(".rules/typescript/") &&
+        !bodyTsRules.has(rulePath)
+      ) {
+        recordFinding(
+          doc,
+          "/body-links",
+          `Frontmatter appliesTo "${rulePath}" is missing from Markdown body cross-references.`,
+        );
+      }
+    }
+
+    for (const rulePath of bodyTsRules) {
+      if (!appliesTo.has(rulePath)) {
+        recordFinding(
+          doc,
+          "/body-links",
+          `Markdown body links "${rulePath}" which is missing from frontmatter appliesTo.`,
+        );
+      }
+    }
+  }
+
+  for (const [rulePath, principles] of rulePrinciples) {
+    const doc = docsByPath.get(rulePath);
+    const bodyLinks = ruleBodyLinks.get(rulePath);
+    if (doc === undefined || bodyLinks === undefined) {
+      continue;
+    }
+
+    const bodyPrinciples = new Set(
+      [...bodyLinks].filter(
+        (link) =>
+          link.startsWith(".principles/") && link !== ".principles/README.md",
+      ),
+    );
+
+    for (const principlePath of principles) {
+      if (!bodyPrinciples.has(principlePath)) {
+        recordFinding(
+          doc,
+          "/body-links",
+          `Frontmatter principle "${principlePath}" is missing from Markdown body Governing Principles.`,
+        );
+      }
+    }
+
+    for (const principlePath of bodyPrinciples) {
+      if (!principles.has(principlePath)) {
+        recordFinding(
+          doc,
+          "/body-links",
+          `Markdown body links "${principlePath}" which is missing from frontmatter principles.`,
+        );
+      }
+    }
+  }
+}
+
+/**
+ * Enforces bidirectional consistency between `.agents/<name>/AGENT.md`
+ * (`skills` and `consultedSkills`) and `.skills/` (`SKILL.md` agent links):
+ * - An agent must not list the same skill in both `skills` and `consultedSkills`.
+ * - Every skill listed in `skills` or `consultedSkills` must exist and link back.
+ * - Every agent linked by a skill must exist and list that skill in `skills` or `consultedSkills`.
  */
 export function validateAgentSkillCrossReferences(
   documents: DocumentValidationResult[],
   agentSkills: ReadonlyMap<string, ReadonlySet<string>>,
+  agentConsultedSkills: ReadonlyMap<string, ReadonlySet<string>>,
   skillAgents: ReadonlyMap<string, ReadonlySet<string>>,
 ): void {
   const docsByPath = new Map(documents.map((doc) => [doc.filePath, doc]));
+  const allAgentPaths = new Set([
+    ...agentSkills.keys(),
+    ...agentConsultedSkills.keys(),
+  ]);
 
-  // Agent -> Skill check.
-  for (const [agentPath, skills] of agentSkills) {
+  // Agent -> Skill checks (`skills` and `consultedSkills`).
+  for (const agentPath of allAgentPaths) {
     const doc = docsByPath.get(agentPath);
     if (doc === undefined) {
       continue;
     }
 
-    for (const skillPath of skills) {
+    const owned = agentSkills.get(agentPath) ?? new Set<string>();
+    const consulted = agentConsultedSkills.get(agentPath) ?? new Set<string>();
+
+    for (const skillPath of owned) {
+      if (consulted.has(skillPath)) {
+        recordFinding(
+          doc,
+          "/consultedSkills",
+          `Skill "${skillPath}" cannot be listed in both skills and consultedSkills.`,
+        );
+      }
       const referencedAgents = skillAgents.get(skillPath);
       if (referencedAgents === undefined) {
         recordFinding(
@@ -115,9 +216,26 @@ export function validateAgentSkillCrossReferences(
         );
       }
     }
+
+    for (const skillPath of consulted) {
+      const referencedAgents = skillAgents.get(skillPath);
+      if (referencedAgents === undefined) {
+        recordFinding(
+          doc,
+          "/consultedSkills",
+          `Referenced consulted skill "${skillPath}" does not exist.`,
+        );
+      } else if (!referencedAgents.has(agentPath)) {
+        recordFinding(
+          doc,
+          "/consultedSkills",
+          `Referenced consulted skill "${skillPath}" does not link back to "${agentPath}".`,
+        );
+      }
+    }
   }
 
-  // Skill -> Agent check.
+  // Skill -> Agent checks.
   for (const [skillPath, agents] of skillAgents) {
     const doc = docsByPath.get(skillPath);
     if (doc === undefined) {
@@ -125,18 +243,57 @@ export function validateAgentSkillCrossReferences(
     }
 
     for (const agentPath of agents) {
-      const referencedSkills = agentSkills.get(agentPath);
-      if (referencedSkills === undefined) {
+      if (!allAgentPaths.has(agentPath)) {
         recordFinding(
           doc,
           "/agents",
           `Linked agent "${agentPath}" does not exist.`,
         );
-      } else if (!referencedSkills.has(skillPath)) {
+        continue;
+      }
+
+      const owned = agentSkills.get(agentPath);
+      const consulted = agentConsultedSkills.get(agentPath);
+      const declared =
+        (owned?.has(skillPath) ?? false) ||
+        (consulted?.has(skillPath) ?? false);
+      if (!declared) {
         recordFinding(
           doc,
           "/agents",
-          `Linked agent "${agentPath}" does not list "${skillPath}" in skills.`,
+          `Linked agent "${agentPath}" does not list "${skillPath}" in skills or consultedSkills.`,
+        );
+      }
+    }
+  }
+}
+
+/**
+ * Ensures every registered rule under `.rules/` is owned or enforced by at
+ * least one agent in `.agents/<name>/AGENT.md` (`rules:`), preventing orphaned rules.
+ */
+export function validateAgentRuleCoverage(
+  documents: DocumentValidationResult[],
+  allRulePaths: ReadonlySet<string>,
+  agentRules: ReadonlyMap<string, ReadonlySet<string>>,
+): void {
+  const docsByPath = new Map(documents.map((doc) => [doc.filePath, doc]));
+  const coveredRules = new Set<string>();
+
+  for (const rules of agentRules.values()) {
+    for (const rulePath of rules) {
+      coveredRules.add(rulePath);
+    }
+  }
+
+  for (const rulePath of allRulePaths) {
+    if (!coveredRules.has(rulePath)) {
+      const doc = docsByPath.get(rulePath);
+      if (doc !== undefined) {
+        recordFinding(
+          doc,
+          "/coverage",
+          `Orphaned rule "${rulePath}" is not referenced in any agent's rules list.`,
         );
       }
     }

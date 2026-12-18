@@ -11,7 +11,7 @@ principles:
     ".principles/law-of-demeter-tell-dont-ask.md",
     ".principles/kiss.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Backend Module Architecture

@@ -135,3 +135,4 @@ export function mapUserDtoToResponse(dto: CreateUserDto): { email: string } {
 - [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
 - [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)
+- [Kysely Queries](../.rules/typescript/database/kysely-queries.md)

@@ -71,6 +71,22 @@ jobs:
       - name: "Validate schemas, integrity, and cross-references (strict)"
         run: pnpm validate:strict
 
+  test-scripts:
+    name: "Test Scripts"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: "Setup Node.js and pnpm"
+        uses: ./.github/actions/setup
+
+      - name: "Run zero-dependency script unit tests"
+        run: pnpm test
+
   ci-gate:
     name: "CI Gate"
     runs-on: ubuntu-latest
@@ -80,17 +96,20 @@ jobs:
       - format
       - typecheck
       - validate-context
+      - test-scripts
     steps:
       - name: "Verify all CI jobs succeeded"
         env:
           FORMAT_RESULT: ${{ needs.format.result }}
           TYPECHECK_RESULT: ${{ needs.typecheck.result }}
           VALIDATE_RESULT: ${{ needs.validate-context.result }}
+          TEST_RESULT: ${{ needs.test-scripts.result }}
         run: |
-          if [[ "$FORMAT_RESULT" != "success" || "$TYPECHECK_RESULT" != "success" || "$VALIDATE_RESULT" != "success" ]]; then
+          if [[ "$FORMAT_RESULT" != "success" || "$TYPECHECK_RESULT" != "success" || "$VALIDATE_RESULT" != "success" || "$TEST_RESULT" != "success" ]]; then
             echo "One or more CI jobs failed:"
             echo "  format:           $FORMAT_RESULT"
             echo "  typecheck:        $TYPECHECK_RESULT"
             echo "  validate-context: $VALIDATE_RESULT"
+            echo "  test-scripts:     $TEST_RESULT"
             exit 1
           fi

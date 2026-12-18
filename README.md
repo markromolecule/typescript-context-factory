@@ -81,7 +81,7 @@ Every top-level directory owns one responsibility, has its own schema-validated 
 | [`docs/`](docs/README.md)               | [Docs Index](docs/README.md)              | Developer [`guide/`](docs/guide/README.md), [`adr/`](docs/adr/README.md), [`context/`](docs/context/README.md), and [`tasks/`](docs/tasks/README.md) | Live registry in `CONTEXT-MAP.md`; links & completeness verified by `index-integrity.ts` |
 | [`.evals/`](.evals/README.md)           | [Evals Index](.evals/README.md)           | Evaluation suites verifying pre-plan gates & autonomous delivery                                                                                     | Targets verified against `.skills/`, `.agents/`, and `.rules/`                           |
 | [`schemas/`](schemas/README.md)         | [Schemas Index](schemas/README.md)        | 7 Draft 2020-12 JSON Schemas for YAML frontmatter & eval fixtures                                                                                    | Compiled by `schema-validator.ts` (Ajv) on every `pnpm validate`                         |
-| [`scripts/`](scripts/README.md)         | [Scripts Index](scripts/README.md)        | Zero-build Node/TS scripts (`validate.ts`, `check-staleness.ts`, `sync-skills.ts`)                                                                   | Powers host submodule sync, local checks, and GitHub Actions                             |
+| [`scripts/`](scripts/README.md)         | [Scripts Index](scripts/README.md)        | Zero-build Node/TS scripts (`validate.ts`, `resolve-context.ts`, `check-gates.ts`, `check-staleness.ts`, `sync-skills.ts`)                           | Powers deterministic routing, gates, host sync, and GitHub Actions                       |
 | [`.github/`](.github/README.md)         | [GitHub CI Index](.github/README.md)      | CI gate, Conventional Commit PR checks, daily staleness cron, security & releases                                                                    | Runs `scripts/` automatically on push, PR, and daily schedule                            |
 
 ---
@@ -95,7 +95,7 @@ All context documents are validated against Draft 2020-12 JSON Schemas in [`sche
 | `.principles/*.md`          | [`schemas/principles.schema.json`](schemas/principles.schema.json)           | `id`, `title`, `type`, `status`, `scope`, `owner`, `authority`, `created`, `lastVerified`, `reviewAfter`, `appliesTo` |
 | `.rules/global/*.md`        | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json)         | `name`, `description`, `scope`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                          |
 | `.rules/typescript/**/*.md` | [`schemas/typescript-rule.schema.json`](schemas/typescript-rule.schema.json) | `name`, `description`, `scope`, `appliesTo`, `layers`, `principles`, `alwaysApply`                                    |
-| `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `workflows`, `rules`                                     |
+| `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `consultedSkills`, `workflows`, `rules`                  |
 | `.skills/**/SKILL.md`       | [`schemas/skill.schema.json`](schemas/skill.schema.json)                     | `name`, `description`, `compatibility`, `disable-model-invocation`, `tags`                                            |
 | `.evals/**/*.json`          | [`schemas/eval.schema.json`](schemas/eval.schema.json)                       | `id`, `title`, `description`, `targetSkills`, `targetAgents`, `targetRules`, `scenarios`                              |
 | `README.md`, `**/README.md` | [`schemas/index.schema.json`](schemas/index.schema.json)                     | `title`, `type: index`, `tags`                                                                                        |
@@ -109,9 +109,12 @@ When working directly inside `typescript-context-factory`:
 ```bash
 pnpm install              # Install runtime & dev dependencies
 pnpm typecheck            # Strict TypeScript check on scripts/ (zero build step)
-pnpm validate:strict      # Enforce schemas, integrity, cross-refs, README & guide links
+pnpm test                 # Run zero-dependency node:test unit tests for scripts/
+pnpm validate:strict      # Enforce schemas, integrity, body parity, rule coverage & README links
+pnpm resolve:context      # Resolve minimal rules, principles & specialists for touched files
+pnpm check:gates          # Run mechanical pre-plan / pre-execute / pre-ship workflow gates
 pnpm check:staleness      # Flag expired principle reviewAfter dates & stalled contexts
-pnpm sync-skills          # Export flat skills with portable links to AI client folders
+pnpm sync-skills          # Export flat skills with portable links & optional --clean pruning
 pnpm format               # Format .ts, .md, and .json with Prettier
 pnpm format:check         # Verify Prettier formatting without writing changes
 ```

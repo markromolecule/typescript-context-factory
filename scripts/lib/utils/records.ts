@@ -26,3 +26,20 @@ export function getStringListField(data: unknown, key: string): string[] {
   }
   return entry[1].filter((item): item is string => typeof item === "string");
 }
+
+/**
+ * Safely reads a boolean property from an unvalidated `unknown` record without
+ * casting, returning `undefined` when the key is absent or non-boolean.
+ */
+export function getBooleanField(
+  data: unknown,
+  key: string,
+): boolean | undefined {
+  if (typeof data !== "object" || data === null) {
+    return undefined;
+  }
+  const entry = Object.entries(data).find(([entryKey]) => entryKey === key);
+  return entry !== undefined && typeof entry[1] === "boolean"
+    ? entry[1]
+    : undefined;
+}

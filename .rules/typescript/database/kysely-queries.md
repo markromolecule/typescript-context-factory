@@ -17,7 +17,7 @@ principles:
     ".principles/dependency-inversion.md",
     ".principles/law-of-demeter-tell-dont-ask.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Kysely Complex Queries

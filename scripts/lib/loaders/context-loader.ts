@@ -7,13 +7,17 @@ import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
 import type {
   DocumentKind,
   DocumentValidationResult,
+  SchemaFinding,
   ValidationSummary,
 } from "../types/validation.ts";
 import { pathExists, toPosixRelative } from "../utils/fs.ts";
+import { extractRelativeMarkdownLinks } from "../utils/markdown-links.ts";
 import { getStringListField } from "../utils/records.ts";
 import { validateAgentIntegrity } from "../validators/agent-integrity.ts";
 import {
+  validateAgentRuleCoverage,
   validateAgentSkillCrossReferences,
+  validatePrincipleRuleBodyParity,
   validatePrincipleRuleCrossReferences,
 } from "../validators/cross-references.ts";
 import {
@@ -34,10 +38,44 @@ import { discoverRepositoryDocuments } from "./document-discovery.ts";
  */
 interface ReferenceGraph {
   readonly principleAppliesTo: Map<string, Set<string>>;
+  readonly principleBodyLinks: Map<string, Set<string>>;
   readonly rulePrinciples: Map<string, Set<string>>;
+  readonly ruleBodyLinks: Map<string, Set<string>>;
+  readonly allRulePaths: Set<string>;
   readonly agentSkills: Map<string, Set<string>>;
+  readonly agentConsultedSkills: Map<string, Set<string>>;
+  readonly agentRules: Map<string, Set<string>>;
   readonly skillAgents: Map<string, Set<string>>;
   readonly indexLinks: Map<string, Set<string>>;
+}
+
+/**
+ * Verifies relative Markdown links inside a Markdown document and returns all
+ * resolved repo-relative POSIX paths for downstream parity checks.
+ */
+async function validateAndCollectBodyLinks(
+  rootDir: string,
+  fileRelPath: string,
+  rawMarkdown: string,
+  findings: SchemaFinding[],
+): Promise<Set<string>> {
+  const fileDir = path.dirname(path.resolve(rootDir, fileRelPath));
+  const resolvedTargets = new Set<string>();
+
+  for (const link of extractRelativeMarkdownLinks(rawMarkdown)) {
+    const resolved = path.resolve(fileDir, link);
+    const repoRel = toPosixRelative(rootDir, resolved).replace(/\/+$/, "");
+    if (!(await pathExists(resolved))) {
+      findings.push({
+        instancePath: "/links",
+        message: `Broken link "${link}" (resolved to "${repoRel}").`,
+      });
+      continue;
+    }
+    resolvedTargets.add(repoRel);
+  }
+
+  return resolvedTargets;
 }
 
 /**
@@ -80,7 +118,7 @@ async function validateEvalDocument(
 
 /**
  * Validates a Markdown context document's YAML frontmatter against its schema,
- * runs extra skill/agent integrity checks, and records graph edges for
+ * runs extra skill/agent/body-link integrity checks, and records graph edges for
  * cross-reference verification.
  */
 async function validateMarkdownDocument(
@@ -115,17 +153,48 @@ async function validateMarkdownDocument(
       filePath,
       new Set(getStringListField(parsed.data, "appliesTo")),
     );
+    const bodyLinks = await validateAndCollectBodyLinks(
+      rootDir,
+      filePath,
+      parsed.body,
+      findings,
+    );
+    graph.principleBodyLinks.set(filePath, bodyLinks);
+  } else if (kind === "global-rule") {
+    graph.allRulePaths.add(filePath);
+    await validateAndCollectBodyLinks(rootDir, filePath, parsed.body, findings);
   } else if (kind === "typescript-rule") {
+    graph.allRulePaths.add(filePath);
     graph.rulePrinciples.set(
       filePath,
       new Set(getStringListField(parsed.data, "principles")),
     );
+    const bodyLinks = await validateAndCollectBodyLinks(
+      rootDir,
+      filePath,
+      parsed.body,
+      findings,
+    );
+    graph.ruleBodyLinks.set(filePath, bodyLinks);
   } else if (kind === "agent") {
-    const integrity = await validateAgentIntegrity(rootDir, filePath, raw);
+    const integrity = await validateAgentIntegrity(
+      rootDir,
+      filePath,
+      raw,
+      parsed.data,
+    );
     findings.push(...integrity.findings);
     graph.agentSkills.set(
       filePath,
       new Set(getStringListField(parsed.data, "skills")),
+    );
+    graph.agentConsultedSkills.set(
+      filePath,
+      new Set(getStringListField(parsed.data, "consultedSkills")),
+    );
+    graph.agentRules.set(
+      filePath,
+      new Set(getStringListField(parsed.data, "rules")),
     );
   } else if (kind === "skill") {
     const integrity = await validateSkillIntegrity(
@@ -153,7 +222,7 @@ async function validateMarkdownDocument(
 
 /**
  * Validates all schemas, Markdown frontmatter contracts, JSON eval suites,
- * skill/agent integrity rules, and bidirectional cross-references across `rootDir`.
+ * skill/agent/rule/principle integrity rules, and bidirectional cross-references.
  */
 export async function validateContextRepository(
   rootDir: string,
@@ -163,8 +232,13 @@ export async function validateContextRepository(
   const documents: DocumentValidationResult[] = [];
   const graph: ReferenceGraph = {
     principleAppliesTo: new Map(),
+    principleBodyLinks: new Map(),
     rulePrinciples: new Map(),
+    ruleBodyLinks: new Map(),
+    allRulePaths: new Set(),
     agentSkills: new Map(),
+    agentConsultedSkills: new Map(),
+    agentRules: new Map(),
     skillAgents: new Map(),
     indexLinks: new Map(),
   };
@@ -227,11 +301,20 @@ export async function validateContextRepository(
     graph.principleAppliesTo,
     graph.rulePrinciples,
   );
+  validatePrincipleRuleBodyParity(
+    documents,
+    graph.principleAppliesTo,
+    graph.principleBodyLinks,
+    graph.rulePrinciples,
+    graph.ruleBodyLinks,
+  );
   validateAgentSkillCrossReferences(
     documents,
     graph.agentSkills,
+    graph.agentConsultedSkills,
     graph.skillAgents,
   );
+  validateAgentRuleCoverage(documents, graph.allRulePaths, graph.agentRules);
   await validateIndexGraph(rootDir, documents, graph.indexLinks);
 
   return {

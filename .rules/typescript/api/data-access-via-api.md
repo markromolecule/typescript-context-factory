@@ -10,7 +10,7 @@ principles:
     ".principles/single-responsibility.md",
     ".principles/interface-segregation.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Data Access via API

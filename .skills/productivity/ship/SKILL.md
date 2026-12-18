@@ -32,7 +32,7 @@ Inspect `git diff <base_commit>...HEAD` for any added or modified HTTP/RPC endpo
 
 Before staging any files, run and verify all checks pass with exit code `0`:
 
-- Branch check: `git symbolic-ref --quiet --short HEAD` matches `task_branch` in `TASK.md` (and is **never** `main` / `master`).
+- Branch & mechanical gate: verify `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`) and run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` when available before pushing.
 - Quality checks: project typecheck, formatter/linter, affected tests, and repo validators (e.g., `pnpm typecheck`, `pnpm format:check`, `pnpm test`).
 - Diff audit: run `git status --short` and `git diff --stat` to confirm **zero** secrets (`.env`, API keys, tokens), debug logs, stray temp files, or unrelated edits. Abort and report if any are found.
 - Mark `TASK.md` `status: done` and check off completed approval/verification gates.
@@ -58,3 +58,4 @@ Follow [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md) and
 - All newly added or changed endpoints/features are accurately documented in both OpenAPI (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` (or `.templates/FEATURE-DOC.md` fallback), and affected directory `README.md` indexes & cross-references are up to date.
 - Zero failing checks, zero secrets/stray files, and `HEAD === task_branch !== main`.
 - Every commit subject (`git log --format=%s <base_commit>..HEAD`) and the PR title strictly follow `.rules/global/git-commit.md`; pushed cleanly to `origin/<task_branch>` without force-push or `--no-verify`.
+- **No-Echo discipline:** Report only branch, commit SHA(s), docs updated, verification status, and PR URL/command.

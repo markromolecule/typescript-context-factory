@@ -19,11 +19,17 @@ workflows:
 rules:
   - ".rules/global/1-3-1-rule.md"
   - ".rules/typescript/api/api-documentation.md"
-  - ".rules/typescript/api/module-architecture.md"
   - ".rules/typescript/api/controllers-and-routes.md"
+  - ".rules/typescript/api/data-access-via-api.md"
+  - ".rules/typescript/api/dto-and-serialization.md"
+  - ".rules/typescript/api/module-architecture.md"
   - ".rules/typescript/api/service-layer.md"
-  - ".rules/typescript/common/pragmatic-design.md"
+  - ".rules/typescript/api/testing.md"
+  - ".rules/typescript/common/async-discipline.md"
   - ".rules/typescript/common/module-and-imports.md"
+  - ".rules/typescript/common/pragmatic-design.md"
+  - ".rules/typescript/common/project-structure.md"
+  - ".rules/typescript/common/type-safety.md"
 tags: ["architecture", "adr", "grill", "plan", "typescript", "principles"]
 ---
 

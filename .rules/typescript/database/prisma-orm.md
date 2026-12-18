@@ -17,7 +17,7 @@ principles:
     ".principles/dependency-inversion.md",
     ".principles/kiss.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Prisma ORM Usage

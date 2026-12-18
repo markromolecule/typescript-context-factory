@@ -4,6 +4,7 @@ import path from "node:path";
 import type { SchemaFinding } from "../types/validation.ts";
 import { pathExists, toPosixRelative } from "../utils/fs.ts";
 import { extractRelativeMarkdownLinks } from "../utils/markdown-links.ts";
+import { getStringListField } from "../utils/records.ts";
 
 /** Prompt files required under `.agents/<name>/prompts/` for every registered agent. */
 export const REQUIRED_AGENT_PROMPTS = [
@@ -100,16 +101,28 @@ async function validateAgentPrompts(
 
 /**
  * Runs structural integrity checks on a registered `.agents/<name>/AGENT.md`:
- * relative Markdown links in `AGENT.md`, presence and non-emptiness of required
- * `prompts/` files, and relative Markdown links inside `prompts/*.md`.
+ * relative Markdown links in `AGENT.md`, frontmatter `rules:` path existence,
+ * presence and non-emptiness of required `prompts/` files, and relative
+ * Markdown links inside `prompts/*.md`.
  */
 export async function validateAgentIntegrity(
   rootDir: string,
   agentRelPath: string,
   rawMarkdown: string,
+  frontmatterData?: unknown,
 ): Promise<AgentIntegrityResult> {
   const findings: SchemaFinding[] = [];
   const agentDir = path.dirname(path.resolve(rootDir, agentRelPath));
+
+  for (const rulePath of getStringListField(frontmatterData, "rules")) {
+    const resolvedRule = path.resolve(rootDir, rulePath);
+    if (!(await pathExists(resolvedRule))) {
+      findings.push({
+        instancePath: "/rules",
+        message: `Referenced rule "${rulePath}" does not exist.`,
+      });
+    }
+  }
 
   await validateRelativeLinks(
     rootDir,

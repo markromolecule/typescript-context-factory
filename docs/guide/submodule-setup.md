@@ -55,7 +55,7 @@ Run from your **host repository root**:
 node .context-factory/scripts/sync-skills.ts --targets codex,claude --dry-run
 
 # 2. Sync for Codex / Antigravity (.agents/skills/) and Claude Code (.claude/skills/)
-node .context-factory/scripts/sync-skills.ts --targets codex,claude
+node .context-factory/scripts/sync-skills.ts --targets codex,claude --clean
 
 # Or sync for every supported AI client at once
 node .context-factory/scripts/sync-skills.ts --targets all

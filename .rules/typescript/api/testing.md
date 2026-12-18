@@ -18,7 +18,7 @@ principles:
     ".principles/dependency-inversion.md",
     ".principles/single-responsibility.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Backend Testing

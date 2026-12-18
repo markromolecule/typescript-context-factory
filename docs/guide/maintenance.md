@@ -12,10 +12,13 @@ Run these from the `typescript-context-factory` root (requires Node.js `>= 22.18
 
 ```bash
 pnpm typecheck                                 # Type-check scripts/ (tsc --noEmit)
+pnpm test                                      # Run zero-dependency node:test unit tests
 pnpm validate                                  # Report schema, link, and index findings
 pnpm validate:strict                           # Same as validate, exiting 1 on any finding
+pnpm resolve:context -- --files <csv>          # Resolve minimal rules, principles & specialists
+pnpm check:gates -- --gate pre-plan --context <path> # Run mechanical workflow gate checks
 pnpm check:staleness                           # Flag overdue principle reviewAfter dates & stalled contexts
-pnpm sync-skills -- --targets codex,claude     # Export flat skills into AI client discovery folders
+pnpm sync-skills -- --targets codex,claude --clean   # Export flat skills & prune stale managed files
 pnpm format                                    # Format .ts, .md, and .json with Prettier
 pnpm format:check                              # Verify formatting without modifying files
 ```
@@ -45,7 +48,7 @@ Because [`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts) 
 
 All repository checks run automatically via [`.github/README.md`](../../.github/README.md):
 
-- **Push & PR CI ([`ci.yml`](../../.github/workflows/ci.yml)):** Enforces `pnpm format:check`, `pnpm typecheck` (Node 22 & 24), and `pnpm validate:strict`.
+- **Push & PR CI ([`ci.yml`](../../.github/workflows/ci.yml)):** Enforces `pnpm format:check`, `pnpm typecheck` (Node 22 & 24), `pnpm test`, and `pnpm validate:strict`.
 - **PR Hygiene ([`pr-checks.yml`](../../.github/workflows/pr-checks.yml)):** Validates Conventional Commit PR titles per [`.rules/global/git-commit.md`](../../.rules/global/git-commit.md).
 - **Daily Maintenance ([`daily-maintenance.yml`](../../.github/workflows/daily-maintenance.yml)):** Runs `pnpm check:staleness` and `pnpm validate:strict` daily at `02:00 UTC`.
 - **Security & Releases ([`security.yml`](../../.github/workflows/security.yml), [`release.yml`](../../.github/workflows/release.yml)):** Weekly audits and semver release publishing for host submodule pinning.
@@ -56,7 +59,7 @@ All repository checks run automatically via [`.github/README.md`](../../.github/
 
 1. Run the full verification gate:
    ```bash
-   pnpm typecheck && pnpm validate:strict && pnpm check:staleness && pnpm format:check
+   pnpm typecheck && pnpm test && pnpm validate:strict && pnpm check:staleness && pnpm format:check
    ```
 2. Follow [`.rules/global/git-commit.md`](../../.rules/global/git-commit.md) for both commit subjects and the PR title (e.g. `feat(docs): add submodule-first guides and index validation`).
 3. Keep PRs scoped to an isolated task branch (never push directly to `main`).

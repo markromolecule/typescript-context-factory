@@ -10,9 +10,12 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "node --test \"scripts/tests/*.test.ts\"",
     "validate": "node scripts/validate.ts",
     "validate:strict": "node scripts/validate.ts --strict",
     "check:staleness": "node scripts/check-staleness.ts",
+    "check:gates": "node scripts/check-gates.ts",
+    "resolve:context": "node scripts/resolve-context.ts",
     "sync-skills": "node scripts/sync-skills.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

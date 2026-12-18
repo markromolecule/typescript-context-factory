@@ -16,7 +16,7 @@ principles:
     ".principles/open-closed.md",
     ".principles/dependency-inversion.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Controllers and Routes
