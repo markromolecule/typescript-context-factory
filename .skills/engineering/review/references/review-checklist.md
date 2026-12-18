@@ -10,6 +10,7 @@ Load only the layer sections touched by `git diff <base_commit>...HEAD`. Report 
 - **Error Handling & Async ([`error-handling.md`](../../../../.rules/typescript/common/error-handling.md), [`async-discipline.md`](../../../../.rules/typescript/common/async-discipline.md)):** Typed domain errors mapped cleanly at boundaries; no swallowed exceptions, leaked stack traces/SQL, or unbounded concurrency.
 - **Modularity, Scalability & KISS ([`pragmatic-design.md`](../../../../.rules/typescript/common/pragmatic-design.md), [`module-and-imports.md`](../../../../.rules/typescript/common/module-and-imports.md)):** Single responsibility ([SRP](../../../../.principles/single-responsibility.md)), strict dependency direction, zero circular imports, no god-files (> ~200 lines mixing concerns), and no speculative pass-through abstractions ([KISS](../../../../.principles/kiss.md)).
 - **Security:** Auth/authorization enforced server-side, tenant scoping verified, no hardcoded secrets/tokens, safe parameterized queries, no XSS/injection vectors.
+- **Directory READMEs & Cross-References:** Whenever modules, rules, principles, agents, skills, templates, scripts, guides, or directories are added, renamed, or removed, verify affected `README.md` index files and relative cross-references are updated and free of broken links.
 
 ## 2. Layer-Specific Audits (Load Only When Touched)
 

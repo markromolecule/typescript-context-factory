@@ -1,91 +1,119 @@
 ---
 title: TypeScript Context Factory
 type: index
-tags: [context-engineering, typescript, index]
+tags: [context-engineering, typescript, submodule, index]
 ---
 
 # TypeScript Context Factory
 
-A structured **context engineering** repository designed to organize, validate, and reuse engineering principles, behavioral rules, agent specs, skills, templates, and evaluation suites for TypeScript projects.
+A version-controlled, schema-validated **context engineering factory** that equips TypeScript repositories and AI coding agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI) with shared engineering principles, domain rules, specialized agents, executable skills, templates, and automated drift guards.
 
-Instead of relying on ad-hoc prompts or scattered guidelines, this factory treats AI context as version-controlled, schema-validated engineering infrastructure.
-
----
-
-## Table of Contents
-
-- [What Is Context Engineering?](#what-is-context-engineering)
-- [Why Use This for TypeScript Projects?](#why-use-this-for-typescript-projects)
-- [Schemas & Frontmatter Contracts](#schemas--frontmatter-contracts)
-- [Getting Started](#getting-started)
-- [Formatting & Validation](#formatting--validation)
-- [Contributing](#contributing)
+**Designed to be mounted as a Git submodule at the top of your application repository (`.context-factory/`).**
 
 ---
 
-## What Is Context Engineering?
+## Quickstart: Add as a Git Submodule (60 Seconds)
 
-**Context engineering** is the practice of systematically designing, structuring, scoping, and validating the information provided to AI coding agents and LLMs so they consistently produce accurate, idiomatic, and maintainable outputs.
+From the **root of your TypeScript project** (requires Git, Node.js `>= 22.18.0`, and `pnpm`):
 
-- **Modular files** — Split principles, global rules, agent prompts, and skills into focused Markdown documents.
-- **Schema-backed metadata** — Enforce frontmatter contracts with Draft 2020-12 JSON Schemas in `schemas/`.
-- **Version-controlled knowledge** — Track ownership, verification dates (`created`, `lastVerified`, `reviewAfter`), and authority levels alongside code.
+```bash
+# 1. Add typescript-context-factory as a top-level Git submodule
+git submodule add https://github.com/markromolecule/typescript-context-factory.git .context-factory
+git submodule update --init --recursive
+
+# 2. Install submodule dependencies (zero build step)
+pnpm --dir .context-factory install --frozen-lockfile
+
+# 3. Export skills into your AI client folders (codex, claude, cursor, antigravity, gemini, or all)
+node .context-factory/scripts/sync-skills.ts --targets codex,claude
+
+# 4. Commit the submodule pointer in your host repository
+git add .gitmodules .context-factory
+git commit -m "chore: add typescript-context-factory submodule"
+```
+
+> **Start building:** Invoke `/context` in your AI client to run the guided workflow. Custom top-level submodule folder names work too — [`scripts/lib/utils/paths.ts`](scripts/lib/utils/paths.ts) resolves the factory root automatically.
+>
+> **Full walkthrough:** See the [**Usage Hub (`docs/guide/HOME.md`)**](docs/guide/HOME.md) and [**Submodule Setup Guide**](docs/guide/submodule-setup.md) (including teammate cloning, host `AGENTS.md`/`CLAUDE.md` pointers, updates, and troubleshooting).
 
 ---
 
-## Why Use This for TypeScript Projects?
+## Developer Guides
 
-- **Encode architectural principles once** — Reuse canonical TypeScript guides in [`.principles/`](.principles/) (SOLID, KISS, Composition over Inheritance, Law of Demeter).
-- **Standardize agent workflows** — Organize role-specific agents under [`.agents/`](.agents/) with dedicated `AGENT.md` metadata and `prompts/`.
-- **Catch drift automatically** — Validate Markdown frontmatter, skill/agent integrity, cross-references, and `reviewAfter` staleness using zero-build TypeScript scripts in [`scripts/`](scripts/) and automated GitHub Actions (push/PR CI + daily maintenance cron).
-- **Consistent formatting** — Format `.ts`, `.md`, and `.json` files with shared Prettier rules (`.prettierrc` + `.prettierignore`).
+| Guide                                                                            | What It Covers                                                                                           |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [**Usage Hub (`HOME.md`)**](docs/guide/HOME.md)                                  | Fast orientation and links to every guide                                                                |
+| [**Submodule Setup**](docs/guide/submodule-setup.md)                             | Installing `.context-factory/`, syncing skills, wiring `package.json`, pulling updates & troubleshooting |
+| [**Feature Workflow**](docs/guide/workflow-guide.md)                             | Using the 5 agents & 10 skills from `/context` through `/ship`                                           |
+| [**Architecture & Relationships**](docs/guide/architecture-and-relationships.md) | Visual map of how every directory, link, and validator connects                                          |
+| [**Maintenance & Contributing**](docs/guide/maintenance.md)                      | Extending rules/skills/agents, local validation scripts, CI & daily cron checks                          |
+
+---
+
+## End-to-End Feature Workflow
+
+```text
+Pre-Plan (Interactive ⏸):  /context ──► /grill-with-docs ⏸ ──► /adr ⏸ ──► /context (ready ⏸) ──► /plan ⏸
+Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /review ──► /ship (docs + commit + push + PR)
+```
+
+Interactive pre-plan checkpoints align scope and architecture decisions upfront; approving `TASK.md` launches continuous autonomous delivery on an isolated task branch. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
+
+---
+
+## How Everything Connects (Repository Map)
+
+Every top-level directory owns one responsibility, has its own schema-validated `README.md`, and is cross-checked by [`scripts/validate.ts`](scripts/validate.ts):
+
+```text
+.principles/ ◄──bi-link──► .rules/ (global + TS domains) ──► .agents/ ◄──bi-link──► .skills/ ──► .templates/ ──► docs/
+      ▲                          ▲                              ▲                       ▲                          ▲
+      └──────────────────────────┴──────── schemas/ + scripts/ + .evals/ + .github/ ────┴──────────────────────────┘
+```
+
+| Directory                               | Index                                     | Responsibility                                                                                                                                       | Key Connections                                                                          |
+| --------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`.principles/`](.principles/README.md) | [Principles Index](.principles/README.md) | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                                                                                  | Bidirectional with `.rules/typescript/`; freshness tracked by `check-staleness.ts`       |
+| [`.rules/`](.rules/README.md)           | [Rules Index](.rules/README.md)           | Global rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`)                                                                     | Bidirectional with `.principles/`; enforced by `.agents/` & `.skills/`                   |
+| [`.agents/`](.agents/README.md)         | [Agents Index](.agents/README.md)         | 5 role-specific agents (`architect`, `pm`, `ui-ux`, `db`, `devops`)                                                                                  | Bidirectional with `.skills/`; validated by `agent-integrity.ts`                         |
+| [`.skills/`](.skills/README.md)         | [Skills Index](.skills/README.md)         | 10 token-efficient skills (`productivity/` & `engineering/`, ≤ 120 lines each)                                                                       | Bidirectional with `.agents/`; exported to host AI clients via `sync-skills.ts`          |
+| [`.templates/`](.templates/README.md)   | [Templates Index](.templates/README.md)   | 8 lean starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `FEATURE-DOC`)                                                                | Referenced by `.skills/` `compatibility`; scaffolds host `docs/` & `DESIGN.md`           |
+| [`docs/`](docs/README.md)               | [Docs Index](docs/README.md)              | Developer [`guide/`](docs/guide/README.md), [`adr/`](docs/adr/README.md), [`context/`](docs/context/README.md), and [`tasks/`](docs/tasks/README.md) | Live registry in `CONTEXT-MAP.md`; links & completeness verified by `index-integrity.ts` |
+| [`.evals/`](.evals/README.md)           | [Evals Index](.evals/README.md)           | Evaluation suites verifying pre-plan gates & autonomous delivery                                                                                     | Targets verified against `.skills/`, `.agents/`, and `.rules/`                           |
+| [`schemas/`](schemas/README.md)         | [Schemas Index](schemas/README.md)        | 7 Draft 2020-12 JSON Schemas for YAML frontmatter & eval fixtures                                                                                    | Compiled by `schema-validator.ts` (Ajv) on every `pnpm validate`                         |
+| [`scripts/`](scripts/README.md)         | [Scripts Index](scripts/README.md)        | Zero-build Node/TS scripts (`validate.ts`, `check-staleness.ts`, `sync-skills.ts`)                                                                   | Powers host submodule sync, local checks, and GitHub Actions                             |
+| [`.github/`](.github/README.md)         | [GitHub CI Index](.github/README.md)      | CI gate, Conventional Commit PR checks, daily staleness cron, security & releases                                                                    | Runs `scripts/` automatically on push, PR, and daily schedule                            |
 
 ---
 
 ## Schemas & Frontmatter Contracts
 
-All Markdown context documents use YAML frontmatter validated against Draft 2020-12 JSON Schemas in [`schemas/`](schemas/):
+All context documents are validated against Draft 2020-12 JSON Schemas in [`schemas/`](schemas/README.md):
 
-| Directory / Files           | Schema                                                                       | Key Fields                                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `.principles/*.md`          | [`schemas/principles.schema.json`](schemas/principles.schema.json)           | `id`, `title`, `type`, `status`, `scope`, `owner`, `authority`, `created`, `lastVerified`, `reviewAfter`, `sources` |
-| `.rules/global/*.md`        | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json)         | `name`, `description`, `scope`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                        |
-| `.rules/typescript/**/*.md` | [`schemas/typescript-rule.schema.json`](schemas/typescript-rule.schema.json) | `name`, `description`, `scope`, `appliesTo`, `layers`, `principles`, `alwaysApply`                                  |
-| `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `workflows`, `rules`                                   |
-| `.skills/**/SKILL.md`       | [`schemas/skill.schema.json`](schemas/skill.schema.json)                     | `name`, `description`, `compatibility`, `disable-model-invocation`, `tags`                                          |
-| `.evals/**/*.json`          | [`schemas/eval.schema.json`](schemas/eval.schema.json)                       | `id`, `title`, `description`, `targetSkills`, `targetAgents`, `targetRules`, `scenarios`                            |
-| `README.md`, `**/README.md` | [`schemas/index.schema.json`](schemas/index.schema.json)                     | `title`, `type: index`, `tags`                                                                                      |
+| Target Files                | Schema                                                                       | Key Fields                                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `.principles/*.md`          | [`schemas/principles.schema.json`](schemas/principles.schema.json)           | `id`, `title`, `type`, `status`, `scope`, `owner`, `authority`, `created`, `lastVerified`, `reviewAfter`, `appliesTo` |
+| `.rules/global/*.md`        | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json)         | `name`, `description`, `scope`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                          |
+| `.rules/typescript/**/*.md` | [`schemas/typescript-rule.schema.json`](schemas/typescript-rule.schema.json) | `name`, `description`, `scope`, `appliesTo`, `layers`, `principles`, `alwaysApply`                                    |
+| `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `workflows`, `rules`                                     |
+| `.skills/**/SKILL.md`       | [`schemas/skill.schema.json`](schemas/skill.schema.json)                     | `name`, `description`, `compatibility`, `disable-model-invocation`, `tags`                                            |
+| `.evals/**/*.json`          | [`schemas/eval.schema.json`](schemas/eval.schema.json)                       | `id`, `title`, `description`, `targetSkills`, `targetAgents`, `targetRules`, `scenarios`                              |
+| `README.md`, `**/README.md` | [`schemas/index.schema.json`](schemas/index.schema.json)                     | `title`, `type: index`, `tags`                                                                                        |
 
 ---
 
-## Getting Started
+## Contributing & Local Maintenance
 
-Requires **Node.js >= 22.18** and **pnpm**:
+When working directly inside `typescript-context-factory`:
 
 ```bash
-git clone https://github.com/markromolecule/typescript-context-factory.git
-cd typescript-context-factory
-pnpm install
+pnpm install              # Install runtime & dev dependencies
+pnpm typecheck            # Strict TypeScript check on scripts/ (zero build step)
+pnpm validate:strict      # Enforce schemas, integrity, cross-refs, README & guide links
+pnpm check:staleness      # Flag expired principle reviewAfter dates & stalled contexts
+pnpm sync-skills          # Export flat skills with portable links to AI client folders
+pnpm format               # Format .ts, .md, and .json with Prettier
+pnpm format:check         # Verify Prettier formatting without writing changes
 ```
 
----
-
-## Formatting & Validation
-
-```bash
-pnpm typecheck          # Run strict TypeScript type-checking (no build step)
-pnpm validate           # Validate schemas, integrity & cross-refs across all docs
-pnpm validate:strict    # Fail with exit code 1 on any schema or integrity violation
-pnpm check:staleness    # Flag overdue principle reviewAfter dates & stalled contexts
-pnpm sync-skills        # Export flat skills with portable links to AI client folders
-pnpm format             # Format .ts, .md, and .json files with Prettier
-pnpm format:check       # Verify Prettier formatting without writing changes
-```
-
----
-
-## Contributing
-
-1. Keep every context document modular and aligned with its schema in [`schemas/`](schemas/).
-2. Run `pnpm typecheck`, `pnpm validate:strict`, `pnpm check:staleness`, and `pnpm format:check` before committing.
-3. Follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat:`, `docs:`, `chore:`).
+Follow [`.rules/global/git-commit.md`](.rules/global/git-commit.md) (Conventional Commits for commits and PR titles) and see [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the full contributor checklist.

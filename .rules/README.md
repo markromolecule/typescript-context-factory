@@ -4,12 +4,20 @@ type: index
 tags: [rules, principles, context-engineering]
 ---
 
-# Rules
+# Rules (`.rules/`)
 
-Modular Markdown rules and engineering principles that guide AI coding agents and TypeScript developers.
+Modular Markdown rules that translate canonical engineering principles into concrete, scope-targeted TypeScript and delivery standards for AI coding agents and engineers.
 
 ## Categories
 
-- [`.principles/`](../.principles/) — Canonical software engineering principles (SOLID, KISS, Composition over Inheritance, Law of Demeter), validated against [`schemas/principles.schema.json`](../schemas/principles.schema.json).
-- [`global/`](./global/) — Cross-cutting workflow and behavioral rules (`1-3-1-rule.md`, `naming-conventions.md`, `git-commit.md`), validated against [`schemas/global-rule.schema.json`](../schemas/global-rule.schema.json).
-- [`typescript/`](./typescript/) — TypeScript engineering rules grouped by domain (`api/`, `common/`, `database/`, `hooks/`, `ui/`), validated against [`schemas/typescript-rule.schema.json`](../schemas/typescript-rule.schema.json) and cross-referenced with [`.principles/`](../.principles/).
+| Category         | Directory                               | Schema                                                                  | Purpose                                                                                    |
+| ---------------- | --------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Global Rules     | [`global/`](./global/README.md)         | [`global-rule.schema.json`](../schemas/global-rule.schema.json)         | Language-agnostic workflow, 1-3-1 decision, naming, and Conventional Commit / PR standards |
+| TypeScript Rules | [`typescript/`](./typescript/README.md) | [`typescript-rule.schema.json`](../schemas/typescript-rule.schema.json) | Domain-scoped TypeScript rules across `api/`, `common/`, `database/`, `hooks/`, and `ui/`  |
+
+## Connected To
+
+- **Root Index:** [Repository Overview](../README.md)
+- **Governing Principles:** [`.principles/`](../.principles/README.md) — every TypeScript rule bidirectionally links its governing principles (`principles` ↔ `appliesTo`), validated by [`cross-references.ts`](../scripts/lib/validators/cross-references.ts).
+- **Schema Contracts:** [`schemas/`](../schemas/README.md)
+- **Consumed By:** [`.agents/`](../.agents/README.md) and [`.skills/`](../.skills/README.md) (especially [`review`](../.skills/engineering/review/SKILL.md), [`refactor`](../.skills/engineering/refactor/SKILL.md), [`test`](../.skills/engineering/test/SKILL.md), [`ui-ux`](../.skills/engineering/ui-ux/SKILL.md), and [`ship`](../.skills/productivity/ship/SKILL.md))
