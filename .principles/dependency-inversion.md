@@ -19,6 +19,8 @@ appliesTo:
     ".rules/typescript/common/error-handling.md",
     ".rules/typescript/common/module-and-imports.md",
     ".rules/typescript/database/data-access-via-db.md",
+    ".rules/typescript/database/kysely-queries.md",
+    ".rules/typescript/database/prisma-orm.md",
     ".rules/typescript/database/testing-data-access-layer.md",
     ".rules/typescript/hooks/mutation-hooks.md",
     ".rules/typescript/hooks/query-hooks.md",

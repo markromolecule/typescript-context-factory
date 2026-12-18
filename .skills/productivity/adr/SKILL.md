@@ -12,7 +12,7 @@ Analyze a material architectural choice using the [1-3-1 Decision Framework](../
 
 - **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (tradeoff evaluation, principles/rules alignment, verification criteria).
 - **Collaborator:** [`pm-agent`](../../../.agents/pm-agent/AGENT.md) (product/scope tradeoff alignment and syncing accepted ADR links into `CONTEXT.md` and `CONTEXT-MAP.md`).
-- **Specialist Consultants (lazy-loaded only if touched):** `db-agent` (persistence/schema), `devops-agent` (deployment/infra), `ui-ux-agent` (frontend/UX architecture).
+- **Specialist Consultants (lazy-loaded only if touched):** [`db-agent`](../../../.agents/db-agent/AGENT.md) (persistence/schema/Prisma-Kysely), [`devops-agent`](../../../.agents/devops-agent/AGENT.md) (deployment/CI/infra), `ui-ux-agent` (frontend/UX architecture).
 
 ## When to Invoke
 
