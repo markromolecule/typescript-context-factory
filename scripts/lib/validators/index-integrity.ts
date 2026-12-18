@@ -18,6 +18,8 @@ import { pathExists, toPosixRelative, walkFiles } from "../utils/fs.ts";
 import { extractRelativeMarkdownLinks } from "../utils/markdown-links.ts";
 import { getStringField } from "../utils/records.ts";
 
+export const ROOT_AGENT_INSTRUCTION_FILES = ["AGENTS.md", "CLAUDE.md"] as const;
+
 export interface IndexReadmeLinkResult {
   readonly findings: readonly SchemaFinding[];
   readonly linkedTargets: readonly string[];
@@ -311,8 +313,43 @@ async function checkContextMapIntegrity(
 }
 
 /**
+ * Validates relative Markdown links inside root agent instruction files
+ * (`AGENTS.md`, `CLAUDE.md`) when present, recording any broken links under
+ * the root `README.md` validation result.
+ */
+export async function checkRootAgentInstructionLinks(
+  rootDir: string,
+  docsByPath: ReadonlyMap<string, DocumentValidationResult>,
+): Promise<void> {
+  const rootDoc = docsByPath.get("README.md");
+  if (rootDoc === undefined) {
+    return;
+  }
+
+  for (const fileRelPath of ROOT_AGENT_INSTRUCTION_FILES) {
+    const fullPath = path.resolve(rootDir, fileRelPath);
+    if (!(await pathExists(fullPath))) {
+      continue;
+    }
+    const raw = await readFile(fullPath, "utf8");
+    const findings: SchemaFinding[] = [];
+    await collectValidatedRelativeLinks(
+      rootDir,
+      fileRelPath,
+      raw,
+      `/agent-instructions/${fileRelPath}`,
+      findings,
+    );
+    for (const finding of findings) {
+      recordFinding(rootDoc, finding.instancePath, finding.message);
+    }
+  }
+}
+
+/**
  * Enforces repository-wide index completeness, required category-hub presence,
- * `docs/guide/*.md` link health, and `CONTEXT-MAP.md` single-source coverage.
+ * `docs/guide/*.md` link health, `CONTEXT-MAP.md` single-source coverage, and
+ * root agent instruction file link health.
  */
 export async function validateIndexGraph(
   rootDir: string,
@@ -541,4 +578,5 @@ export async function validateIndexGraph(
 
   await checkGuideIntegrity(rootDir, docsByPath, indexLinksByPath);
   await checkContextMapIntegrity(rootDir, docsByPath);
+  await checkRootAgentInstructionLinks(rootDir, docsByPath);
 }

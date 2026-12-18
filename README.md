@@ -119,4 +119,4 @@ pnpm format               # Format .ts, .md, and .json with Prettier
 pnpm format:check         # Verify Prettier formatting without writing changes
 ```
 
-Follow [`.rules/global/git-commit.md`](.rules/global/git-commit.md) (Conventional Commits for commits and PR titles) and see [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the full contributor checklist.
+Follow [`AGENTS.md`](AGENTS.md) (imported by [`CLAUDE.md`](CLAUDE.md)) for the 3-tier intent-gating and `/context` workflow, [`.rules/global/git-commit.md`](.rules/global/git-commit.md) for Conventional Commits and PR titles, and [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the full contributor checklist.

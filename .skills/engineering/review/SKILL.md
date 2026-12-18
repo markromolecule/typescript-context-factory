@@ -19,7 +19,7 @@ Audit the branch diff for bugs, security gaps, `.rules/typescript/` compliance, 
 
 ### 1. Inspect the Full Branch Diff
 
-- Run `git diff <base_commit>...HEAD` (or `git diff` when invoked standalone), resolve exact matching rules/principles/specialists via `node <factory>/scripts/resolve-context.ts --diff <base_commit>` when available, and open only the matching sections in [`references/review-checklist.md`](./references/review-checklist.md).
+- Run `git diff <base_commit>...HEAD` (or `git diff` when invoked standalone), resolve exact matching rules/principles/specialists via `node <factory>/scripts/resolve-context.ts --diff <base_commit>`, and open only the matching sections in [`references/review-checklist.md`](./references/review-checklist.md).
 
 ### 2. Audit Bugs, Rules, Principles & Scalability
 
