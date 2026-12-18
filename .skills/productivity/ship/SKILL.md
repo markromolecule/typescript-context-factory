@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Generate or update host-first API and feature documentation (e.g. POST /api/...), run final verification checks, create Conventional Commits, and push cleanly to the isolated origin/<task_branch> (/ship, [SHIP]).
+description: Generate or update host-first API and feature documentation, run final verification checks, audit Conventional Commit subjects, push cleanly to origin/<task_branch>, and open/update a Conventional Commit PR (/ship, [SHIP]).
 compatibility: Requires .templates/FEATURE-DOC.md, .rules/global/git-commit.md, and .skills/productivity/plan/references/branching.md
 tags: [ship, docs, git, delivery, conventional-commits]
 ---
@@ -36,24 +36,24 @@ Before staging any files, run and verify all checks pass with exit code `0`:
 - Diff audit: run `git status --short` and `git diff --stat` to confirm **zero** secrets (`.env`, API keys, tokens), debug logs, stray temp files, or unrelated edits. Abort and report if any are found.
 - Mark `TASK.md` `status: done` and check off completed approval/verification gates.
 
-### 3. Commit & Push to `origin/<task_branch>`
+### 3. Commit, Audit Subjects & Push to `origin/<task_branch>`
 
-Follow [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md) and [`branching.md`](../plan/references/branching.md):
+Follow [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md) and [`branching.md`](../plan/references/branching.md) strictly:
 
-- Stage only task-related files and create clean, atomic Conventional Commit(s) (`feat:`, `fix:`, `refactor:`, `docs:`, etc.) with imperative lowercase subjects (≤ 72 chars) explaining _why_.
-- **Authorization rule:** Approving `TASK.md` in `plan` pre-authorizes committing and pushing to `origin/<task_branch>`. When invoked standalone (`/ship` outside an approved `TASK.md`), confirm push authorization with the user first.
+- Stage only task-related files and create clean, atomic Conventional Commit(s) (`feat:`, `fix:`, `refactor:`, `docs:`, etc.) with imperative lowercase subjects (≤ 72 chars, no trailing period) explaining _why_.
+- **Pre-push commit audit:** Run `git log --format=%s <base_commit>..HEAD` and verify **every** commit subject conforms to `.rules/global/git-commit.md` before pushing. Amend/reword locally if any subject fails.
+- **Authorization rule:** Approving `TASK.md` in `plan` pre-authorizes committing, pushing to `origin/<task_branch>`, and opening/updating the PR via `gh` (never auto-merging or pushing to `main`). When invoked standalone (`/ship` outside an approved `TASK.md`), confirm push/PR authorization with the user first.
 - Push upstream: `git push -u origin <task_branch>`. **Never** force-push, use `--no-verify`, or push directly to `main`.
 
-### 4. Report Ready-to-Review Summary
+### 4. Open / Update Conventional Commit PR & Report Summary
 
-Present a concise final summary with:
-
-- Branch name, commit SHA(s), and documentation file(s) created/updated.
-- Exact verification commands run and their results.
-- Ready-to-open PR command/link (`gh pr create` or draft PR URL if `gh` is available) referencing `CONTEXT.md`, accepted `ADR-NNNN`s, and `TASK.md`.
+- **PR title gate (mandatory):** Check repository PR workflows (e.g., `.github/workflows/pr-checks.yml`) and author an explicit PR title strictly matching `.rules/global/git-commit.md` (`<type>(<optional-scope>): <imperative lowercase subject>`, ≤ 72 chars, no trailing period). Never rely on GitHub's auto-generated branch-name title on multi-commit branches.
+- **Create or update PR via `gh`:** When authorized and `gh` is authenticated, open a ready-for-review PR via `gh pr create --base <target_branch> --title "<conventional title>" --body "..."` referencing `CONTEXT.md`, accepted `ADR-NNNN`s, and `TASK.md` (or update an existing branch PR's title via `gh pr edit --title`). Never auto-merge.
+- **Fallback (when `gh` is unavailable/unauthenticated):** Output the exact validated Conventional Commit PR title **and** a copy-ready `gh pr create --base <target_branch> --title "..."` command—never provide only a bare `/pull/new/<branch>` link.
+- Present a concise final summary with branch name, commit SHA(s), docs created/updated, verification commands/results, and the PR URL (plus PR check status if available).
 
 ## Quality Gates
 
 - All newly added or changed endpoints/features are accurately documented in both OpenAPI (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` (or `.templates/FEATURE-DOC.md` fallback).
 - Zero failing checks, zero secrets/stray files, and `HEAD === task_branch !== main`.
-- Conventional Commits strictly followed; pushed cleanly to `origin/<task_branch>` without force-push or `--no-verify`.
+- Every commit subject (`git log --format=%s <base_commit>..HEAD`) and the PR title strictly follow `.rules/global/git-commit.md`; pushed cleanly to `origin/<task_branch>` without force-push or `--no-verify`.
