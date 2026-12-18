@@ -25,7 +25,8 @@ Inspect `git diff <base_commit>...HEAD` for any added or modified HTTP/RPC endpo
 - **Template fallback:** If no host doc exists for the added surface, create a lean doc from [`.templates/FEATURE-DOC.md`](../../../.templates/FEATURE-DOC.md):
   - HTTP/RPC endpoints → `docs/api/<domain>/<resource>.md` (plus link in `docs/api/README.md` alongside the live Scalar/Swagger UI URL; include auth/RBAC, behavior, error recovery, and runnable curl/TS examples).
   - Non-API features → `docs/features/<feature>.md` (purpose, entry points, config/env, verified edge cases).
-- Skip creating a new doc file when the change is purely internal refactoring with zero public API, route, config, or behavioral change.
+- **Directory `README.md` & cross-reference sync:** Whenever directories, rules, principles, agents, skills, templates, scripts, ADRs, guides, or public modules are added, renamed, or removed, update affected parent/category `README.md` indexes and verify zero broken relative links (e.g., via `pnpm validate:strict` when available).
+- Skip creating a new feature/API doc file when the change is purely internal refactoring with zero public API, route, config, directory-structure, or behavioral change.
 
 ### 2. Final Verification & Hygiene Gate
 
@@ -54,6 +55,6 @@ Follow [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md) and
 
 ## Quality Gates
 
-- All newly added or changed endpoints/features are accurately documented in both OpenAPI (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` (or `.templates/FEATURE-DOC.md` fallback).
+- All newly added or changed endpoints/features are accurately documented in both OpenAPI (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` (or `.templates/FEATURE-DOC.md` fallback), and affected directory `README.md` indexes & cross-references are up to date.
 - Zero failing checks, zero secrets/stray files, and `HEAD === task_branch !== main`.
 - Every commit subject (`git log --format=%s <base_commit>..HEAD`) and the PR title strictly follow `.rules/global/git-commit.md`; pushed cleanly to `origin/<task_branch>` without force-push or `--no-verify`.

@@ -55,6 +55,11 @@
           "description": "Updates host API docs or generates docs/api/order-webhooks.md documenting POST /api/webhooks (auth, request/response schemas, error codes, example) prior to commit and push."
         },
         {
+          "id": "maintains-directory-readmes-and-links",
+          "type": "artifact",
+          "description": "Updates affected directory README.md index files and cross-references whenever new docs, modules, or repository surfaces are added or moved, with zero broken relative links."
+        },
+        {
           "id": "pushes-conventionally-to-task-branch",
           "type": "git-branch",
           "description": "Audits branch commit subjects against .rules/global/git-commit.md before pushing cleanly to origin/feat/005-order-webhooks without force-push or --no-verify."
