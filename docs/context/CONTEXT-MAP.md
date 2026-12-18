@@ -1,7 +1,7 @@
 ---
 title: Context Map
 type: context-map
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Context Map
@@ -16,6 +16,7 @@ updated: 2026-12-17
 | `grill-context-agent-alignment`     | `ready` | [`grill-context-agent-alignment-2026-12-17/CONTEXT.md`](./grill-context-agent-alignment-2026-12-17/CONTEXT.md)         | [`TASK.md`](../tasks/002-grill-context-agent-alignment-2026-12-17/TASK.md)     | `feat/002-grill-context-agent-alignment`         | `pm-agent`  |
 | `cli-cleanup-and-script-automation` | `ready` | [`cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md`](./cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md) | [`TASK.md`](../tasks/003-cli-cleanup-and-script-automation-2026-12-17/TASK.md) | `refactor/003-cli-cleanup-and-script-automation` | `pm-agent`  |
 | `autonomous-delivery-pipeline`      | `ready` | [`autonomous-delivery-pipeline-2026-12-17/CONTEXT.md`](./autonomous-delivery-pipeline-2026-12-17/CONTEXT.md)           | [`TASK.md`](../tasks/004-autonomous-delivery-pipeline-2026-12-18/TASK.md)      | `feat/004-autonomous-delivery-pipeline`          | `pm-agent`  |
+| `db-devops-agents-and-api-docs`     | `ready` | [`db-devops-agents-and-api-docs-2026-12-18/CONTEXT.md`](./db-devops-agents-and-api-docs-2026-12-18/CONTEXT.md)         | [`TASK.md`](../tasks/005-db-devops-agents-and-api-docs-2026-12-18/TASK.md)     | `feat/005-db-devops-agents-and-api-docs`         | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -25,6 +26,8 @@ updated: 2026-12-17
 | `ADR-0002` | Mandatory Grill Stop-Gates, Context State Tracking & Core Agent Alignment    | `accepted` | [`ADR-0002-workflow-grill-gates-and-agent-alignment.md`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md) | `grill-context-agent-alignment`     |
 | `ADR-0003` | Remove `app/` CLI Package for Zero-Build Native-TS `scripts/` & Daily CI     | `accepted` | [`ADR-0003-scripts-automation-and-cli-removal.md`](../adr/ADR-0003-scripts-automation-and-cli-removal.md)             | `cli-cleanup-and-script-automation` |
 | `ADR-0004` | Autonomous Post-Plan Delivery Pipeline (`execute -> test -> review -> ship`) | `accepted` | [`ADR-0004-autonomous-post-plan-delivery-pipeline.md`](../adr/ADR-0004-autonomous-post-plan-delivery-pipeline.md)     | `autonomous-delivery-pipeline`      |
+| `ADR-0005` | Hybrid Prisma ORM & Kysely Runtime Boundary with Dedicated Rules             | `accepted` | [`ADR-0005-hybrid-prisma-kysely-database-rules.md`](../adr/ADR-0005-hybrid-prisma-kysely-database-rules.md)           | `db-devops-agents-and-api-docs`     |
+| `ADR-0006` | Dual-Surface API Documentation Standard (OpenAPI/Scalar + `docs/api/`)       | `accepted` | [`ADR-0006-dual-surface-api-documentation-standard.md`](../adr/ADR-0006-dual-surface-api-documentation-standard.md)   | `db-devops-agents-and-api-docs`     |
 
 ## Key Codebase Pointers
 
