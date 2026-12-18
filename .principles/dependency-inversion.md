@@ -89,6 +89,8 @@ graph TD
 - [Error Handling and Result Types](../.rules/typescript/common/error-handling.md)
 - [Module Resolution and Import Discipline](../.rules/typescript/common/module-and-imports.md)
 - [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)
+- [Kysely Queries](../.rules/typescript/database/kysely-queries.md)
+- [Prisma ORM](../.rules/typescript/database/prisma-orm.md)
 - [Testing Data Access](../.rules/typescript/database/testing-data-access-layer.md)
 - [Query Hooks](../.rules/typescript/hooks/query-hooks.md)
 - [Mutation Hooks](../.rules/typescript/hooks/mutation-hooks.md)

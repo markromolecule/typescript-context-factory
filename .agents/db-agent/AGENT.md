@@ -4,7 +4,7 @@ title: Database Engineering Agent
 role: Staff Database & Persistence Engineer
 description: Advises on Prisma schema design and safe migrations, enforces the hybrid Prisma ORM (default CRUD) and Kysely (complex SQL) boundary, audits ESR composite indexes and cursor pagination, and verifies isolated database tests.
 aliases: ["db", "database", "prisma-kysely"]
-skills:
+consultedSkills:
   - ".skills/productivity/context/SKILL.md"
   - ".skills/engineering/grill-with-docs/SKILL.md"
   - ".skills/productivity/adr/SKILL.md"

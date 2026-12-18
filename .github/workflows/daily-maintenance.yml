@@ -33,6 +33,9 @@ jobs:
       - name: "Typecheck maintenance scripts"
         run: pnpm typecheck
 
+      - name: "Run zero-dependency script unit tests"
+        run: pnpm test
+
       - name: "Validate schemas, integrity, and cross-references (strict)"
         run: pnpm validate:strict
 

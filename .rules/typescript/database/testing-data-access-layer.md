@@ -18,7 +18,7 @@ appliesTo:
 layers: ["database", "data"]
 principles:
   [".principles/liskov-substitution.md", ".principles/dependency-inversion.md"]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Testing Data Access

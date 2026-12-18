@@ -8,6 +8,17 @@ import { toPosix } from "./fs.ts";
 const MARKDOWN_LINK_PATTERN = /\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g;
 
 /**
+ * Matches fenced Markdown code blocks (` ``` ... ``` `) at line boundaries.
+ */
+const FENCED_CODE_BLOCK_PATTERN = /^```[\s\S]*?^```/gm;
+
+/**
+ * Matches dot-prefixed factory asset paths inside a `compatibility:` frontmatter line.
+ */
+const COMPATIBILITY_PATH_PATTERN =
+  /(?<![A-Za-z0-9._/-])\.(?:templates|rules|skills|principles|agents)\/[A-Za-z0-9._/-]+/g;
+
+/**
  * Returns true when a Markdown link target is external or a same-file anchor
  * rather than a relative filesystem path.
  */
@@ -25,7 +36,7 @@ function isExternalOrAnchorLink(target: string): boolean {
  * documentation snippets are not mistaken for real filesystem references.
  */
 export function stripFencedCodeBlocks(markdown: string): string {
-  return markdown.replace(/^```[\s\S]*?^```/gm, "");
+  return markdown.replace(FENCED_CODE_BLOCK_PATTERN, "");
 }
 
 /**
@@ -62,24 +73,107 @@ export interface PortableLinkRewriteOptions {
   readonly destFilePath: string;
   /** Root directory containing all installed flat skill folders. */
   readonly destSkillsRoot: string;
+  /**
+   * Host working directory when running project-scoped sync (used to compute
+   * portable `compatibility:` prefixes such as `.context-factory/.templates/...`).
+   */
+  readonly hostRoot?: string;
+  /**
+   * When true, links to shared factory assets (`.rules/`, `.principles/`,
+   * `.templates/`, `.agents/`) rewrite to portable relative paths instead of
+   * machine-specific absolute paths.
+   */
+  readonly preferRelativeFactoryLinks?: boolean;
 }
 
 /**
- * Rewrites relative Markdown links inside exported skill files so they stay
- * valid when synced globally (`~/.claude/skills/`, `~/.agents/skills/`, etc.)
- * or inside a different repository:
- * - Links to sibling skills rewrite to their installed relative path (`../<skill>/...`).
- * - Links to shared factory assets (`.rules/`, `.principles/`, `.templates/`, `.agents/`)
- *   anchor to the absolute factory root path.
+ * Rewrites dot-prefixed factory paths inside a leading YAML frontmatter
+ * `compatibility:` line so synced host copies point cleanly to the submodule
+ * (or absolute `factoryRoot` on global installs).
  */
-export function rewritePortableMarkdownLinks(
+function rewriteFrontmatterCompatibility(
   markdown: string,
   options: PortableLinkRewriteOptions,
 ): string {
-  const sourceDir = path.dirname(options.sourceFilePath);
-  const destDir = path.dirname(options.destFilePath);
+  const normalized = markdown.replace(/\r\n/g, "\n");
+  if (!normalized.startsWith("---\n")) {
+    return markdown;
+  }
 
-  return markdown.replace(
+  const closingIndex = normalized.indexOf("\n---\n", 4);
+  if (closingIndex === -1) {
+    return markdown;
+  }
+
+  const header = normalized.slice(0, closingIndex + 5);
+  const body = normalized.slice(closingIndex + 5);
+  const hostRoot = options.hostRoot;
+  const relFactoryFromHost =
+    options.preferRelativeFactoryLinks === true && hostRoot !== undefined
+      ? toPosix(path.relative(hostRoot, options.factoryRoot))
+      : undefined;
+
+  const updatedHeader = header.replace(
+    /^(compatibility:\s*)(.+)$/gm,
+    (_line, prefix: string, value: string) => {
+      const rewrittenValue = value.replace(
+        COMPATIBILITY_PATH_PATTERN,
+        (rawAssetPath: string) => {
+          const clean = rawAssetPath.replace(/[.,;:]+$/, "");
+          const trailingPunct = rawAssetPath.slice(clean.length);
+          const resolvedAsset = path.resolve(options.factoryRoot, clean);
+
+          // If a compatibility path points to a skill file, resolve to the synced skill path.
+          for (const [
+            skillSourceDir,
+            skillName,
+          ] of options.skillNameBySourceDir) {
+            if (
+              resolvedAsset === skillSourceDir ||
+              resolvedAsset.startsWith(skillSourceDir + path.sep)
+            ) {
+              const innerRel = path.relative(skillSourceDir, resolvedAsset);
+              const syncedTarget = path.join(
+                options.destSkillsRoot,
+                skillName,
+                innerRel,
+              );
+              if (
+                options.preferRelativeFactoryLinks === true &&
+                hostRoot !== undefined
+              ) {
+                return `${toPosix(path.relative(hostRoot, syncedTarget))}${trailingPunct}`;
+              }
+              return `${toPosix(syncedTarget)}${trailingPunct}`;
+            }
+          }
+
+          if (relFactoryFromHost !== undefined) {
+            return relFactoryFromHost.length === 0
+              ? `${clean}${trailingPunct}`
+              : `${relFactoryFromHost}/${clean}${trailingPunct}`;
+          }
+
+          return `${toPosix(resolvedAsset)}${trailingPunct}`;
+        },
+      );
+      return `${prefix}${rewrittenValue}`;
+    },
+  );
+
+  return `${updatedHeader}${body}`;
+}
+
+/**
+ * Rewrites Markdown links in a non-code prose segment.
+ */
+function rewriteLinksInSegment(
+  segment: string,
+  options: PortableLinkRewriteOptions,
+  sourceDir: string,
+  destDir: string,
+): string {
+  return segment.replace(
     MARKDOWN_LINK_PATTERN,
     (fullMatch, rawTarget: string, titlePart: string) => {
       if (isExternalOrAnchorLink(rawTarget)) {
@@ -111,12 +205,53 @@ export function rewritePortableMarkdownLinks(
         }
       }
 
-      // Anchor other factory assets (rules, principles, templates, agents) to factoryRoot.
+      // Rewrite other factory assets (rules, principles, templates, agents).
       if (resolvedSource.startsWith(options.factoryRoot + path.sep)) {
-        return `](${toPosix(resolvedSource)}${suffix}${titlePart})`;
+        const targetHref =
+          options.preferRelativeFactoryLinks === true
+            ? toPosix(path.relative(destDir, resolvedSource))
+            : toPosix(resolvedSource);
+        return `](${targetHref}${suffix}${titlePart})`;
       }
 
       return fullMatch;
     },
   );
+}
+
+/**
+ * Rewrites relative Markdown links (outside fenced code blocks) and frontmatter
+ * `compatibility` paths inside exported skill files so they stay valid across
+ * project-scoped submodule installs (portable relative paths) and global installs:
+ * - Links to sibling skills rewrite to their installed relative path (`../<skill>/...`).
+ * - Links to shared factory assets (`.rules/`, `.principles/`, `.templates/`, `.agents/`)
+ *   rewrite to relative paths when `preferRelativeFactoryLinks` is true, or anchor
+ *   to absolute `factoryRoot` on global/out-of-tree installs.
+ */
+export function rewritePortableMarkdownLinks(
+  markdown: string,
+  options: PortableLinkRewriteOptions,
+): string {
+  const sourceDir = path.dirname(options.sourceFilePath);
+  const destDir = path.dirname(options.destFilePath);
+  const withCompatibility = rewriteFrontmatterCompatibility(markdown, options);
+
+  // Split around fenced code blocks so documentation examples stay untouched.
+  let result = "";
+  let lastIndex = 0;
+
+  for (const match of withCompatibility.matchAll(FENCED_CODE_BLOCK_PATTERN)) {
+    const matchIndex = match.index ?? 0;
+    const proseBefore = withCompatibility.slice(lastIndex, matchIndex);
+    result += rewriteLinksInSegment(proseBefore, options, sourceDir, destDir);
+    result += match[0];
+    lastIndex = matchIndex + match[0].length;
+  }
+
+  if (lastIndex < withCompatibility.length) {
+    const trailingProse = withCompatibility.slice(lastIndex);
+    result += rewriteLinksInSegment(trailingProse, options, sourceDir, destDir);
+  }
+
+  return result;
 }

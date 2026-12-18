@@ -12,15 +12,14 @@ Audit the branch diff for bugs, security gaps, `.rules/typescript/` compliance, 
 ## Agent Role Ownership
 
 - **Primary Owner:** [`architect-agent`](../../../.agents/architect-agent/AGENT.md) (correctness, TypeScript rules, modularity/scalability, auto-remediation).
-- **Specialist Consultants (lazy-loaded only if touched):** `ui-ux-agent` (UI components & `DESIGN.md`), [`db-agent`](../../../.agents/db-agent/AGENT.md) (Prisma/Kysely split, N+1, ESR indexes), [`devops-agent`](../../../.agents/devops-agent/AGENT.md) (CI, secrets/env, healthchecks, release safety).
+- **Specialist Consultants (lazy-loaded only if touched):** [`ui-ux-agent`](../../../.agents/ui-ux-agent/AGENT.md) (UI components & `DESIGN.md`), [`db-agent`](../../../.agents/db-agent/AGENT.md) (Prisma/Kysely split, N+1, ESR indexes), [`devops-agent`](../../../.agents/devops-agent/AGENT.md) (CI, secrets/env, healthchecks, release safety).
 - **Supporting Skills & Reference:** [`references/review-checklist.md`](./references/review-checklist.md), [`refactor`](../refactor/SKILL.md), [`test`](../test/SKILL.md).
 
 ## Procedure
 
 ### 1. Inspect the Full Branch Diff
 
-- Run `git diff <base_commit>...HEAD` (or `git diff` when invoked standalone) and categorize every touched file by layer (API, DB, hooks/state, UI, common, scripts/config).
-- Open only the matching rule sections in [`references/review-checklist.md`](./references/review-checklist.md) and verify alignment with `CONTEXT.md` and accepted `ADR-NNNN`s.
+- Run `git diff <base_commit>...HEAD` (or `git diff` when invoked standalone), resolve exact matching rules/principles/specialists via `node <factory>/scripts/resolve-context.ts --diff <base_commit>` when available, and open only the matching sections in [`references/review-checklist.md`](./references/review-checklist.md).
 
 ### 2. Audit Bugs, Rules, Principles & Scalability
 
@@ -46,3 +45,4 @@ Summarize any findings and fixes in a compact `Severity | File:Line | Rule/Princ
 - Zero unresolved bugs, security issues, or `.rules/typescript/` / `.principles/` violations remain in the diff.
 - Any review-driven refactor preserves public contracts and passes all affected tests, typecheck, and formatting checks.
 - UI changes comply with repo-root `DESIGN.md` (when applicable).
+- **No-Echo discipline:** Output only the compact `Severity | File:Line | Rule/Principle | Fix / Status` verdict table—never restate rule prose.

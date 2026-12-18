@@ -4,7 +4,7 @@ title: DevOps & Release Engineering Agent
 role: Staff DevOps & Platform Reliability Engineer
 description: Advises on GitHub Actions CI/CD pipelines, environment and secrets hygiene, cloud deployments across Vercel, Railway, and AWS, observability and healthchecks, and safe release/rollback discipline.
 aliases: ["devops", "ops", "infra", "release-engineer"]
-skills:
+consultedSkills:
   - ".skills/productivity/context/SKILL.md"
   - ".skills/engineering/grill-with-docs/SKILL.md"
   - ".skills/productivity/adr/SKILL.md"

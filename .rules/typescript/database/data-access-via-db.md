@@ -12,7 +12,7 @@ principles:
     ".principles/interface-segregation.md",
     ".principles/law-of-demeter-tell-dont-ask.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Data Access via Database

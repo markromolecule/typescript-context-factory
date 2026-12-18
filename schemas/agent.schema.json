@@ -30,6 +30,15 @@
     },
     "skills": {
       "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "consultedSkills": {
+      "type": "array",
+      "uniqueItems": true,
       "items": {
         "type": "string",
         "minLength": 1

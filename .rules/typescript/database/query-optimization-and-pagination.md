@@ -11,7 +11,7 @@ principles:
     ".principles/interface-segregation.md",
     ".principles/kiss.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Query Optimization and Pagination

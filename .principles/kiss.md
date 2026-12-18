@@ -119,6 +119,7 @@ export function validateSignupInput(input: unknown): SignupInput {
 - [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
 - [Type Safety](../.rules/typescript/common/type-safety.md)
+- [Prisma ORM](../.rules/typescript/database/prisma-orm.md)
 - [Query Optimization and Pagination](../.rules/typescript/database/query-optimization-and-pagination.md)
 - [Zustand Stores](../.rules/typescript/hooks/zustand-store.md)
 - [Dialogs and Overlays](../.rules/typescript/ui/dialogs-and-overlays.md)

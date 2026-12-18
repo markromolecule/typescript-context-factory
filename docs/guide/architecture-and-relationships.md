@@ -58,8 +58,8 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 [`scripts/validate.ts`](../../scripts/validate.ts) enforces five structural invariants on every commit and PR (`pnpm validate:strict`):
 
 1. **Schema Compliance ([`schema-validator.ts`](../../scripts/lib/validators/schema-validator.ts)):** Every principle, rule, agent, skill, eval, and `README.md` matches its JSON Schema in [`schemas/`](../../schemas/README.md).
-2. **Principle ↔ Rule Symmetry ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** If a TypeScript rule cites a principle in `principles`, that principle must list the rule in `appliesTo` — and vice versa.
-3. **Agent ↔ Skill Symmetry ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** If an agent lists a skill in `AGENT.md`, that `SKILL.md` must link back to the agent — and vice versa.
+2. **Principle ↔ Rule Symmetry & Body Parity ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** If a TypeScript rule cites a principle in `principles`, that principle must list the rule in `appliesTo` — and vice versa — and Markdown body links in `.principles/` and `.rules/` must stay in parity with frontmatter.
+3. **Agent ↔ Skill & Rule Coverage ([`cross-references.ts`](../../scripts/lib/validators/cross-references.ts)):** Agents split owned/collaborator `skills` from lazy-loaded `consultedSkills` (mutually exclusive, bidirectionally linked with `SKILL.md`), and every `.rules/` file must be covered by ≥ 1 agent.
 4. **Skill & Agent Integrity ([`skill-integrity.ts`](../../scripts/lib/validators/skill-integrity.ts), [`agent-integrity.ts`](../../scripts/lib/validators/agent-integrity.ts)):** Every `SKILL.md` stays ≤ 120 lines, declares valid `compatibility` paths, links all `references/`, and every agent has valid `prompts/` and relative links.
 5. **README & Guide Completeness ([`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts)):** Every category hub has a `README.md`, zero broken relative links exist across all `README.md`s, `docs/guide/*.md`, and `CONTEXT-MAP.md`, and every child artifact is indexed in its parent `README.md` (with `docs/context/README.md` delegating to [`CONTEXT-MAP.md`](../context/CONTEXT-MAP.md)).
 
@@ -76,6 +76,7 @@ For the rationale behind major design choices, see the accepted ADRs in [`docs/a
 - [`ADR-0005`](../adr/ADR-0005-hybrid-prisma-kysely-database-rules.md) — Hybrid Prisma ORM & Kysely database boundary
 - [`ADR-0006`](../adr/ADR-0006-dual-surface-api-documentation-standard.md) — Dual-surface API documentation (OpenAPI/Scalar + `docs/api/`)
 - [`ADR-0007`](../adr/ADR-0007-readme-index-graph-and-completeness-validation.md) — Dynamic README index discovery, link & completeness validation
+- [`ADR-0008`](../adr/ADR-0008-deterministic-context-routing-and-graph-contracts.md) — Deterministic on-demand context routing, split `consultedSkills` schema & mechanical gates
 
 ---
 

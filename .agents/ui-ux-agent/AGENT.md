@@ -6,9 +6,19 @@ description: Audits user mood boards as a pre-requisite, authors and enforces re
 aliases: ["ux-agent", "ux", "ui-ux", "design-engineer"]
 skills:
   - ".skills/engineering/ui-ux/SKILL.md"
+consultedSkills:
+  - ".skills/productivity/context/SKILL.md"
+  - ".skills/engineering/grill-with-docs/SKILL.md"
+  - ".skills/productivity/adr/SKILL.md"
+  - ".skills/productivity/execute/SKILL.md"
+  - ".skills/engineering/review/SKILL.md"
 workflows:
   - "moodboard-audit -> ui-ux (DESIGN.md) -> component-craft -> anti-slop-review"
 rules:
+  - ".rules/typescript/hooks/custom-hooks.md"
+  - ".rules/typescript/hooks/mutation-hooks.md"
+  - ".rules/typescript/hooks/query-hooks.md"
+  - ".rules/typescript/hooks/zustand-store.md"
   - ".rules/typescript/ui/frontend.md"
   - ".rules/typescript/ui/interaction-feedback.md"
   - ".rules/typescript/ui/dialogs-and-overlays.md"
@@ -30,7 +40,7 @@ tags:
 ## Ownership
 
 - **Primary Owner of [`ui-ux`](../../.skills/engineering/ui-ux/SKILL.md):** Enforces the mood board pre-requisite gate, creates and maintains repo-root `DESIGN.md` from [`.templates/DESIGN.md`](../../.templates/DESIGN.md), and guards styling consistency across web and mobile applications.
-- **Specialist Consultant:** Consulted by `pm-agent` and `architect-agent` during `context`, `grill-with-docs`, and `adr` whenever a feature introduces user-facing surfaces, design tokens, overlays, forms, or motion patterns.
+- **Specialist Consultant:** Consulted by [`pm-agent`](../pm-agent/AGENT.md) and [`architect-agent`](../architect-agent/AGENT.md) during [`context`](../../.skills/productivity/context/SKILL.md), [`grill-with-docs`](../../.skills/engineering/grill-with-docs/SKILL.md), [`adr`](../../.skills/productivity/adr/SKILL.md), [`execute`](../../.skills/productivity/execute/SKILL.md), and [`review`](../../.skills/engineering/review/SKILL.md) whenever a feature introduces user-facing surfaces, client hooks/state, design tokens, overlays, forms, or motion patterns.
 
 ## Mandatory Pre-Requisite: Mood Board Audit
 

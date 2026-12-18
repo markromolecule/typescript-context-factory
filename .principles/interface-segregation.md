@@ -67,10 +67,13 @@ Instead of passing an entire 30-field `UserRecord` object into an avatar compone
 
 ## Cross-References
 
+- [API Documentation](../.rules/typescript/api/api-documentation.md)
 - [Data Access via API](../.rules/typescript/api/data-access-via-api.md)
 - [DTO and Serialization](../.rules/typescript/api/dto-and-serialization.md)
 - [Module Resolution and Import Discipline](../.rules/typescript/common/module-and-imports.md)
 - [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)
+- [Kysely Queries](../.rules/typescript/database/kysely-queries.md)
+- [Prisma ORM](../.rules/typescript/database/prisma-orm.md)
 - [Query Optimization and Pagination](../.rules/typescript/database/query-optimization-and-pagination.md)
 - [Custom Hooks](../.rules/typescript/hooks/custom-hooks.md)
 - [Query Hooks](../.rules/typescript/hooks/query-hooks.md)

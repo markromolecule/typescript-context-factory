@@ -20,7 +20,7 @@ principles:
     ".principles/single-responsibility.md",
     ".principles/law-of-demeter-tell-dont-ask.md",
   ]
-alwaysApply: true
+alwaysApply: false
 ---
 
 # DTO and Serialization

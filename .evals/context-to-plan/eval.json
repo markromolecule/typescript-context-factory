@@ -16,6 +16,7 @@
   "targetRules": [".rules/global/1-3-1-rule.md", ".rules/global/git-commit.md"],
   "staticChecks": [
     "pnpm typecheck",
+    "pnpm test",
     "pnpm format:check",
     "pnpm validate:strict"
   ],

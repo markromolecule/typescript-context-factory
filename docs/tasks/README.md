@@ -10,15 +10,16 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 
 ## Plans
 
-| Task  | Title                                                                        | Status | Plan                                                                                                                                 |
-| ----- | ---------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `001` | UI/UX Agent, Design System Skill & `DESIGN.md` Template                      | `done` | [`001-ui-ux-agent-design-system-2026-12-17/TASK.md`](./001-ui-ux-agent-design-system-2026-12-17/TASK.md)                             |
-| `002` | Enforcing `grill-with-docs` in `context`/`adr` & Core Agent Alignment        | `done` | [`002-grill-context-agent-alignment-2026-12-17/TASK.md`](./002-grill-context-agent-alignment-2026-12-17/TASK.md)                     |
-| `003` | CLI (`app/`) Cleanup & Script-Based CI/Cron Automation                       | `done` | [`003-cli-cleanup-and-script-automation-2026-12-17/TASK.md`](./003-cli-cleanup-and-script-automation-2026-12-17/TASK.md)             |
-| `004` | Autonomous Post-Plan Delivery Pipeline (`execute`, `test`, `review`, `ship`) | `done` | [`004-autonomous-delivery-pipeline-2026-12-18/TASK.md`](./004-autonomous-delivery-pipeline-2026-12-18/TASK.md)                       |
-| `005` | DB & DevOps Agents, Hybrid Prisma/Kysely Rules & API Documentation Standard  | `done` | [`005-db-devops-agents-and-api-docs-2026-12-18/TASK.md`](./005-db-devops-agents-and-api-docs-2026-12-18/TASK.md)                     |
-| `006` | Strict Conventional Commit & PR Title Enforcement in `ship`                  | `done` | [`006-ship-conventional-pr-title-2026-12-18/TASK.md`](./006-ship-conventional-pr-title-2026-12-18/TASK.md)                           |
-| `007` | Interconnected READMEs, Cross-Reference Validation & Submodule-First Guides  | `done` | [`007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md`](./007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md) |
+| Task  | Title                                                                        | Status | Plan                                                                                                                                     |
+| ----- | ---------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `001` | UI/UX Agent, Design System Skill & `DESIGN.md` Template                      | `done` | [`001-ui-ux-agent-design-system-2026-12-17/TASK.md`](./001-ui-ux-agent-design-system-2026-12-17/TASK.md)                                 |
+| `002` | Enforcing `grill-with-docs` in `context`/`adr` & Core Agent Alignment        | `done` | [`002-grill-context-agent-alignment-2026-12-17/TASK.md`](./002-grill-context-agent-alignment-2026-12-17/TASK.md)                         |
+| `003` | CLI (`app/`) Cleanup & Script-Based CI/Cron Automation                       | `done` | [`003-cli-cleanup-and-script-automation-2026-12-17/TASK.md`](./003-cli-cleanup-and-script-automation-2026-12-17/TASK.md)                 |
+| `004` | Autonomous Post-Plan Delivery Pipeline (`execute`, `test`, `review`, `ship`) | `done` | [`004-autonomous-delivery-pipeline-2026-12-18/TASK.md`](./004-autonomous-delivery-pipeline-2026-12-18/TASK.md)                           |
+| `005` | DB & DevOps Agents, Hybrid Prisma/Kysely Rules & API Documentation Standard  | `done` | [`005-db-devops-agents-and-api-docs-2026-12-18/TASK.md`](./005-db-devops-agents-and-api-docs-2026-12-18/TASK.md)                         |
+| `006` | Strict Conventional Commit & PR Title Enforcement in `ship`                  | `done` | [`006-ship-conventional-pr-title-2026-12-18/TASK.md`](./006-ship-conventional-pr-title-2026-12-18/TASK.md)                               |
+| `007` | Interconnected READMEs, Cross-Reference Validation & Submodule-First Guides  | `done` | [`007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md`](./007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md)     |
+| `008` | Deterministic Context Routing, Graph Hardening & Mechanical Gates            | `done` | [`008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md`](./008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md) |
 
 ## Connected To
 

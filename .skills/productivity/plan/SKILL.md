@@ -29,6 +29,7 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 ### 1. Consume & Verify `context` Handoff (Hard Guardrail)
 
 - Read `docs/context/CONTEXT-MAP.md` and the feature's `docs/context/<feature>-<date>/CONTEXT.md`.
+- **Mechanical gate:** When `scripts/check-gates.ts` is available, run `node <factory>/scripts/check-gates.ts --gate pre-plan --context <CONTEXT.md>` (abort on non-zero exit).
 - **Refuse to branch or plan** unless BOTH conditions hold:
   1. `status: ready` (user confirmed Ready Gate), **and**
   2. `grill_status` is `completed` or `user-opted-out` (never `pending`; treat missing `grill_status` on legacy `ready` briefs only if Section 8 confirms grilling completed).
@@ -43,7 +44,7 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 ### 3. Break Work into Sequential Phases
 
 - Partition the feature into small, independently verifiable phases ordered by dependency (e.g., `01-schema-and-types`, `02-data-and-service`, `03-controller-and-routes`, `04-ui-and-integration`).
-- Select only the applicable [`.rules/typescript/`](../../../.rules/typescript/) and [`.principles/`](../../../.principles/) files for each phase—never dump the entire rules folder.
+- Select only the applicable [`.rules/typescript/`](../../../.rules/typescript/) and [`.principles/`](../../../.principles/) files for each phase—run `node <factory>/scripts/resolve-context.ts --files <in-scope-csv>` when available instead of scanning the full rules folder.
 - Keep each phase focused on one vertical slice or boundary with explicit `In Scope` / `Out of Scope` paths and exact verification commands.
 
 ### 4. Write `TASK.md`, Phase Files & Sync `CONTEXT-MAP.md`
@@ -64,3 +65,4 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 - Isolated `task_branch` is created and recorded in `TASK.md` and every phase file.
 - Every phase has clear file boundaries, governing rules/principles, and runnable verification commands.
 - Zero duplicated prose from `CONTEXT.md` or `docs/adr/` (pointers only); no production code modified.
+- **No-Echo discipline:** Emit only the branch summary, phase table, and approval prompt—never restate loaded rules or templates.
