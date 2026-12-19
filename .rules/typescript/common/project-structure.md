@@ -2,7 +2,8 @@
 name: next-react-project-structure
 description: Structure React, Next.js, Vite, and Astro applications using feature slices, standardized subfolder conventions, and strict rendering boundaries.
 scope: Frontend application directories, feature modules, hooks organization, routes, and framework configuration.
-appliesTo: ["src/**/*.ts", "src/**/*.tsx", "app/**/*.ts", "app/**/*.tsx"]
+appliesTo:
+  ["**/src/**/*.ts", "**/src/**/*.tsx", "**/app/**/*.ts", "**/app/**/*.tsx"]
 layers: ["ui", "common"]
 principles:
   [
@@ -80,6 +81,7 @@ Within `hooks/` directories (both in `src/features/<feature>/hooks/` and `src/ho
 - Avoid pinning architecture rules to exact library versions. Follow the repository lockfile and migration plan. Verify route loading, server/client boundaries, and production builds after structural changes.
 - Each feature slice must export only through its `index.ts`; no deep imports from outside the feature are permitted.
 - Do not impose one framework's folder conventions (e.g. `app/`, `pages/`) on a project using a different framework.
+- **Monorepo / Turborepo workspaces:** `src/` and `app/` apply per workspace app or package root (e.g., `apps/web/src/`, `packages/ui/src/`). Apps may import shared workspace packages (`packages/*`) through their public `package.json` `exports` / `index.ts` only—never import across sibling `apps/*` or import server/database packages (`packages/db`) into UI packages.
 
 ## Governing Principles
 

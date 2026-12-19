@@ -2,7 +2,8 @@
 name: data-access-via-api
 description: Implement typed, observable, and testable access to external or internal HTTP APIs.
 scope: API clients, remote repositories, transport adapters, and response mapping.
-appliesTo: ["**/*.data.ts", "src/**/api/**/*.ts", "src/**/services/**/*.ts"]
+appliesTo:
+  ["**/*.data.ts", "**/src/**/api/**/*.ts", "**/src/**/services/**/*.ts"]
 layers: ["data", "services"]
 principles:
   [

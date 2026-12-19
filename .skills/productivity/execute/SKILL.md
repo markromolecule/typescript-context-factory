@@ -26,7 +26,7 @@ Run an approved `docs/tasks/<NNN>-<feature>-<date>/TASK.md` continuously from **
 
 For each phase (`01-*.md`, `02-*.md`, …, `N-*.md`) whose status is not `done`:
 
-- **Load Scoped Context Only:** Read the current phase file plus only its listed `Applicable Rules & Principles` (or run `node <factory>/scripts/resolve-context.ts --files <phase-files>`) and linked ADRs—never dump unrelated repo rules.
+- **Load & Read Scoped Rules First:** Read the current phase file plus every listed `Applicable Rules & Principles` file (or run `node <factory>/scripts/resolve-context.ts --files <phase-files>` / `--layers <csv>` and read each matched `.rules/typescript/` file) and linked ADRs **before** writing TypeScript code—never dump unrelated repo rules.
 - **Enforce `In Scope` / `Out of Scope`:** Edit only files within the phase's declared scope. If UI files are touched, read repo-root `DESIGN.md` and `.rules/typescript/ui/frontend.md` first.
 - **Implement & Verify Immediately:** Complete all phase tasks, then run the phase's exact `Verification` commands (typecheck + targeted tests for affected modules only—avoid spraying unrelated test clutter).
 - **Record Progress & Advance Automatically:** Mark completed checkboxes and set phase `status: done` in `0k-*.md` and `TASK.md`, then **immediately proceed to Phase `k+1`** without stopping to ask the user.

@@ -4,8 +4,8 @@ description: Build stable TanStack Query hooks with centralized keys, typed inpu
 scope: Query keys, `useQuery` wrappers, prefetching, server hydration, and query tests.
 appliesTo:
   [
-    "src/**/hooks/**/*.ts",
-    "src/**/hooks/**/*.tsx",
+    "**/src/**/hooks/**/*.ts",
+    "**/src/**/hooks/**/*.tsx",
     "**/use*Query*.ts",
     "**/use*Query*.tsx",
   ]

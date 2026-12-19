@@ -44,7 +44,7 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 ### 3. Break Work into Sequential Phases
 
 - Partition the feature into small, independently verifiable phases ordered by dependency (e.g., `01-schema-and-types`, `02-data-and-service`, `03-controller-and-routes`, `04-ui-and-integration`).
-- Select only the applicable [`.rules/typescript/`](../../../.rules/typescript/) and [`.principles/`](../../../.principles/) files for each phase by running `node <factory>/scripts/resolve-context.ts --files <in-scope-csv>` instead of scanning the full rules folder.
+- Select only the applicable [`.rules/typescript/`](../../../.rules/typescript/) and [`.principles/`](../../../.principles/) files for each phase by running `node <factory>/scripts/resolve-context.ts --layers <csv>` (before files exist) or `--files <in-scope-csv>` instead of scanning the full rules folder, and read the matched rules before finalizing phase boundaries.
 - Keep each phase focused on one vertical slice or boundary with explicit `In Scope` / `Out of Scope` paths and exact verification commands.
 
 ### 4. Write `TASK.md`, Phase Files & Sync `CONTEXT-MAP.md`

@@ -21,6 +21,7 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 | `007` | Interconnected READMEs, Cross-Reference Validation & Submodule-First Guides  | `done` | [`007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md`](./007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md)           |
 | `008` | Deterministic Context Routing, Graph Hardening & Mechanical Gates            | `done` | [`008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md`](./008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md)       |
 | `009` | Context Workflow Guardrails & Factory Sync Hardening                         | `done` | [`009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md`](./009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md) |
+| `010` | Lightweight TypeScript Rule Routing & Agent Awareness                        | `done` | [`010-ts-rule-routing-and-awareness-2026-12-19/TASK.md`](./010-ts-rule-routing-and-awareness-2026-12-19/TASK.md)                               |
 
 ## Connected To
 

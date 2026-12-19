@@ -1,7 +1,7 @@
 ---
 title: Context Map
 type: context-map
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Context Map
@@ -21,6 +21,7 @@ updated: 2026-12-18
 | `readme-cross-links-and-submodule-guides`      | `ready` | [`readme-cross-links-and-submodule-guides-2026-12-18/CONTEXT.md`](./readme-cross-links-and-submodule-guides-2026-12-18/CONTEXT.md)           | [`TASK.md`](../tasks/007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md)      | `feat/007-readme-cross-links-and-submodule-guides`      | `pm-agent`  |
 | `deterministic-routing-and-graph-hardening`    | `ready` | [`deterministic-routing-and-graph-hardening-2026-12-18/CONTEXT.md`](./deterministic-routing-and-graph-hardening-2026-12-18/CONTEXT.md)       | [`TASK.md`](../tasks/008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md)    | `feat/008-deterministic-routing-and-graph-hardening`    | `pm-agent`  |
 | `context-workflow-guardrails-and-factory-sync` | `ready` | [`context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md`](./context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md) | [`TASK.md`](../tasks/009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md) | `feat/009-context-workflow-guardrails-and-factory-sync` | `pm-agent`  |
+| `ts-rule-routing-and-awareness`                | `ready` | [`ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md`](./ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md)                               | [`TASK.md`](../tasks/010-ts-rule-routing-and-awareness-2026-12-19/TASK.md)                | `feat/010-ts-rule-routing-and-awareness`                | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 

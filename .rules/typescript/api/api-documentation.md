@@ -7,9 +7,9 @@ appliesTo:
     "**/*.routes.ts",
     "**/*.controller.ts",
     "**/*.schema.ts",
-    "src/app/api/**/*.ts",
-    "pages/api/**/*.ts",
-    "docs/api/**/*.md",
+    "**/app/api/**/*.ts",
+    "**/pages/api/**/*.ts",
+    "**/docs/api/**/*.md",
   ]
 layers: ["controllers", "documentation"]
 principles:

@@ -4,8 +4,8 @@ description: Use Zustand for minimal shared client state with selector-based sub
 scope: Zustand stores, middleware, selectors, persistence, and store tests.
 appliesTo:
   [
-    "src/**/stores/**/*.ts",
-    "src/**/store/**/*.ts",
+    "**/src/**/stores/**/*.ts",
+    "**/src/**/store/**/*.ts",
     "**/*Store.ts",
     "**/*store.ts",
   ]

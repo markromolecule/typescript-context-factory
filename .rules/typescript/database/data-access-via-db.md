@@ -3,7 +3,11 @@ name: data-access-via-db
 description: Keep Prisma and Kysely database access explicit, transaction-aware, parameterized, index-aligned, and isolated from transport concerns.
 scope: Repositories, query functions, transactions, persistence mapping, query optimization, and database errors.
 appliesTo:
-  ["src/**/db/**/*.ts", "src/**/repositories/**/*.ts", "**/*.repository.ts"]
+  [
+    "**/src/**/db/**/*.ts",
+    "**/src/**/repositories/**/*.ts",
+    "**/*.repository.ts",
+  ]
 layers: ["database", "data"]
 principles:
   [

@@ -4,8 +4,8 @@ description: Implement TanStack Query mutations with typed variables, safe optim
 scope: useMutation wrappers, optimistic updates, cache rollbacks, query invalidation, and mutation tests.
 appliesTo:
   [
-    "src/**/hooks/**/*.ts",
-    "src/**/hooks/**/*.tsx",
+    "**/src/**/hooks/**/*.ts",
+    "**/src/**/hooks/**/*.tsx",
     "**/use*Mutation*.ts",
     "**/use*Mutation*.tsx",
   ]

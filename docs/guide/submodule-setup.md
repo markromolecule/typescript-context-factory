@@ -107,7 +107,7 @@ Keep canonical instructions in your host repo's root `AGENTS.md` and import it f
 
 ## Engineering Context (`.context-factory/`)
 
-- Resolve exact rules & principles per touched file: `node .context-factory/scripts/resolve-context.ts --files <csv>` (or `--diff main`)
+- **Resolve & read rules first (before planning or writing TypeScript):** Run `node .context-factory/scripts/resolve-context.ts --layers <ui,hooks,api,database>` (before files exist) or `--files <csv>` / `--diff main` (for existing files), then read every matched `.rules/typescript/` file before generating code
 - Rules & principles: `.context-factory/.rules/typescript/` and `.context-factory/.principles/`
 - UI craft: run `/ui-ux` to create and enforce repo-root `DESIGN.md`
 - Refactoring: use `/refactor` for contract-preserving TypeScript modularization
