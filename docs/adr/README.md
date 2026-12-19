@@ -20,6 +20,7 @@ Compact, user-approved 1-3-1 records capturing material, hard-to-reverse archite
 | `ADR-0006` | Dual-Surface API Documentation Standard (OpenAPI/Scalar + `docs/api/`)                     | `accepted` | [`ADR-0006-dual-surface-api-documentation-standard.md`](./ADR-0006-dual-surface-api-documentation-standard.md)                     |
 | `ADR-0007` | Dynamic README Index Discovery, Link Validation & Completeness Enforcement                 | `accepted` | [`ADR-0007-readme-index-graph-and-completeness-validation.md`](./ADR-0007-readme-index-graph-and-completeness-validation.md)       |
 | `ADR-0008` | Deterministic On-Demand Context Routing, Split Agent Consultation & Mechanical Gate Checks | `accepted` | [`ADR-0008-deterministic-context-routing-and-graph-contracts.md`](./ADR-0008-deterministic-context-routing-and-graph-contracts.md) |
+| `ADR-0009` | Active-Branch Context Reuse, Turborepo `@packages` Rule & Failure-Sensitivity Test Rigor   | `accepted` | [`ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md`](./ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md)       |
 
 ## Connected To
 

@@ -34,11 +34,12 @@ docs/
 
 ## Procedure
 
-### 1. Scaffold & Ground (`status: draft`, `grill_status: pending`)
+### 1. Detect Mode (New vs. Amend) & Ground (`status: draft`, `grill_status: pending`)
 
-- Inspect only codebase files relevant to the request; record facts as `path:line` pointers (never paste file contents).
-- Create or update `docs/context/CONTEXT-MAP.md` using [`.templates/CONTEXT-MAP.md`](../../../.templates/CONTEXT-MAP.md).
-- Create `docs/context/<feature>-<date>/CONTEXT.md` using [`.templates/CONTEXT.md`](../../../.templates/CONTEXT.md) with initial goal, actors, scope, non-goals, evidence links, open unknowns, and `grill_status: pending`.
+- Check `git symbolic-ref --quiet --short HEAD` and `docs/context/CONTEXT-MAP.md`:
+  - **Amend Mode (default on active unmerged task branch):** When `HEAD` matches an unmerged `<type>/<NNN>-<slug>` branch in `CONTEXT-MAP.md` (or the user references an active feature/plan), announce `Amending active context on <branch>` and update the existing `docs/context/<feature>-<date>/CONTEXT.md` in place (re-opening `status: grilling`, `grill_status: pending` for the delta only). Let the user override with _"new feature"_ if they want a separate branch off the base branch.
+  - **New Mode:** When on a base branch (`main`/`master`/`develop`), or on explicit user override, create a new `docs/context/<feature>-<date>/CONTEXT.md` from [`.templates/CONTEXT.md`](../../../.templates/CONTEXT.md) and register it in `docs/context/CONTEXT-MAP.md` ([`.templates/CONTEXT-MAP.md`](../../../.templates/CONTEXT-MAP.md)). If `HEAD` is an already-merged feature branch, note that `plan` must branch from fresh `origin/main` rather than nesting.
+- Inspect only codebase files relevant to the request; record facts as `path:line` pointers (never paste file contents). Include initial goal, actors, scope, non-goals, evidence links, open unknowns, and `grill_status: pending`.
 
 ### 2. Trigger `grill-with-docs` (`status: grilling` — Mandatory Default)
 

@@ -69,7 +69,7 @@ Add only files with a responsibility in the operation or layer. Use `types`, `er
 
 - Organize the default backend shape as `src/modules/<feature>/<operation>/`. Preserve an established host's layer-based folder convention when it keeps the same responsibility and public-contract boundaries; keep only genuinely shared concerns at the feature root.
 - Expose cross-module behavior through the feature `index.ts`; do not use deep imports or sideways operation imports.
-- **Monorepo / Turborepo workspaces:** `src/` refers to each backend app or package's source root (e.g., `apps/api/src/modules/`, `packages/db/src/`). Place shared validation schemas and DTO contracts in a shared workspace package (`packages/*`) consumed through public package exports; never import directly from another `apps/*` workspace or deep internal package paths.
+- **Monorepo / Turborepo workspaces:** `src/` refers to each backend app or package's source root (e.g., `apps/api/src/modules/`, `packages/db/src/`). Follow [`monorepo-turborepo.md`](../common/monorepo-turborepo.md) for shared `packages/*` schemas/DTO contracts, `workspace:*` public exports, and strict one-way workspace DAG boundaries.
 
 ## Dependency direction
 

@@ -36,9 +36,11 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 - If `CONTEXT.md` is missing, not `ready`, or has `grill_status: pending`, stop immediately and invoke [`context`](../context/SKILL.md) / `grill-with-docs` first—never plan from ungrilled assumptions.
 - Open linked `docs/adr/ADR-NNNN-*.md` (must be `status: accepted`) and `docs/glossary.md` only for boundaries relevant to the phases.
 
-### 2. Create the Task Branch
+### 2. Allocate or Reuse the Task Branch
 
-- Follow [`references/branching.md`](./references/branching.md) to verify a clean working tree, capture `target_branch` and `base_commit`, and branch out (`git checkout -b <type>/<task#>-<feature-slug>`) so the base branch remains untouched.
+- Follow [`references/branching.md`](./references/branching.md) to choose **Amend / Re-plan Mode** vs. **New Branch Mode**:
+  - **Amend / Re-plan Mode:** If `CONTEXT.md` is already mapped to an existing `TASK.md` and unmerged `task_branch` in `CONTEXT-MAP.md` (and/or `HEAD` already matches that `task_branch`), **stay on the existing `task_branch`**, preserve its original `target_branch`, `base_commit`, and `<task#>` folder, and do **not** create a new branch.
+  - **New Branch Mode:** Verify a clean working tree on a base branch (`main`/`master`/`develop`), capture `target_branch` and `base_commit`, increment `<task#>`, and run `git checkout -b <type>/<task#>-<feature-slug>`. If `HEAD` is on an already-merged or unrelated feature branch, stop and warn per `branching.md` instead of nesting branches.
 - Push upstream (`git push -u origin <task_branch>`) only when authorized by the user.
 
 ### 3. Break Work into Sequential Phases
@@ -47,11 +49,11 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 - Select only the applicable [`.rules/typescript/`](../../../.rules/typescript/) and [`.principles/`](../../../.principles/) files for each phase by running `node <factory>/scripts/resolve-context.ts --layers <csv>` (before files exist) or `--files <in-scope-csv>` instead of scanning the full rules folder, and read the matched rules before finalizing phase boundaries.
 - Keep each phase focused on one vertical slice or boundary with explicit `In Scope` / `Out of Scope` paths and exact verification commands.
 
-### 4. Write `TASK.md`, Phase Files & Sync `CONTEXT-MAP.md`
+### 4. Write or Amend `TASK.md`, Phase Files & Sync `CONTEXT-MAP.md`
 
-- Create `docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/TASK.md` from [`.templates/TASK.md`](../../../.templates/TASK.md) (target ≤ 70 lines).
-- Create each `01-<desc>.md`, `02-<desc>.md`, etc. from [`.templates/PHASE.md`](../../../.templates/PHASE.md).
-- Update the feature's row in `docs/context/CONTEXT-MAP.md` with the new `TASK.md` link and `task_branch`.
+- **New Mode:** Create `docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/TASK.md` from [`.templates/TASK.md`](../../../.templates/TASK.md) (target ≤ 70 lines) and phase files `01-<desc>.md`, `02-<desc>.md`, etc. from [`.templates/PHASE.md`](../../../.templates/PHASE.md).
+- **Amend / Re-plan Mode:** Update the existing `TASK.md` in place; keep already `done` phase files untouched as historical record, and revise or append remaining phase files (`0k-<desc>.md`).
+- Update the feature's row in `docs/context/CONTEXT-MAP.md` with the `TASK.md` link and `task_branch`.
 - Link to `CONTEXT.md` and accepted ADRs rather than copying requirements or ADR rationale.
 
 ### 5. Present Structured Plan & Wait for Approval (`⏸`)

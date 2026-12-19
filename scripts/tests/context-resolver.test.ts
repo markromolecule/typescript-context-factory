@@ -263,3 +263,52 @@ test("resolve-context.ts CLI handles --layers --json and exits non-zero on unkno
     });
   }, /Unknown layer\(s\): bogus-layer/);
 });
+
+test("resolveContextForFiles lazy-loads monorepo-turborepo.md on Turborepo files/layer and skips single-app files", async () => {
+  const factoryRoot = resolveFactoryRoot();
+  const monorepoRule = ".rules/typescript/common/monorepo-turborepo.md";
+
+  for (const file of [
+    "turbo.json",
+    "pnpm-workspace.yaml",
+    "packages/shared/src/schemas/order.ts",
+    "packages/shared/package.json",
+    "apps/web/package.json",
+  ]) {
+    const resolved = await resolveContextForFiles({
+      factoryRoot,
+      files: [file],
+      includeAlways: false,
+    });
+    assert.ok(
+      resolved.rules.includes(monorepoRule),
+      `Expected ${monorepoRule} to match "${file}"`,
+    );
+  }
+
+  const byLayer = await resolveContextForFiles({
+    factoryRoot,
+    files: [],
+    layers: ["monorepo"],
+    includeAlways: false,
+  });
+  assert.deepEqual(byLayer.rules, [monorepoRule]);
+  assert.ok(
+    byLayer.principles.includes(".principles/single-responsibility.md"),
+  );
+  assert.ok(byLayer.principles.includes(".principles/dependency-inversion.md"));
+  assert.ok(
+    byLayer.principles.includes(".principles/law-of-demeter-tell-dont-ask.md"),
+  );
+  assert.ok(byLayer.principles.includes(".principles/kiss.md"));
+
+  const singleApp = await resolveContextForFiles({
+    factoryRoot,
+    files: ["src/index.ts", "src/features/orders/order.service.ts"],
+    includeAlways: true,
+  });
+  assert.ok(
+    !singleApp.rules.includes(monorepoRule),
+    `Expected single-app files NOT to load ${monorepoRule}`,
+  );
+});
