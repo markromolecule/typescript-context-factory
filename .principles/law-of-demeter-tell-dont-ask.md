@@ -15,6 +15,7 @@ appliesTo:
     ".rules/typescript/api/module-architecture.md",
     ".rules/typescript/api/service-layer.md",
     ".rules/typescript/common/module-and-imports.md",
+    ".rules/typescript/common/monorepo-turborepo.md",
     ".rules/typescript/common/pragmatic-design.md",
     ".rules/typescript/common/project-structure.md",
     ".rules/typescript/common/runtime-validation.md",
@@ -132,6 +133,7 @@ export function mapUserDtoToResponse(dto: CreateUserDto): { email: string } {
 - [DTO and Serialization](../.rules/typescript/api/dto-and-serialization.md)
 - [Pragmatic Design Principles](../.rules/typescript/common/pragmatic-design.md)
 - [Module Resolution and Import Discipline](../.rules/typescript/common/module-and-imports.md)
+- [Turborepo Monorepo and Shared Packages](../.rules/typescript/common/monorepo-turborepo.md)
 - [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
 - [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)

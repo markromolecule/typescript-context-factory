@@ -18,6 +18,7 @@ appliesTo:
     ".rules/typescript/api/testing.md",
     ".rules/typescript/common/error-handling.md",
     ".rules/typescript/common/module-and-imports.md",
+    ".rules/typescript/common/monorepo-turborepo.md",
     ".rules/typescript/database/data-access-via-db.md",
     ".rules/typescript/database/kysely-queries.md",
     ".rules/typescript/database/prisma-orm.md",
@@ -88,6 +89,7 @@ graph TD
 - [Backend Testing](../.rules/typescript/api/testing.md)
 - [Error Handling and Result Types](../.rules/typescript/common/error-handling.md)
 - [Module Resolution and Import Discipline](../.rules/typescript/common/module-and-imports.md)
+- [Turborepo Monorepo and Shared Packages](../.rules/typescript/common/monorepo-turborepo.md)
 - [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)
 - [Kysely Queries](../.rules/typescript/database/kysely-queries.md)
 - [Prisma ORM](../.rules/typescript/database/prisma-orm.md)

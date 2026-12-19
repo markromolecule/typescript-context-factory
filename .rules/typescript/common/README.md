@@ -15,6 +15,7 @@ Cross-layer TypeScript fundamentals applied across backend services, frontend ap
 | Async & Concurrency Discipline | [`async-discipline.md`](./async-discipline.md)     | Prevent floating promises, avoid async waterfalls, propagate `AbortSignal`, and bound concurrency              |
 | Error Handling                 | [`error-handling.md`](./error-handling.md)         | Typed error representations, Result patterns for predictable domain failures, and safe `catch` narrowing       |
 | Module & Imports               | [`module-and-imports.md`](./module-and-imports.md) | Explicit module boundaries, `import type` discipline, clean path aliases, and zero circular dependencies       |
+| Monorepo & Turborepo           | [`monorepo-turborepo.md`](./monorepo-turborepo.md) | Turborepo `packages/*` shared code tiers, strict DAG & runtime isolation, `"exports"`, and `turbo.json` cache  |
 | Pragmatic Design               | [`pragmatic-design.md`](./pragmatic-design.md)     | YAGNI, KISS, composition over inheritance, and Law of Demeter with explicit DTO boundary exceptions            |
 | Project Structure              | [`project-structure.md`](./project-structure.md)   | Feature-slice organization and rendering boundaries for React, Next.js, Vite, and Astro apps                   |
 | Runtime Validation             | [`runtime-validation.md`](./runtime-validation.md) | Validate all I/O boundaries at runtime, infer TypeScript types from schemas, and handle parse failures cleanly |

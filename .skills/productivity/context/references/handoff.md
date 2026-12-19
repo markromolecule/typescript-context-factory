@@ -35,7 +35,7 @@ Post-Plan (Autonomous):    execute (Phase 01 → N) ──► test (adversarial 
 3. **Pass pointers, not prose:** Pass only file paths (`CONTEXT-MAP.md`, `CONTEXT.md`, linked `ADR-NNNN` paths, optional `glossary.md`) between skills.
 4. **Skip empty supporting docs, not grilling:** Skip `adr` when no architectural fork exists and skip `glossary.md` when no domain term is ambiguous—never silently skip `grill-with-docs`.
 5. **Never leak raw Q&A:** Prune resolved grill discussions from `CONTEXT.md` before jumping to `plan`.
-6. **Re-sync on change:** If `plan` uncovers a missing requirement or new architectural fork, jump back to `context` / `grill-with-docs` / `adr`, update `CONTEXT.md`, re-confirm, and resume `plan`.
+6. **Re-sync in place on change (Amend Mode):** When already on an unmerged `<type>/<NNN>-<slug>` branch (or when `plan`/mid-feature work uncovers a missing requirement or new fork), `/context` defaults to **Amend Mode**—updating the existing `CONTEXT.md` in place, running targeted `grill-with-docs` / `adr` on the delta, re-confirming `ready`, and handing back to `plan` in **Re-plan Mode** (reusing the same `TASK.md`, `<task#>`, and `task_branch` without creating duplicate contexts or nested branches).
 
 ## Handoff Payload to `plan`
 

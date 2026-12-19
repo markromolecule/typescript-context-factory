@@ -23,12 +23,13 @@ Audit the branch diff for bugs, security gaps, `.rules/typescript/` compliance, 
 
 ### 2. Audit Bugs, Rules, Principles & Scalability
 
-Evaluate the diff across four lenses:
+Evaluate the diff across five lenses:
 
 1. **Correctness & Security:** Logic bugs, edge cases, error/async discipline, boundary runtime validation, auth/tenant isolation, no leaked internals or secrets.
-2. **TypeScript Rules & Principles:** Strict type safety (no `any` or unsafe casts), dependency direction (`routes → controllers → services → data`), [SRP](../../../.principles/single-responsibility.md), [DIP](../../../.principles/dependency-inversion.md), [ISP](../../../.principles/interface-segregation.md), [KISS](../../../.principles/kiss.md).
+2. **TypeScript Rules & Principles:** Strict type safety (no `any` or unsafe casts), dependency direction (`routes → controllers → services → data`, `apps/* → packages/*`), [SRP](../../../.principles/single-responsibility.md), [DIP](../../../.principles/dependency-inversion.md), [ISP](../../../.principles/interface-segregation.md), [KISS](../../../.principles/kiss.md).
 3. **Modularity & Maintainability:** No mixed-responsibility files, circular imports, N+1 queries, dead code, or speculative abstractions.
-4. **UI Craft (If UI Touched):** Verify strict adherence to repo-root `DESIGN.md` tokens, anti-slop rules, and accessible interactive states.
+4. **Test Integrity (Anti-Sugarcoating):** Audit new/changed tests against [`adversarial-testing.md`](../test/references/adversarial-testing.md)—flag mock-echo assertions, copy-paste expected-value math, boundary-bypassing mocks, weak assertions, or missing negative/failure coverage, and rewrite tautological tests via [`test`](../test/SKILL.md).
+5. **UI Craft (If UI Touched):** Verify strict adherence to repo-root `DESIGN.md` tokens, anti-slop rules, and accessible interactive states.
 
 ### 3. Auto-Fix Violations & Re-Verify (≤ 3 Attempts)
 

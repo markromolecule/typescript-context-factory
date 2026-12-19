@@ -1,7 +1,7 @@
 ---
 title: Context Map
 type: context-map
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Context Map
@@ -22,6 +22,7 @@ updated: 2026-12-19
 | `deterministic-routing-and-graph-hardening`    | `ready` | [`deterministic-routing-and-graph-hardening-2026-12-18/CONTEXT.md`](./deterministic-routing-and-graph-hardening-2026-12-18/CONTEXT.md)       | [`TASK.md`](../tasks/008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md)    | `feat/008-deterministic-routing-and-graph-hardening`    | `pm-agent`  |
 | `context-workflow-guardrails-and-factory-sync` | `ready` | [`context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md`](./context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md) | [`TASK.md`](../tasks/009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md) | `feat/009-context-workflow-guardrails-and-factory-sync` | `pm-agent`  |
 | `ts-rule-routing-and-awareness`                | `ready` | [`ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md`](./ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md)                               | [`TASK.md`](../tasks/010-ts-rule-routing-and-awareness-2026-12-19/TASK.md)                | `feat/010-ts-rule-routing-and-awareness`                | `pm-agent`  |
+| `context-reuse-turborepo-and-test-rigor`       | `ready` | [`context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md`](./context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md)             | [`TASK.md`](../tasks/011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md)       | `feat/011-context-reuse-turborepo-and-test-rigor`       | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -35,6 +36,7 @@ updated: 2026-12-19
 | `ADR-0006` | Dual-Surface API Documentation Standard (OpenAPI/Scalar + `docs/api/`)                     | `accepted` | [`ADR-0006-dual-surface-api-documentation-standard.md`](../adr/ADR-0006-dual-surface-api-documentation-standard.md)                     | `db-devops-agents-and-api-docs`             |
 | `ADR-0007` | Dynamic README Index Discovery, Link Validation & Completeness Enforcement                 | `accepted` | [`ADR-0007-readme-index-graph-and-completeness-validation.md`](../adr/ADR-0007-readme-index-graph-and-completeness-validation.md)       | `readme-cross-links-and-submodule-guides`   |
 | `ADR-0008` | Deterministic On-Demand Context Routing, Split Agent Consultation & Mechanical Gate Checks | `accepted` | [`ADR-0008-deterministic-context-routing-and-graph-contracts.md`](../adr/ADR-0008-deterministic-context-routing-and-graph-contracts.md) | `deterministic-routing-and-graph-hardening` |
+| `ADR-0009` | Active-Branch Context Reuse, Turborepo `@packages` Rule & Failure-Sensitivity Test Rigor   | `accepted` | [`ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md`](../adr/ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md)       | `context-reuse-turborepo-and-test-rigor`    |
 
 ## Key Codebase Pointers
 

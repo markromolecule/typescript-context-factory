@@ -19,6 +19,7 @@ appliesTo:
     ".rules/typescript/api/service-layer.md",
     ".rules/typescript/api/testing.md",
     ".rules/typescript/common/async-discipline.md",
+    ".rules/typescript/common/monorepo-turborepo.md",
     ".rules/typescript/common/project-structure.md",
     ".rules/typescript/common/runtime-validation.md",
     ".rules/typescript/database/data-access-via-db.md",
@@ -84,6 +85,7 @@ In full-stack TypeScript systems, responsibility boundaries must be partitioned 
 - [DTO and Serialization](../.rules/typescript/api/dto-and-serialization.md)
 - [Backend Testing](../.rules/typescript/api/testing.md)
 - [Async and Concurrency Discipline](../.rules/typescript/common/async-discipline.md)
+- [Turborepo Monorepo and Shared Packages](../.rules/typescript/common/monorepo-turborepo.md)
 - [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
 - [Data Access via Database](../.rules/typescript/database/data-access-via-db.md)

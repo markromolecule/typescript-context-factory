@@ -27,6 +27,7 @@ rules:
   - ".rules/typescript/api/testing.md"
   - ".rules/typescript/common/async-discipline.md"
   - ".rules/typescript/common/module-and-imports.md"
+  - ".rules/typescript/common/monorepo-turborepo.md"
   - ".rules/typescript/common/pragmatic-design.md"
   - ".rules/typescript/common/project-structure.md"
   - ".rules/typescript/common/type-safety.md"

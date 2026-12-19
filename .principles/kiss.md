@@ -14,6 +14,7 @@ appliesTo:
     ".rules/typescript/api/module-architecture.md",
     ".rules/typescript/api/service-layer.md",
     ".rules/typescript/common/async-discipline.md",
+    ".rules/typescript/common/monorepo-turborepo.md",
     ".rules/typescript/common/pragmatic-design.md",
     ".rules/typescript/common/project-structure.md",
     ".rules/typescript/common/runtime-validation.md",
@@ -115,6 +116,7 @@ export function validateSignupInput(input: unknown): SignupInput {
 - [Backend Module Architecture](../.rules/typescript/api/module-architecture.md)
 - [Service Layer](../.rules/typescript/api/service-layer.md)
 - [Async and Concurrency Discipline](../.rules/typescript/common/async-discipline.md)
+- [Turborepo Monorepo and Shared Packages](../.rules/typescript/common/monorepo-turborepo.md)
 - [Pragmatic Design Principles](../.rules/typescript/common/pragmatic-design.md)
 - [React and Next.js Project Structure](../.rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../.rules/typescript/common/runtime-validation.md)
