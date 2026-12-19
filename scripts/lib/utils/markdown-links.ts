@@ -87,6 +87,31 @@ export interface PortableLinkRewriteOptions {
 }
 
 /**
+ * Matches `<factory>/` path placeholders inside skill command invocations so
+ * synced skills embed the resolved submodule or absolute factory root path.
+ */
+const FACTORY_PLACEHOLDER_PATTERN = /<factory>\//g;
+
+/**
+ * Computes the portable prefix for factory-rooted paths (`<factory>/...` and
+ * `compatibility:` entries):
+ * - `""` when syncing inside the factory repository itself,
+ * - `"<rel>/"` (e.g. `.context-factory/`) for project-scoped submodule installs,
+ * - `"<absFactoryRoot>/"` for global or out-of-tree installs.
+ */
+function resolveFactoryPathPrefix(options: PortableLinkRewriteOptions): string {
+  if (
+    options.preferRelativeFactoryLinks === true &&
+    options.hostRoot !== undefined
+  ) {
+    const rel = toPosix(path.relative(options.hostRoot, options.factoryRoot));
+    return rel.length === 0 ? "" : `${rel}/`;
+  }
+  const normalizedRoot = toPosix(options.factoryRoot).replace(/\/+$/, "");
+  return `${normalizedRoot}/`;
+}
+
+/**
  * Rewrites dot-prefixed factory paths inside a leading YAML frontmatter
  * `compatibility:` line so synced host copies point cleanly to the submodule
  * (or absolute `factoryRoot` on global installs).
@@ -108,10 +133,7 @@ function rewriteFrontmatterCompatibility(
   const header = normalized.slice(0, closingIndex + 5);
   const body = normalized.slice(closingIndex + 5);
   const hostRoot = options.hostRoot;
-  const relFactoryFromHost =
-    options.preferRelativeFactoryLinks === true && hostRoot !== undefined
-      ? toPosix(path.relative(hostRoot, options.factoryRoot))
-      : undefined;
+  const factoryPrefix = resolveFactoryPathPrefix(options);
 
   const updatedHeader = header.replace(
     /^(compatibility:\s*)(.+)$/gm,
@@ -148,13 +170,7 @@ function rewriteFrontmatterCompatibility(
             }
           }
 
-          if (relFactoryFromHost !== undefined) {
-            return relFactoryFromHost.length === 0
-              ? `${clean}${trailingPunct}`
-              : `${relFactoryFromHost}/${clean}${trailingPunct}`;
-          }
-
-          return `${toPosix(resolvedAsset)}${trailingPunct}`;
+          return `${factoryPrefix}${clean}${trailingPunct}`;
         },
       );
       return `${prefix}${rewrittenValue}`;
@@ -165,7 +181,8 @@ function rewriteFrontmatterCompatibility(
 }
 
 /**
- * Rewrites Markdown links in a non-code prose segment.
+ * Rewrites Markdown links and `<factory>/` command placeholders in a non-code
+ * prose segment.
  */
 function rewriteLinksInSegment(
   segment: string,
@@ -173,7 +190,13 @@ function rewriteLinksInSegment(
   sourceDir: string,
   destDir: string,
 ): string {
-  return segment.replace(
+  const factoryPrefix = resolveFactoryPathPrefix(options);
+  const withFactoryPaths = segment.replace(
+    FACTORY_PLACEHOLDER_PATTERN,
+    factoryPrefix,
+  );
+
+  return withFactoryPaths.replace(
     MARKDOWN_LINK_PATTERN,
     (fullMatch, rawTarget: string, titlePart: string) => {
       if (isExternalOrAnchorLink(rawTarget)) {
@@ -220,13 +243,15 @@ function rewriteLinksInSegment(
 }
 
 /**
- * Rewrites relative Markdown links (outside fenced code blocks) and frontmatter
- * `compatibility` paths inside exported skill files so they stay valid across
- * project-scoped submodule installs (portable relative paths) and global installs:
+ * Rewrites relative Markdown links (outside fenced code blocks), `<factory>/`
+ * script placeholders, and frontmatter `compatibility` paths inside exported
+ * skill files so they stay valid across project-scoped submodule installs
+ * (portable relative paths) and global installs:
  * - Links to sibling skills rewrite to their installed relative path (`../<skill>/...`).
  * - Links to shared factory assets (`.rules/`, `.principles/`, `.templates/`, `.agents/`)
- *   rewrite to relative paths when `preferRelativeFactoryLinks` is true, or anchor
- *   to absolute `factoryRoot` on global/out-of-tree installs.
+ *   and `<factory>/` command prefixes rewrite to relative paths when
+ *   `preferRelativeFactoryLinks` is true, or anchor to absolute `factoryRoot`
+ *   on global/out-of-tree installs.
  */
 export function rewritePortableMarkdownLinks(
   markdown: string,

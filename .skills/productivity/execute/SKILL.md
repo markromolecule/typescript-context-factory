@@ -16,7 +16,7 @@ Run an approved `docs/tasks/<NNN>-<feature>-<date>/TASK.md` continuously from **
 
 ## Entry Guardrails (Verify Before Editing Any File)
 
-1. **Approved Plan & Mechanical Gate:** Confirm `TASK.md` has explicit user approval (and linked `CONTEXT.md` is `status: ready`). When available, run `node <factory>/scripts/check-gates.ts --gate pre-execute --task <TASK.md>` and abort immediately on failure.
+1. **Approved Plan & Mechanical Gate:** Confirm `TASK.md` has explicit user approval (and linked `CONTEXT.md` is `status: ready`). Run `node <factory>/scripts/check-gates.ts --gate pre-execute --task <TASK.md>` and abort immediately on failure.
 2. **Branch Isolation Guard:** Run `git symbolic-ref --quiet --short HEAD` per [`branching.md`](../plan/references/branching.md). It MUST exactly match `task_branch` in `TASK.md` (never `main`). Abort immediately on mismatch.
 3. **Clean Baseline:** Confirm no unrelated dirty files exist outside the current task's scope.
 

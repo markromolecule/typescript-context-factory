@@ -92,17 +92,31 @@ node .context-factory/scripts/sync-skills.ts --global --targets all
 }
 ```
 
-### Add a Lean Pointer in Host `AGENTS.md` / `CLAUDE.md`
+### Add a Lean Intent-Gating `AGENTS.md` + Thin `CLAUDE.md` Pointer
 
-Point your agents to the submodule instead of copying rules into your host repo (avoids drift and context bloat):
+Keep canonical instructions in your host repo's root `AGENTS.md` and import it from `CLAUDE.md` (`@AGENTS.md`) so agents never drift, never duplicate `.rules/` prose, and strictly separate Q&A/alignment from `/context`-gated implementation:
+
+**Host `AGENTS.md`:**
 
 ```markdown
-## Engineering Context
+## Intent Classification Gate (Check Before Editing Any File)
 
+1. **Q&A, Discussion, or Goal Alignment** (questions, tradeoffs, feedback) → **Strictly read-only.** Do not edit files or touch Git state; discuss options and ask whether to start `/context` when ready.
+2. **Features, Behavior, Architecture, or Multi-File Changes** → **Mandatory `/context` entry.** Never edit `main` directly; start `/context` (`context → grill-with-docs → adr → plan → execute → test → review → ship`).
+3. **Trivial Fix or Explicit Override** (typo, 1-line tweak, explicit bypass) → Allowed directly **only** when explicitly requested or confirmed by the user; escalate to `/context` if scope expands.
+
+## Engineering Context (`.context-factory/`)
+
+- Resolve exact rules & principles per touched file: `node .context-factory/scripts/resolve-context.ts --files <csv>` (or `--diff main`)
 - Rules & principles: `.context-factory/.rules/typescript/` and `.context-factory/.principles/`
-- Feature workflow: start features with `/context` (`context → grill-with-docs → adr → plan → execute → test → review → ship`)
 - UI craft: run `/ui-ux` to create and enforce repo-root `DESIGN.md`
 - Refactoring: use `/refactor` for contract-preserving TypeScript modularization
+```
+
+**Host `CLAUDE.md`:**
+
+```markdown
+@AGENTS.md
 ```
 
 ---
