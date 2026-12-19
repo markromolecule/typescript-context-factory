@@ -6,8 +6,8 @@ appliesTo:
   [
     "**/*.routes.ts",
     "**/*.controller.ts",
-    "src/app/api/**/*.ts",
-    "pages/api/**/*.ts",
+    "**/app/api/**/*.ts",
+    "**/pages/api/**/*.ts",
   ]
 layers: ["controllers"]
 principles:

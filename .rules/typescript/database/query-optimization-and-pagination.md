@@ -3,7 +3,11 @@ name: query-optimization-and-pagination
 description: Enforce high-performance database querying across hybrid Prisma/Kysely boundaries, cursor/keyset pagination, bounded limits, ESR composite indexing, and isolated facet aggregations.
 scope: Repositories, query builders, pagination DTOs, multi-table joins, search facets, and query indexes.
 appliesTo:
-  ["src/**/db/**/*.ts", "src/**/repositories/**/*.ts", "**/*.repository.ts"]
+  [
+    "**/src/**/db/**/*.ts",
+    "**/src/**/repositories/**/*.ts",
+    "**/*.repository.ts",
+  ]
 layers: ["database", "data"]
 principles:
   [

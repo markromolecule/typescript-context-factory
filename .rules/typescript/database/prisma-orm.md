@@ -4,10 +4,10 @@ description: Use Prisma Client as the default ORM for standard CRUD, simple look
 scope: Prisma repositories, Prisma Client queries, interactive transactions, relation projections, and Prisma error translation.
 appliesTo:
   [
-    "src/**/db/**/*.ts",
-    "src/**/repositories/**/*.ts",
+    "**/src/**/db/**/*.ts",
+    "**/src/**/repositories/**/*.ts",
     "**/*.repository.ts",
-    "prisma/**/*.ts",
+    "**/prisma/**/*.ts",
   ]
 layers: ["database", "data"]
 principles:

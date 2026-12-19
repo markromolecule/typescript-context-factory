@@ -4,14 +4,14 @@ description: Keep each backend operation's validated request, domain values, per
 scope: Backend request schemas, DTO types, controllers, response mappers, and serialized API outputs.
 appliesTo:
   [
-    "src/modules/**/*.schema.ts",
-    "src/modules/**/*.types.ts",
-    "src/modules/**/*.mapper.ts",
-    "src/modules/**/*.controller.ts",
-    "src/features/**/*.schema.ts",
-    "src/features/**/*.types.ts",
-    "src/features/**/*.mapper.ts",
-    "src/features/**/*.controller.ts",
+    "**/src/modules/**/*.schema.ts",
+    "**/src/modules/**/*.types.ts",
+    "**/src/modules/**/*.mapper.ts",
+    "**/src/modules/**/*.controller.ts",
+    "**/src/features/**/*.schema.ts",
+    "**/src/features/**/*.types.ts",
+    "**/src/features/**/*.mapper.ts",
+    "**/src/features/**/*.controller.ts",
   ]
 layers: ["controllers", "services", "data"]
 principles:

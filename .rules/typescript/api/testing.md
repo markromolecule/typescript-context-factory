@@ -4,12 +4,14 @@ description: Assign focused tests to backend operation boundaries while retainin
 scope: Backend operation service, controller, route, data, serializer, public-contract, and architecture tests.
 appliesTo:
   [
-    "src/modules/**/*.test.ts",
-    "src/modules/**/*.spec.ts",
-    "src/features/**/*.test.ts",
-    "src/features/**/*.spec.ts",
+    "**/src/modules/**/*.test.ts",
+    "**/src/modules/**/*.spec.ts",
+    "**/src/features/**/*.test.ts",
+    "**/src/features/**/*.spec.ts",
     "tests/**/*.test.ts",
     "tests/**/*.spec.ts",
+    "**/tests/**/api/**/*.test.ts",
+    "**/tests/**/api/**/*.spec.ts",
   ]
 layers: ["controllers", "services", "data"]
 principles:

@@ -4,8 +4,8 @@ description: Use Kysely with generated prisma-kysely types for complex SQL queri
 scope: Complex SQL query builders, reporting/analytics queries, dynamic filter pipelines, CTEs, aggregations, and bulk Kysely mutations.
 appliesTo:
   [
-    "src/**/db/**/*.ts",
-    "src/**/repositories/**/*.ts",
+    "**/src/**/db/**/*.ts",
+    "**/src/**/repositories/**/*.ts",
     "**/*.repository.ts",
     "**/*.query.ts",
   ]
