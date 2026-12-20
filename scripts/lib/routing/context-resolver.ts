@@ -1,19 +1,9 @@
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import {
-  listAgentSpecFiles,
-  listFlatMarkdownFiles,
-} from "../loaders/document-discovery.ts";
 import { FACTORY_LAYOUT } from "../config/layout.ts";
-import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
-import { toPosix, toPosixRelative, walkFiles } from "../utils/fs.ts";
-import {
-  getBooleanField,
-  getStringField,
-  getStringListField,
-} from "../utils/records.ts";
+import { toPosix } from "../utils/fs.ts";
 import { matchesGlob, normalizeGlobTarget } from "./glob.ts";
+import { loadRules, loadSpecialistAgents } from "./rule-loader.ts";
 
 const TS_OR_JS_EXTENSION = /\.(?:[cm]?tsx?|[cm]?jsx?)$/;
 
@@ -32,26 +22,10 @@ const DEVOPS_TRIGGER_PATTERNS = [
   "helm/**",
 ] as const;
 
-const LAZY_SPECIALIST_AGENTS = new Set([
-  `${FACTORY_LAYOUT.roots.agents}/db-agent/AGENT.md`,
-  `${FACTORY_LAYOUT.roots.agents}/ui-ux-agent/AGENT.md`,
-  `${FACTORY_LAYOUT.roots.agents}/devops-agent/AGENT.md`,
-]);
-
-interface LoadedRule {
-  readonly relPath: string;
-  readonly description: string;
-  readonly domain: string | undefined;
-  readonly layers: readonly string[];
-  readonly appliesTo: readonly string[];
-  readonly principles: readonly string[];
-  readonly alwaysApply: boolean;
-}
-
-interface LoadedAgent {
-  readonly relPath: string;
-  readonly rules: ReadonlySet<string>;
-}
+const BASELINE_PRINCIPLES = [
+  `${FACTORY_LAYOUT.roots.principles}/kiss.md`,
+  `${FACTORY_LAYOUT.roots.principles}/single-responsibility.md`,
+] as const;
 
 export interface ResolveContextOptions {
   readonly factoryRoot: string;
@@ -59,6 +33,7 @@ export interface ResolveContextOptions {
   readonly files: readonly string[];
   readonly layers?: readonly string[];
   readonly includeAlways?: boolean;
+  readonly allPrinciples?: boolean;
 }
 
 export interface ResolvedContext {
@@ -87,77 +62,6 @@ function formatFactoryAssetPath(
     return relPath;
   }
   return `${relFactory}/${relPath}`;
-}
-
-function extractTypeScriptDomain(relPath: string): string | undefined {
-  const prefix = `${FACTORY_LAYOUT.roots.rules}/typescript/`;
-  if (!relPath.startsWith(prefix)) {
-    return undefined;
-  }
-  const segment = relPath.slice(prefix.length).split("/")[0];
-  return segment !== undefined && segment.length > 0
-    ? segment.toLowerCase()
-    : undefined;
-}
-
-async function loadRules(factoryRoot: string): Promise<LoadedRule[]> {
-  const globalFiles = await listFlatMarkdownFiles(
-    path.resolve(factoryRoot, FACTORY_LAYOUT.roots.rules, "global"),
-  );
-  const tsFiles = await walkFiles(
-    path.resolve(factoryRoot, FACTORY_LAYOUT.roots.rules, "typescript"),
-    (name) => name.endsWith(".md") && name !== "README.md",
-  );
-
-  const rules: LoadedRule[] = [];
-  for (const fullPath of [...globalFiles, ...tsFiles]) {
-    const raw = await readFile(fullPath, "utf8");
-    const parsed = parseMarkdownFrontmatter(raw);
-    if (!parsed.hasFrontmatter) {
-      continue;
-    }
-    const relPath = toPosixRelative(factoryRoot, fullPath);
-    rules.push({
-      relPath,
-      description: getStringField(parsed.data, "description") ?? "",
-      domain: extractTypeScriptDomain(relPath),
-      layers: getStringListField(parsed.data, "layers").map((layer) =>
-        layer.toLowerCase(),
-      ),
-      appliesTo: getStringListField(parsed.data, "appliesTo"),
-      principles: getStringListField(parsed.data, "principles"),
-      alwaysApply: getBooleanField(parsed.data, "alwaysApply") ?? false,
-    });
-  }
-
-  return rules;
-}
-
-async function loadSpecialistAgents(
-  factoryRoot: string,
-): Promise<LoadedAgent[]> {
-  const specFiles = await listAgentSpecFiles(
-    path.resolve(factoryRoot, FACTORY_LAYOUT.roots.agents),
-  );
-  const specialists: LoadedAgent[] = [];
-
-  for (const fullPath of specFiles) {
-    const relPath = toPosixRelative(factoryRoot, fullPath);
-    if (!LAZY_SPECIALIST_AGENTS.has(relPath)) {
-      continue;
-    }
-    const raw = await readFile(fullPath, "utf8");
-    const parsed = parseMarkdownFrontmatter(raw);
-    if (!parsed.hasFrontmatter) {
-      continue;
-    }
-    specialists.push({
-      relPath,
-      rules: new Set(getStringListField(parsed.data, "rules")),
-    });
-  }
-
-  return specialists;
 }
 
 /**
@@ -216,7 +120,8 @@ export async function resolveContextForFiles(
   const requestedLayerSet = new Set(normalizedLayers);
   const matchedRuleSet = new Set<string>();
   const layerMatchedRuleSet = new Set<string>();
-  const matchedPrinciples = new Set<string>();
+  const domainPrinciples = new Set<string>();
+  const allMatchedPrinciples = new Set<string>();
   const descriptionByRelPath = new Map<string, string>();
 
   for (const rule of rules) {
@@ -234,13 +139,29 @@ export async function resolveContextForFiles(
     if (matchedByGlob || matchedByLayer || matchedByAlways) {
       matchedRuleSet.add(rule.relPath);
       descriptionByRelPath.set(rule.relPath, rule.description);
-      if ((matchedByGlob || matchedByLayer) && !rule.alwaysApply) {
+      const isDirectDomainMatch =
+        (matchedByGlob || matchedByLayer) && !rule.alwaysApply;
+      if (isDirectDomainMatch) {
         layerMatchedRuleSet.add(rule.relPath);
       }
       for (const principle of rule.principles) {
-        matchedPrinciples.add(principle);
+        allMatchedPrinciples.add(principle);
+        if (isDirectDomainMatch) {
+          domainPrinciples.add(principle);
+        }
       }
     }
+  }
+
+  let matchedPrinciples: ReadonlySet<string>;
+  if (options.allPrinciples === true) {
+    matchedPrinciples = allMatchedPrinciples;
+  } else if (domainPrinciples.size > 0) {
+    matchedPrinciples = domainPrinciples;
+  } else {
+    matchedPrinciples = new Set(
+      BASELINE_PRINCIPLES.filter((p) => allMatchedPrinciples.has(p)),
+    );
   }
 
   const triggeredSpecialists = new Set<string>();
@@ -298,9 +219,7 @@ export async function resolveContextForFiles(
 export function formatResolvedContextCompact(
   resolved: ResolvedContext,
 ): string {
-  const lines: string[] = [];
-
-  lines.push("RULES:");
+  const lines: string[] = ["RULES:"];
   if (resolved.rules.length === 0) {
     lines.push("- (none)");
   } else {

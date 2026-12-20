@@ -29,7 +29,7 @@ export async function collectIndexTargets(
     roots.skills,
     roots.templates,
     roots.docs,
-    `${roots.docs}/guide/HOME.md`,
+    `${roots.docs}/guide`,
     roots.schemas,
     roots.scripts,
   ]);
@@ -172,9 +172,13 @@ export async function collectIndexTargets(
     `${roots.docs}/tasks/README.md`,
     taskFiles.map((filePath) => toPosixRelative(rootDir, filePath)),
   );
-  add(`${roots.docs}/context/README.md`, [
-    `${roots.docs}/context/CONTEXT-MAP.md`,
-  ]);
+  const contextIndexTargets = [`${roots.docs}/context/CONTEXT-MAP.md`];
+  if (
+    await pathExists(path.resolve(rootDir, roots.docs, "context", "ARCHIVE.md"))
+  ) {
+    contextIndexTargets.push(`${roots.docs}/context/ARCHIVE.md`);
+  }
+  add(`${roots.docs}/context/README.md`, contextIndexTargets);
   const guideFiles = await listFlatMarkdownFiles(
     path.resolve(rootDir, roots.docs, "guide"),
   );

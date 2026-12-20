@@ -114,15 +114,7 @@ export async function scaffoldArtifact(
     const base = `${roots.agents}/${slug}`;
     files.set(
       `${base}/AGENT.md`,
-      `---\nname: ${slug}\ntitle: "${title}"\nrole: "TODO: Define the agent role."\ndescription: "TODO: Describe when this agent should be consulted."\nskills: []\nconsultedSkills: []\nrules: []\ntags: [${slug}]\n---\n\n# ${title}\n\nTODO: Add role guidance and boundaries.\n`,
-    );
-    files.set(
-      `${base}/prompts/system-prompt.md`,
-      `# ${title} System Prompt\n\nTODO: Define the agent's responsibilities, constraints, and output expectations.\n`,
-    );
-    files.set(
-      `${base}/prompts/subagent-invocation.md`,
-      `# ${title} Subagent Invocation\n\nTODO: Define the concise delegation prompt and required handoff.\n`,
+      `---\nname: ${slug}\ntitle: "${title}"\nrole: "TODO: Define the agent role."\ndescription: "TODO: Describe when this agent should be consulted."\nskills: []\nconsultedSkills: []\nrules: []\ntags: [${slug}]\n---\n\n# ${title}\n\n## Ownership\n\n- TODO: Define primary/consulted ownership.\n\n## Operating Rules\n\n- TODO: Add role guidance, boundaries, and delegation contract.\n`,
     );
   } else if (kind === "principle") {
     files.set(
