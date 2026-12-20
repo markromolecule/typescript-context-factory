@@ -20,7 +20,7 @@ tags: [task, workflow, monorepo, testing]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md)
 - **Accepted ADRs:** [`ADR-0009`](../../adr/ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md)
-- **Governing Rules & Principles:** [`.rules/typescript/common/module-and-imports.md`](../../../.rules/typescript/common/module-and-imports.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.rules/typescript/common/project-structure.md`](../../../.rules/typescript/common/project-structure.md), [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.principles/dependency-inversion.md`](../../../.principles/dependency-inversion.md), [`.principles/law-of-demeter-tell-dont-ask.md`](../../../.principles/law-of-demeter-tell-dont-ask.md), [`.principles/kiss.md`](../../../.principles/kiss.md)
+- **Governing Rules & Principles:** [`rules/typescript/common/module-and-imports.md`](../../../rules/typescript/common/module-and-imports.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`rules/typescript/common/project-structure.md`](../../../rules/typescript/common/project-structure.md), [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`principles/dependency-inversion.md`](../../../principles/dependency-inversion.md), [`principles/law-of-demeter-tell-dont-ask.md`](../../../principles/law-of-demeter-tell-dont-ask.md), [`principles/kiss.md`](../../../principles/kiss.md)
 
 ## 2. Branch Allocation
 
@@ -41,7 +41,7 @@ tags: [task, workflow, monorepo, testing]
 ## 4. Risks & Blockers
 
 - Every edited `SKILL.md` must remain ≤ 120 lines (`skill-integrity.ts` validator).
-- Adding `.rules/typescript/common/monorepo-turborepo.md` requires synchronized updates to `.principles/*.md` (frontmatter + Cross-References), `.agents/architect-agent/AGENT.md`, and `.rules/typescript/common/README.md` to satisfy `pnpm validate:strict`.
+- Adding `rules/typescript/common/monorepo-turborepo.md` requires synchronized updates to `principles/*.md` (frontmatter + Cross-References), `agents/architect-agent/AGENT.md`, and `rules/typescript/common/README.md` to satisfy `pnpm validate:strict`.
 
 ## 5. Approval & Completion Gate
 

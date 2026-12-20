@@ -29,9 +29,9 @@ tags: [task, phase, guardrails, validation]
   - `scripts/lib/validators/index-integrity.ts` — Add relative Markdown link check for existing root agent instruction files (`AGENTS.md`, `CLAUDE.md`).
   - `scripts/tests/index-integrity.test.ts` — Unit test verifying valid and broken relative links in root instruction files.
 - **Out of Scope:**
-  - Skill sync placeholder rewriting (`scripts/lib/utils/markdown-links.ts`) and `.skills/` edits (Phase 02).
+  - Skill sync placeholder rewriting (`scripts/lib/utils/markdown-links.ts`) and `skills/` edits (Phase 02).
   - `docs/guide/submodule-setup.md` and `README.md` updates (Phase 03).
-- **Applicable Rules & Principles:** [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.rules/typescript/common/error-handling.md`](../../../.rules/typescript/common/error-handling.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md)
+- **Applicable Rules & Principles:** [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`rules/typescript/common/error-handling.md`](../../../rules/typescript/common/error-handling.md), [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md)
 
 ## Tasks
 

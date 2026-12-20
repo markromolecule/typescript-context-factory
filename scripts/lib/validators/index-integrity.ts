@@ -1,14 +1,13 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
+import { FACTORY_LAYOUT } from "../config/layout.ts";
 import {
-  listAgentSpecFiles,
-  listEvalJsonFiles,
   listFlatMarkdownFiles,
   listImmediateSubdirectories,
-  listSkillFiles,
   REQUIRED_INDEX_READMES,
 } from "../loaders/document-discovery.ts";
+import { collectIndexTargets } from "../loaders/index-targets.ts";
 import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
 import type {
   DocumentValidationResult,
@@ -20,6 +19,13 @@ import { getStringField } from "../utils/records.ts";
 
 export const ROOT_AGENT_INSTRUCTION_FILES = ["AGENTS.md", "CLAUDE.md"] as const;
 
+const {
+  docs: DOCS_DIR,
+  rules: RULES_DIR,
+  schemas: SCHEMAS_DIR,
+  skills: SKILLS_DIR,
+} = FACTORY_LAYOUT.roots;
+
 export interface IndexReadmeLinkResult {
   readonly findings: readonly SchemaFinding[];
   readonly linkedTargets: readonly string[];
@@ -27,7 +33,7 @@ export interface IndexReadmeLinkResult {
 
 /**
  * Strips trailing slashes from a repo-relative POSIX path so directory links
- * like `.principles/` and `.principles` normalize identically.
+ * like `principles/` and `principles` normalize identically.
  */
 function normalizeRepoRel(repoRel: string): string {
   return repoRel.replace(/\/+$/, "");
@@ -158,15 +164,15 @@ async function checkRequiredIndexReadmes(
   const required = new Set<string>(REQUIRED_INDEX_READMES);
 
   for (const tsDomain of await listImmediateSubdirectories(
-    path.resolve(rootDir, ".rules/typescript"),
+    path.resolve(rootDir, RULES_DIR, "typescript"),
   )) {
-    required.add(`.rules/typescript/${tsDomain}/README.md`);
+    required.add(`${RULES_DIR}/typescript/${tsDomain}/README.md`);
   }
 
   for (const skillCategory of await listImmediateSubdirectories(
-    path.resolve(rootDir, ".skills"),
+    path.resolve(rootDir, SKILLS_DIR),
   )) {
-    required.add(`.skills/${skillCategory}/README.md`);
+    required.add(`${SKILLS_DIR}/${skillCategory}/README.md`);
   }
 
   for (const requiredReadme of [...required].sort()) {
@@ -175,7 +181,7 @@ async function checkRequiredIndexReadmes(
         rootDoc = {
           filePath: "README.md",
           kind: "index",
-          schemaPath: "schemas/index.schema.json",
+          schemaPath: `${SCHEMAS_DIR}/index.schema.json`,
           valid: false,
           findings: [],
         };
@@ -201,7 +207,7 @@ async function checkGuideIntegrity(
   indexLinksByPath: ReadonlyMap<string, ReadonlySet<string>>,
 ): Promise<void> {
   const guideFiles = await listFlatMarkdownFiles(
-    path.resolve(rootDir, "docs/guide"),
+    path.resolve(rootDir, DOCS_DIR, "guide"),
   );
   const guideRelPaths = guideFiles.map((filePath) =>
     toPosixRelative(rootDir, filePath),
@@ -210,11 +216,11 @@ async function checkGuideIntegrity(
   checkReadmeCoversTargets(
     docsByPath,
     indexLinksByPath,
-    "docs/guide/README.md",
+    `${DOCS_DIR}/guide/README.md`,
     guideRelPaths,
   );
 
-  const guideIndexDoc = docsByPath.get("docs/guide/README.md");
+  const guideIndexDoc = docsByPath.get(`${DOCS_DIR}/guide/README.md`);
   if (guideIndexDoc === undefined) {
     return;
   }
@@ -244,12 +250,12 @@ async function checkContextMapIntegrity(
   rootDir: string,
   docsByPath: ReadonlyMap<string, DocumentValidationResult>,
 ): Promise<void> {
-  const contextIndexDoc = docsByPath.get("docs/context/README.md");
+  const contextIndexDoc = docsByPath.get(`${DOCS_DIR}/context/README.md`);
   if (contextIndexDoc === undefined) {
     return;
   }
 
-  const contextMapRel = "docs/context/CONTEXT-MAP.md";
+  const contextMapRel = `${DOCS_DIR}/context/CONTEXT-MAP.md`;
   const contextMapFull = path.resolve(rootDir, contextMapRel);
   if (!(await pathExists(contextMapFull))) {
     recordFinding(
@@ -275,7 +281,7 @@ async function checkContextMapIntegrity(
   }
 
   const contextFiles = await walkFiles(
-    path.resolve(rootDir, "docs/context"),
+    path.resolve(rootDir, DOCS_DIR, "context"),
     (name) => name === "CONTEXT.md",
   );
   for (const fullPath of contextFiles) {
@@ -290,7 +296,7 @@ async function checkContextMapIntegrity(
   }
 
   const adrFiles = await listFlatMarkdownFiles(
-    path.resolve(rootDir, "docs/adr"),
+    path.resolve(rootDir, DOCS_DIR, "adr"),
   );
   for (const fullPath of adrFiles) {
     const relPath = toPosixRelative(rootDir, fullPath);
@@ -360,221 +366,15 @@ export async function validateIndexGraph(
 
   await checkRequiredIndexReadmes(rootDir, documents, docsByPath);
 
-  // Root README must link all 10 top-level directories and the main usage guide.
-  checkReadmeCoversTargets(docsByPath, indexLinksByPath, "README.md", [
-    ".agents",
-    ".evals",
-    ".github",
-    ".principles",
-    ".rules",
-    ".skills",
-    ".templates",
-    "docs",
-    "docs/guide/HOME.md",
-    "schemas",
-    "scripts",
-  ]);
-
-  // .agents/README.md -> all registered AGENT.md specs.
-  const agentSpecs = (
-    await listAgentSpecFiles(path.resolve(rootDir, ".agents"))
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    ".agents/README.md",
-    agentSpecs,
-  );
-
-  // .evals/README.md -> all eval JSON suites.
-  const evalSuites = (
-    await listEvalJsonFiles(path.resolve(rootDir, ".evals"))
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    ".evals/README.md",
-    evalSuites,
-  );
-
-  // .github/README.md -> workflows, dependabot, and composite actions.
-  const githubWorkflows = await walkFiles(
-    path.resolve(rootDir, ".github/workflows"),
-    (name) => name.endsWith(".yml") || name.endsWith(".yaml"),
-  );
-  const githubActions = await walkFiles(
-    path.resolve(rootDir, ".github/actions"),
-    (name) => name === "action.yml" || name === "action.yaml",
-  );
-  const githubTargets = [...githubWorkflows, ...githubActions].map((filePath) =>
-    toPosixRelative(rootDir, filePath),
-  );
-  const dependabotPath = path.resolve(rootDir, ".github/dependabot.yaml");
-  if (await pathExists(dependabotPath)) {
-    githubTargets.push(".github/dependabot.yaml");
-  }
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    ".github/README.md",
-    githubTargets.sort(),
-  );
-
-  // .principles/README.md -> all principle docs.
-  const principles = (
-    await listFlatMarkdownFiles(path.resolve(rootDir, ".principles"))
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    ".principles/README.md",
-    principles,
-  );
-
-  // .rules/README.md -> .principles/, global/, typescript/.
-  checkReadmeCoversTargets(docsByPath, indexLinksByPath, ".rules/README.md", [
-    ".principles",
-    ".rules/global",
-    ".rules/typescript",
-  ]);
-
-  // .rules/global/README.md -> all global rules.
-  const globalRules = (
-    await listFlatMarkdownFiles(path.resolve(rootDir, ".rules/global"))
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    ".rules/global/README.md",
-    globalRules,
-  );
-
-  // .rules/typescript/README.md -> domain subdirectories, and each domain -> its rules.
-  const tsDomains = await listImmediateSubdirectories(
-    path.resolve(rootDir, ".rules/typescript"),
-  );
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    ".rules/typescript/README.md",
-    tsDomains.map((domain) => `.rules/typescript/${domain}`),
-  );
-  for (const domain of tsDomains) {
-    const domainRules = (
-      await listFlatMarkdownFiles(
-        path.resolve(rootDir, ".rules/typescript", domain),
-      )
-    ).map((filePath) => toPosixRelative(rootDir, filePath));
+  const expectedTargetsByIndex = await collectIndexTargets(rootDir);
+  for (const [readmePath, expectedTargets] of expectedTargetsByIndex) {
     checkReadmeCoversTargets(
       docsByPath,
       indexLinksByPath,
-      `.rules/typescript/${domain}/README.md`,
-      domainRules,
+      readmePath,
+      expectedTargets,
     );
   }
-
-  // .skills/README.md -> categories + all SKILL.md files; each category -> its skills.
-  const skillCategories = await listImmediateSubdirectories(
-    path.resolve(rootDir, ".skills"),
-  );
-  const allSkills = (
-    await listSkillFiles(path.resolve(rootDir, ".skills"))
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(docsByPath, indexLinksByPath, ".skills/README.md", [
-    ...skillCategories.map((category) => `.skills/${category}`),
-    ...allSkills,
-  ]);
-  for (const category of skillCategories) {
-    const categorySkills = (
-      await listSkillFiles(path.resolve(rootDir, ".skills", category))
-    ).map((filePath) => toPosixRelative(rootDir, filePath));
-    checkReadmeCoversTargets(
-      docsByPath,
-      indexLinksByPath,
-      `.skills/${category}/README.md`,
-      categorySkills,
-    );
-  }
-
-  // .templates/README.md -> all starter templates.
-  const templates = (
-    await listFlatMarkdownFiles(path.resolve(rootDir, ".templates"))
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    ".templates/README.md",
-    templates,
-  );
-
-  // schemas/README.md -> all JSON schemas.
-  const schemaFiles = (
-    await walkFiles(path.resolve(rootDir, "schemas"), (name) =>
-      name.endsWith(".schema.json"),
-    )
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    "schemas/README.md",
-    schemaFiles,
-  );
-
-  // scripts/README.md -> all top-level entrypoints and scripts/lib/ modules.
-  const scriptFiles = (
-    await walkFiles(path.resolve(rootDir, "scripts"), (name) =>
-      name.endsWith(".ts"),
-    )
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    "scripts/README.md",
-    scriptFiles,
-  );
-
-  // docs/README.md -> adr/, context/, guide/, tasks/.
-  checkReadmeCoversTargets(docsByPath, indexLinksByPath, "docs/README.md", [
-    "docs/adr",
-    "docs/context",
-    "docs/guide",
-    "docs/tasks",
-  ]);
-
-  // docs/adr/README.md -> all ADR-*.md files.
-  const adrFiles = (
-    await listFlatMarkdownFiles(path.resolve(rootDir, "docs/adr"))
-  )
-    .map((filePath) => toPosixRelative(rootDir, filePath))
-    .filter((relPath) => path.basename(relPath).startsWith("ADR-"));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    "docs/adr/README.md",
-    adrFiles,
-  );
-
-  // docs/tasks/README.md -> all TASK.md plans.
-  const taskPlans = (
-    await walkFiles(
-      path.resolve(rootDir, "docs/tasks"),
-      (name) => name === "TASK.md",
-    )
-  ).map((filePath) => toPosixRelative(rootDir, filePath));
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    "docs/tasks/README.md",
-    taskPlans,
-  );
-
-  // docs/context/README.md -> delegates to CONTEXT-MAP.md.
-  checkReadmeCoversTargets(
-    docsByPath,
-    indexLinksByPath,
-    "docs/context/README.md",
-    ["docs/context/CONTEXT-MAP.md"],
-  );
 
   await checkGuideIntegrity(rootDir, docsByPath, indexLinksByPath);
   await checkContextMapIntegrity(rootDir, docsByPath);

@@ -1,6 +1,8 @@
 import os from "node:os";
 import path from "node:path";
 
+import { FACTORY_LAYOUT } from "./config/layout.ts";
+
 export type AgentTargetId =
   "codex" | "claude" | "cursor" | "antigravity" | "gemini";
 
@@ -18,32 +20,42 @@ export const AGENT_TARGETS: Readonly<Record<AgentTargetId, AgentTarget>> = {
   codex: {
     id: "codex",
     label: "Codex / Agent Skills Standard",
-    projectSkillsDir: ".agents/skills",
-    globalSkillsDir: path.join(".agents", "skills"),
+    projectSkillsDir: FACTORY_LAYOUT.generatedSkillTargets.codex,
+    globalSkillsDir: path.join(
+      ...FACTORY_LAYOUT.globalSkillTargets.codex.split("/"),
+    ),
   },
   claude: {
     id: "claude",
     label: "Claude Code",
-    projectSkillsDir: ".claude/skills",
-    globalSkillsDir: path.join(".claude", "skills"),
+    projectSkillsDir: FACTORY_LAYOUT.generatedSkillTargets.claude,
+    globalSkillsDir: path.join(
+      ...FACTORY_LAYOUT.globalSkillTargets.claude.split("/"),
+    ),
   },
   cursor: {
     id: "cursor",
     label: "Cursor",
-    projectSkillsDir: ".cursor/skills",
-    globalSkillsDir: path.join(".cursor", "skills"),
+    projectSkillsDir: FACTORY_LAYOUT.generatedSkillTargets.cursor,
+    globalSkillsDir: path.join(
+      ...FACTORY_LAYOUT.globalSkillTargets.cursor.split("/"),
+    ),
   },
   antigravity: {
     id: "antigravity",
     label: "Antigravity",
-    projectSkillsDir: ".agents/skills",
-    globalSkillsDir: path.join(".gemini", "antigravity", "skills"),
+    projectSkillsDir: FACTORY_LAYOUT.generatedSkillTargets.antigravity,
+    globalSkillsDir: path.join(
+      ...FACTORY_LAYOUT.globalSkillTargets.antigravity.split("/"),
+    ),
   },
   gemini: {
     id: "gemini",
     label: "Gemini CLI",
-    projectSkillsDir: ".gemini/skills",
-    globalSkillsDir: path.join(".gemini", "skills"),
+    projectSkillsDir: FACTORY_LAYOUT.generatedSkillTargets.gemini,
+    globalSkillsDir: path.join(
+      ...FACTORY_LAYOUT.globalSkillTargets.gemini.split("/"),
+    ),
   },
 };
 

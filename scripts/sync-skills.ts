@@ -12,6 +12,7 @@ import {
 import { pathExists, toPosix, walkFiles } from "./lib/utils/fs.ts";
 import { rewritePortableMarkdownLinks } from "./lib/utils/markdown-links.ts";
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
+import { FACTORY_LAYOUT } from "./lib/config/layout.ts";
 import { getStringListField } from "./lib/utils/records.ts";
 
 const SYNC_MANIFEST_FILENAME = ".factory-sync-manifest.json";
@@ -54,7 +55,9 @@ function isPathInsideOrEqual(parentDir: string, candidate: string): boolean {
 }
 
 async function discoverSkills(factoryRoot: string): Promise<DiscoveredSkill[]> {
-  const skillFiles = await listSkillFiles(path.join(factoryRoot, ".skills"));
+  const skillFiles = await listSkillFiles(
+    path.join(factoryRoot, FACTORY_LAYOUT.roots.skills),
+  );
   return skillFiles.map((skillFile) => {
     const sourceDir = path.dirname(skillFile);
     return {

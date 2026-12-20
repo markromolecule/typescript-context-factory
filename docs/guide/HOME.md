@@ -37,5 +37,5 @@ Then start your next feature in your AI client by running `/context`.
 
 - **Repository Overview:** [Root `README.md`](../../README.md)
 - **All Documentation Hubs:** [`docs/README.md`](../README.md) ([`adr/`](../adr/README.md) · [`context/`](../context/README.md) · [`tasks/`](../tasks/README.md))
-- **Core Context Assets:** [`.principles/`](../../.principles/README.md) · [`.rules/`](../../.rules/README.md) · [`.agents/`](../../.agents/README.md) · [`.skills/`](../../.skills/README.md) · [`.templates/`](../../.templates/README.md)
-- **Quality & Automation:** [`.evals/`](../../.evals/README.md) · [`schemas/`](../../schemas/README.md) · [`scripts/`](../../scripts/README.md) · [`.github/`](../../.github/README.md)
+- **Core Context Assets:** [`principles/`](../../principles/README.md) · [`rules/`](../../rules/README.md) · [`agents/`](../../agents/README.md) · [`skills/`](../../skills/README.md) · [`templates/`](../../templates/README.md)
+- **Quality & Automation:** [`evals/`](../../evals/README.md) · [`schemas/`](../../schemas/README.md) · [`scripts/`](../../scripts/README.md) · [`.github/`](../../.github/README.md)

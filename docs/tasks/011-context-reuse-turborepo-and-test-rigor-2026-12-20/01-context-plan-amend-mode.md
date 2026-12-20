@@ -24,19 +24,19 @@ tags: [task, phase, workflow]
 ## Scope & Files
 
 - **In Scope:**
-  - `.skills/productivity/context/SKILL.md` — Add Step 0/1 active-branch & `CONTEXT-MAP.md` check (default to Amend Mode on unmerged active `<type>/<NNN>-<slug>` branch, announce `Amending active context on <branch>`, allow user override for "new feature"); keep ≤ 120 lines.
-  - `.skills/productivity/context/references/handoff.md` — Document Amend Mode re-entry and in-place re-plan contract without duplicate branch creation.
-  - `.skills/productivity/plan/SKILL.md` — Add Re-plan / Amend Mode in Steps 2 & 4 (reuse existing `task_branch`, `target_branch`, `base_commit`, and `<task#>` folder; keep `done` phases untouched; revise/append remaining phases); keep ≤ 120 lines.
-  - `.skills/productivity/plan/references/branching.md` — Add explicit New Branch vs. Reuse Active Branch decision procedure plus guard warning when `HEAD` is on an already-merged or unrelated feature branch instead of nesting branches.
+  - `skills/productivity/context/SKILL.md` — Add Step 0/1 active-branch & `CONTEXT-MAP.md` check (default to Amend Mode on unmerged active `<type>/<NNN>-<slug>` branch, announce `Amending active context on <branch>`, allow user override for "new feature"); keep ≤ 120 lines.
+  - `skills/productivity/context/references/handoff.md` — Document Amend Mode re-entry and in-place re-plan contract without duplicate branch creation.
+  - `skills/productivity/plan/SKILL.md` — Add Re-plan / Amend Mode in Steps 2 & 4 (reuse existing `task_branch`, `target_branch`, `base_commit`, and `<task#>` folder; keep `done` phases untouched; revise/append remaining phases); keep ≤ 120 lines.
+  - `skills/productivity/plan/references/branching.md` — Add explicit New Branch vs. Reuse Active Branch decision procedure plus guard warning when `HEAD` is on an already-merged or unrelated feature branch instead of nesting branches.
 - **Out of Scope:**
-  - `.rules/typescript/` monorepo rules (Phase 02) and `/test` + `/review` skills (Phase 03).
+  - `rules/typescript/` monorepo rules (Phase 02) and `/test` + `/review` skills (Phase 03).
   - `scripts/check-gates.ts` CLI changes (existing branch-matching gate already enforces `HEAD === task_branch`).
-- **Applicable Rules & Principles:** [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md).
+- **Applicable Rules & Principles:** [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md).
 
 ## Tasks
 
-- [x] `01.1` — Update `.skills/productivity/context/SKILL.md` and `references/handoff.md` with New vs. Amend Mode detection and in-place delta grilling/ADR flow.
-- [x] `01.2` — Update `.skills/productivity/plan/SKILL.md` and `references/branching.md` with active-branch reuse, locked `done` phases on re-plan, and merged/non-base branch nesting guard.
+- [x] `01.1` — Update `skills/productivity/context/SKILL.md` and `references/handoff.md` with New vs. Amend Mode detection and in-place delta grilling/ADR flow.
+- [x] `01.2` — Update `skills/productivity/plan/SKILL.md` and `references/branching.md` with active-branch reuse, locked `done` phases on re-plan, and merged/non-base branch nesting guard.
 - [x] `01.3` — Verify every modified `SKILL.md` stays ≤ 120 lines and all relative cross-links validate cleanly.
 
 ## Verification
@@ -46,4 +46,4 @@ tags: [task, phase, workflow]
 
 ## Risks & Rollback
 
-- Exceeding the 120-line `SKILL.md` cap: push procedural branch-decision details into `references/branching.md` and `references/handoff.md` so both `SKILL.md` files stay compact. Rollback via `git checkout -- .skills/productivity/{context,plan}/`.
+- Exceeding the 120-line `SKILL.md` cap: push procedural branch-decision details into `references/branching.md` and `references/handoff.md` so both `SKILL.md` files stay compact. Rollback via `git checkout -- skills/productivity/{context,plan}/`.

@@ -1,0 +1,42 @@
+/** Canonical authored roots, generated skill destinations, and release inputs. */
+export const FACTORY_LAYOUT = {
+  roots: {
+    agents: "agents",
+    evals: "evals",
+    principles: "principles",
+    rules: "rules",
+    skills: "skills",
+    templates: "templates",
+    docs: "docs",
+    schemas: "schemas",
+    scripts: "scripts",
+    readme: "README.md",
+    github: ".github",
+  },
+  generatedSkillTargets: {
+    codex: ".agents/skills",
+    claude: ".claude/skills",
+    cursor: ".cursor/skills",
+    antigravity: ".agents/skills",
+    gemini: ".gemini/skills",
+  },
+  globalSkillTargets: {
+    codex: ".agents/skills",
+    claude: ".claude/skills",
+    cursor: ".cursor/skills",
+    antigravity: ".gemini/antigravity/skills",
+    gemini: ".gemini/skills",
+  },
+  releaseEntries: [
+    ".githooks",
+    "scripts",
+    "schemas",
+    "principles",
+    "rules",
+    "agents",
+    "skills",
+    "templates",
+    "package.json",
+    "README.md",
+  ],
+} as const;

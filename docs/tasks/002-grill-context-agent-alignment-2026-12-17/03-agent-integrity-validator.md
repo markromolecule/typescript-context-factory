@@ -14,7 +14,7 @@ tags: [task, phase, validator, typescript]
 
 ## Objective
 
-- Add a focused `agent-integrity.ts` validator mirroring `skill-integrity.ts` so `pnpm validate:strict` verifies required `prompts/` files and relative Markdown links across every registered `.agents/<name>/AGENT.md`.
+- Add a focused `agent-integrity.ts` validator mirroring `skill-integrity.ts` so `pnpm validate:strict` verifies required `prompts/` files and relative Markdown links across every registered `agents/<name>/AGENT.md`.
 
 ## Prerequisites
 
@@ -31,9 +31,9 @@ tags: [task, phase, validator, typescript]
   - `app/src/loaders/context-loader.ts` — invoke `validateAgentIntegrity` in the `kind === "agent"` branch (mirroring `validateSkillIntegrity`).
   - `app/src/index.ts` — export `validateAgentIntegrity` and its result type.
 - **Out of Scope:**
-  - Changing `schemas/agent.schema.json` or `app/src/loaders/document-discovery.ts` (empty stub dirs like `.agents/db-agent/` have no `AGENT.md` and remain safely ignored).
+  - Changing `schemas/agent.schema.json` or `app/src/loaders/document-discovery.ts` (empty stub dirs like `agents/db-agent/` have no `AGENT.md` and remain safely ignored).
   - Modifying `cross-references.ts` or `skill-integrity.ts`.
-- **Applicable Rules & Principles:** [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.rules/typescript/common/module-and-imports.md`](../../../.rules/typescript/common/module-and-imports.md), [`.rules/typescript/common/error-handling.md`](../../../.rules/typescript/common/error-handling.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.principles/open-closed.md`](../../../.principles/open-closed.md).
+- **Applicable Rules & Principles:** [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`rules/typescript/common/module-and-imports.md`](../../../rules/typescript/common/module-and-imports.md), [`rules/typescript/common/error-handling.md`](../../../rules/typescript/common/error-handling.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`principles/open-closed.md`](../../../principles/open-closed.md).
 
 ## Tasks
 
@@ -45,7 +45,7 @@ tags: [task, phase, validator, typescript]
 
 - **Checks:** `pnpm typecheck && pnpm build && pnpm format:check && pnpm validate:strict`
 - **Test Cases:**
-  - Happy path: all 3 registered agents (`pm-agent`, `architect-agent`, `ui-ux-agent`) pass with zero findings; empty `.agents/db-agent/` and `.agents/devops-agent/` dirs do not error.
+  - Happy path: all 3 registered agents (`pm-agent`, `architect-agent`, `ui-ux-agent`) pass with zero findings; empty `agents/db-agent/` and `agents/devops-agent/` dirs do not error.
   - Failure check (manual dry test): temporarily introduce a broken relative link or missing prompt file and confirm `pnpm validate:strict` exits non-zero with exact `instancePath` and file path, then revert.
 
 ## Risks & Rollback

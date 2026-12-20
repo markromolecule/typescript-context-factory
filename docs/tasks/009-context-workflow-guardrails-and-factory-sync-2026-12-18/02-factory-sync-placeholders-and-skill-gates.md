@@ -25,14 +25,14 @@ tags: [task, phase, sync, skills, gates]
 
 - **In Scope:**
   - `scripts/lib/utils/markdown-links.ts` — Extract `resolveFactoryPathPrefix()` and rewrite `<factory>/` in prose segments (outside fenced code blocks) for submodule, in-repo, and global syncs.
-  - `.skills/productivity/plan/SKILL.md` — Make `check-gates.ts --gate pre-plan` and `resolve-context.ts --files` mandatory.
-  - `.skills/productivity/execute/SKILL.md` — Make `check-gates.ts --gate pre-execute` mandatory.
-  - `.skills/engineering/review/SKILL.md` — Make `resolve-context.ts --diff` mandatory.
-  - `.skills/productivity/ship/SKILL.md` — Make `check-gates.ts --gate pre-ship` mandatory (keep _"when available"_ only on host repo `pnpm validate:strict`).
+  - `skills/productivity/plan/SKILL.md` — Make `check-gates.ts --gate pre-plan` and `resolve-context.ts --files` mandatory.
+  - `skills/productivity/execute/SKILL.md` — Make `check-gates.ts --gate pre-execute` mandatory.
+  - `skills/engineering/review/SKILL.md` — Make `resolve-context.ts --diff` mandatory.
+  - `skills/productivity/ship/SKILL.md` — Make `check-gates.ts --gate pre-ship` mandatory (keep _"when available"_ only on host repo `pnpm validate:strict`).
   - `scripts/tests/markdown-links.test.ts` — Cover submodule, in-repo, and global `<factory>/` substitution, fenced-code-block preservation, and E2E zero-placeholder assertion.
 - **Out of Scope:**
   - Host guide updates and README synchronization (Phase 03).
-- **Applicable Rules & Principles:** [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md)
+- **Applicable Rules & Principles:** [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md)
 
 ## Tasks
 

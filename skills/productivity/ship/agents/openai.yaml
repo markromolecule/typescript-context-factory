@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship"
+  short_description: "Document endpoints/features, verify checks & Conventional Commits, push to origin/<task_branch>, and open a Conventional Commit PR"
+  default_prompt: "Use $ship to update or create host-first API/feature docs (using templates/FEATURE-DOC.md fallback), run final verification and secret/diff hygiene checks, audit Conventional Commit subjects, push cleanly to origin/<task_branch>, and open or update a Conventional Commit PR."

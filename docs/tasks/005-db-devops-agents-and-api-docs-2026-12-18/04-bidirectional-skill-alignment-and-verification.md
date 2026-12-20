@@ -14,7 +14,7 @@ tags: [task, phase, skills, validation, cross-references]
 
 ## Objective
 
-- Wire bidirectional Markdown links from the aligned existing workflow `SKILL.md` files to `.agents/db-agent/AGENT.md` and `.agents/devops-agent/AGENT.md` while keeping every `SKILL.md` ≤ 120 lines, then run full strict repository validation, typecheck, formatting, and dry-run skill sync.
+- Wire bidirectional Markdown links from the aligned existing workflow `SKILL.md` files to `agents/db-agent/AGENT.md` and `agents/devops-agent/AGENT.md` while keeping every `SKILL.md` ≤ 120 lines, then run full strict repository validation, typecheck, formatting, and dry-run skill sync.
 
 ## Prerequisites
 
@@ -24,15 +24,15 @@ tags: [task, phase, skills, validation, cross-references]
 ## Scope & Files
 
 - **In Scope:**
-  - `.skills/productivity/context/SKILL.md` — Link [`db-agent`](../../../.agents/db-agent/AGENT.md) and [`devops-agent`](../../../.agents/devops-agent/AGENT.md) as lazy-loaded specialist consultants.
-  - `.skills/engineering/grill-with-docs/SKILL.md` — Link `db-agent` and `devops-agent` as lazy-loaded specialist consultants.
-  - `.skills/productivity/adr/SKILL.md` — Link `db-agent` and `devops-agent` as lazy-loaded specialist consultants.
-  - `.skills/productivity/execute/SKILL.md` — Link `db-agent` and `devops-agent` and remove stale `(future stubs)` label.
-  - `.skills/engineering/test/SKILL.md` — Add `db-agent` as lazy-loaded specialist consultant (isolated DB/migration/query testing).
-  - `.skills/engineering/review/SKILL.md` — Add `db-agent` and `devops-agent` as lazy-loaded specialist consultants (hybrid Prisma/Kysely, indexing, CI/secrets/deploy hygiene).
-  - `.skills/productivity/ship/SKILL.md` — Add `devops-agent` as lazy-loaded specialist consultant (CI, secrets hygiene, release/rollback readiness).
+  - `skills/productivity/context/SKILL.md` — Link [`db-agent`](../../../agents/db-agent/AGENT.md) and [`devops-agent`](../../../agents/devops-agent/AGENT.md) as lazy-loaded specialist consultants.
+  - `skills/engineering/grill-with-docs/SKILL.md` — Link `db-agent` and `devops-agent` as lazy-loaded specialist consultants.
+  - `skills/productivity/adr/SKILL.md` — Link `db-agent` and `devops-agent` as lazy-loaded specialist consultants.
+  - `skills/productivity/execute/SKILL.md` — Link `db-agent` and `devops-agent` and remove stale `(future stubs)` label.
+  - `skills/engineering/test/SKILL.md` — Add `db-agent` as lazy-loaded specialist consultant (isolated DB/migration/query testing).
+  - `skills/engineering/review/SKILL.md` — Add `db-agent` and `devops-agent` as lazy-loaded specialist consultants (hybrid Prisma/Kysely, indexing, CI/secrets/deploy hygiene).
+  - `skills/productivity/ship/SKILL.md` — Add `devops-agent` as lazy-loaded specialist consultant (CI, secrets hygiene, release/rollback readiness).
 - **Out of Scope:**
-  - Creating new skills under `.skills/` or changing `scripts/` validators.
+  - Creating new skills under `skills/` or changing `scripts/` validators.
 - **Applicable Rules & Principles:** [`scripts/lib/validators/cross-references.ts`](../../../scripts/lib/validators/cross-references.ts), [`scripts/lib/validators/skill-integrity.ts`](../../../scripts/lib/validators/skill-integrity.ts).
 
 ## Tasks
@@ -48,4 +48,4 @@ tags: [task, phase, skills, validation, cross-references]
 
 ## Risks & Rollback
 
-- Any mismatch between `AGENT.md` `skills:` and `SKILL.md` links fails `validate:strict` immediately, acting as an automated safety net. Revert touched `SKILL.md` files via `git checkout -- .skills/`.
+- Any mismatch between `AGENT.md` `skills:` and `SKILL.md` links fails `validate:strict` immediately, acting as an automated safety net. Revert touched `SKILL.md` files via `git checkout -- skills/`.

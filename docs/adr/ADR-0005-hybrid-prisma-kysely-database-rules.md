@@ -13,9 +13,9 @@ featureContext: ../context/db-devops-agents-and-api-docs-2026-12-18/CONTEXT.md
 
 ## 1. Context & Problem (Define)
 
-- **Problem:** Existing database rules (`.rules/typescript/database/query-optimization-and-pagination.md:21-23`, `schema-db.md:14`, `data-access-via-db.md:20`) ban Prisma Client at runtime and mandate Kysely for every query. This conflicts with production TypeScript workflows that use **Prisma ORM** for standard CRUD and **Kysely** for complex SQL queries.
-- **Constraints:** Rules must stay straightforward, non-contradictory, obey `schemas/typescript-rule.schema.json`, and preserve bidirectional `.principles/` cross-references (`scripts/lib/validators/cross-references.ts:21-80`). Public boundaries must still prohibit raw ORM leaks, unbounded `include` trees, `selectAll()`, and N+1 queries.
-- **Success Condition:** Clear, unambiguous guidance on when to use Prisma ORM vs. Kysely, how single-engine transactions stay atomic, and zero contradictions across `.rules/typescript/database/`.
+- **Problem:** Existing database rules (`rules/typescript/database/query-optimization-and-pagination.md:21-23`, `schema-db.md:14`, `data-access-via-db.md:20`) ban Prisma Client at runtime and mandate Kysely for every query. This conflicts with production TypeScript workflows that use **Prisma ORM** for standard CRUD and **Kysely** for complex SQL queries.
+- **Constraints:** Rules must stay straightforward, non-contradictory, obey `schemas/typescript-rule.schema.json`, and preserve bidirectional `principles/` cross-references (`scripts/lib/validators/cross-references.ts:21-80`). Public boundaries must still prohibit raw ORM leaks, unbounded `include` trees, `selectAll()`, and N+1 queries.
+- **Success Condition:** Clear, unambiguous guidance on when to use Prisma ORM vs. Kysely, how single-engine transactions stay atomic, and zero contradictions across `rules/typescript/database/`.
 
 ## 2. Options Considered (Compare — 3 Viable Approaches)
 
@@ -28,14 +28,14 @@ featureContext: ../context/db-devops-agents-and-api-docs-2026-12-18/CONTEXT.md
 ## 3. Decision & Rationale (Recommend)
 
 - **Chosen Option:** **Option B — Hybrid Prisma ORM + Kysely with Dedicated Cross-Linked Rules (`prisma-orm.md` + `kysely-queries.md`)**.
-- **Why:** Matches real production ergonomics without sacrificing SQL safety or performance. Keeping `prisma-orm.md` and `kysely-queries.md` as separate, straightforward rules under `.rules/typescript/database/` preserves SRP and lets each rule explicitly state its escalation boundary (`prisma-orm.md` → `kysely-queries.md` for complex/reporting/bulk SQL; `kysely-queries.md` → `prisma-orm.md` for simple CRUD). Shared cross-cutting rules (`schema-db.md`, `data-access-via-db.md`, `query-optimization-and-pagination.md`) stay concise and engine-neutral where appropriate.
+- **Why:** Matches real production ergonomics without sacrificing SQL safety or performance. Keeping `prisma-orm.md` and `kysely-queries.md` as separate, straightforward rules under `rules/typescript/database/` preserves SRP and lets each rule explicitly state its escalation boundary (`prisma-orm.md` → `kysely-queries.md` for complex/reporting/bulk SQL; `kysely-queries.md` → `prisma-orm.md` for simple CRUD). Shared cross-cutting rules (`schema-db.md`, `data-access-via-db.md`, `query-optimization-and-pagination.md`) stay concise and engine-neutral where appropriate.
 - **Transaction Discipline:** Every atomic multi-write transaction stays on **one engine/connection** (Prisma `$transaction` for standard writes; Kysely transaction for complex/bulk writes)—never split a single atomic invariant across separate Prisma and Kysely connections.
-- **Governing Principles / Rules:** [`.principles/single-responsibility.md`](../../.principles/single-responsibility.md), [`.principles/interface-segregation.md`](../../.principles/interface-segregation.md), [`.principles/dependency-inversion.md`](../../.principles/dependency-inversion.md), [`.principles/kiss.md`](../../.principles/kiss.md).
+- **Governing Principles / Rules:** [`principles/single-responsibility.md`](../../principles/single-responsibility.md), [`principles/interface-segregation.md`](../../principles/interface-segregation.md), [`principles/dependency-inversion.md`](../../principles/dependency-inversion.md), [`principles/kiss.md`](../../principles/kiss.md).
 
 ## 4. Consequences & Migration Impact
 
 - **Positive:** Resolves the runtime Prisma contradiction; provides clear, scannable rules for Prisma (`select` discipline, error translation, avoiding N+1/`include` bloat) and Kysely (explicit `select([...])`, `DB` types, dynamic filters, CTEs, facets).
-- **Tradeoffs / Follow-ups:** Update `schema-db.md`, `data-access-via-db.md`, `query-optimization-and-pagination.md`, bidirectional `.principles/*.md` `appliesTo` lists, `.agents/db-agent/AGENT.md`, and `.skills/engineering/review/references/review-checklist.md`.
+- **Tradeoffs / Follow-ups:** Update `schema-db.md`, `data-access-via-db.md`, `query-optimization-and-pagination.md`, bidirectional `principles/*.md` `appliesTo` lists, `agents/db-agent/AGENT.md`, and `skills/engineering/review/references/review-checklist.md`.
 
 ## 5. Verification Criteria
 

@@ -66,23 +66,23 @@ Interactive pre-plan checkpoints align scope and architecture decisions upfront;
 Every top-level directory owns one responsibility, has its own schema-validated `README.md`, and is cross-checked by [`scripts/validate.ts`](scripts/validate.ts):
 
 ```text
-.principles/ ◄──bi-link──► .rules/ (global + TS domains) ──► .agents/ ◄──bi-link──► .skills/ ──► .templates/ ──► docs/
+principles/ ◄──bi-link──► rules/ (global + TS domains) ──► agents/ ◄──bi-link──► skills/ ──► templates/ ──► docs/
       ▲                          ▲                              ▲                       ▲                          ▲
-      └──────────────────────────┴──────── schemas/ + scripts/ + .evals/ + .github/ ────┴──────────────────────────┘
+      └──────────────────────────┴──────── schemas/ + scripts/ + evals/ + .github/ ────┴──────────────────────────┘
 ```
 
-| Directory                               | Index                                     | Responsibility                                                                                                                                       | Key Connections                                                                          |
-| --------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`.principles/`](.principles/README.md) | [Principles Index](.principles/README.md) | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                                                                                  | Bidirectional with `.rules/typescript/`; freshness tracked by `check-staleness.ts`       |
-| [`.rules/`](.rules/README.md)           | [Rules Index](.rules/README.md)           | Global rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`)                                                                     | Bidirectional with `.principles/`; enforced by `.agents/` & `.skills/`                   |
-| [`.agents/`](.agents/README.md)         | [Agents Index](.agents/README.md)         | 5 role-specific agents (`architect`, `pm`, `ui-ux`, `db`, `devops`)                                                                                  | Bidirectional with `.skills/`; validated by `agent-integrity.ts`                         |
-| [`.skills/`](.skills/README.md)         | [Skills Index](.skills/README.md)         | 10 token-efficient skills (`productivity/` & `engineering/`, ≤ 120 lines each)                                                                       | Bidirectional with `.agents/`; exported to host AI clients via `sync-skills.ts`          |
-| [`.templates/`](.templates/README.md)   | [Templates Index](.templates/README.md)   | 8 lean starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `FEATURE-DOC`)                                                                | Referenced by `.skills/` `compatibility`; scaffolds host `docs/` & `DESIGN.md`           |
-| [`docs/`](docs/README.md)               | [Docs Index](docs/README.md)              | Developer [`guide/`](docs/guide/README.md), [`adr/`](docs/adr/README.md), [`context/`](docs/context/README.md), and [`tasks/`](docs/tasks/README.md) | Live registry in `CONTEXT-MAP.md`; links & completeness verified by `index-integrity.ts` |
-| [`.evals/`](.evals/README.md)           | [Evals Index](.evals/README.md)           | Evaluation suites verifying pre-plan gates & autonomous delivery                                                                                     | Targets verified against `.skills/`, `.agents/`, and `.rules/`                           |
-| [`schemas/`](schemas/README.md)         | [Schemas Index](schemas/README.md)        | 7 Draft 2020-12 JSON Schemas for YAML frontmatter & eval fixtures                                                                                    | Compiled by `schema-validator.ts` (Ajv) on every `pnpm validate`                         |
-| [`scripts/`](scripts/README.md)         | [Scripts Index](scripts/README.md)        | Zero-build Node/TS scripts (`validate.ts`, `resolve-context.ts`, `check-gates.ts`, `check-staleness.ts`, `sync-skills.ts`)                           | Powers deterministic routing, gates, host sync, and GitHub Actions                       |
-| [`.github/`](.github/README.md)         | [GitHub CI Index](.github/README.md)      | CI gate, Conventional Commit PR checks, daily staleness cron, security & releases                                                                    | Runs `scripts/` automatically on push, PR, and daily schedule                            |
+| Directory                             | Index                                    | Responsibility                                                                                                                                       | Key Connections                                                                          |
+| ------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`principles/`](principles/README.md) | [Principles Index](principles/README.md) | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                                                                                  | Bidirectional with `rules/typescript/`; freshness tracked by `check-staleness.ts`        |
+| [`rules/`](rules/README.md)           | [Rules Index](rules/README.md)           | Global rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`)                                                                     | Bidirectional with `principles/`; enforced by `agents/` & `skills/`                      |
+| [`agents/`](agents/README.md)         | [Agents Index](agents/README.md)         | 5 role-specific agents (`architect`, `pm`, `ui-ux`, `db`, `devops`)                                                                                  | Bidirectional with `skills/`; validated by `agent-integrity.ts`                          |
+| [`skills/`](skills/README.md)         | [Skills Index](skills/README.md)         | 10 token-efficient skills (`productivity/` & `engineering/`, ≤ 120 lines each)                                                                       | Bidirectional with `agents/`; exported to host AI clients via `sync-skills.ts`           |
+| [`templates/`](templates/README.md)   | [Templates Index](templates/README.md)   | 8 lean starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `FEATURE-DOC`)                                                                | Referenced by `skills/` `compatibility`; scaffolds host `docs/` & `DESIGN.md`            |
+| [`docs/`](docs/README.md)             | [Docs Index](docs/README.md)             | Developer [`guide/`](docs/guide/README.md), [`adr/`](docs/adr/README.md), [`context/`](docs/context/README.md), and [`tasks/`](docs/tasks/README.md) | Live registry in `CONTEXT-MAP.md`; links & completeness verified by `index-integrity.ts` |
+| [`evals/`](evals/README.md)           | [Evals Index](evals/README.md)           | Evaluation suites verifying pre-plan gates & autonomous delivery                                                                                     | Targets verified against `skills/`, `agents/`, and `rules/`                              |
+| [`schemas/`](schemas/README.md)       | [Schemas Index](schemas/README.md)       | 7 Draft 2020-12 JSON Schemas for YAML frontmatter & eval fixtures                                                                                    | Compiled by `schema-validator.ts` (Ajv) on every `pnpm validate`                         |
+| [`scripts/`](scripts/README.md)       | [Scripts Index](scripts/README.md)       | Zero-build Node/TS scripts (`validate.ts`, `resolve-context.ts`, `check-gates.ts`, `check-staleness.ts`, `sync-skills.ts`)                           | Powers deterministic routing, gates, host sync, and GitHub Actions                       |
+| [`.github/`](.github/README.md)       | [GitHub CI Index](.github/README.md)     | CI gate, Conventional Commit PR checks, daily staleness cron, security & releases                                                                    | Runs `scripts/` automatically on push, PR, and daily schedule                            |
 
 ---
 
@@ -92,12 +92,12 @@ All context documents are validated against Draft 2020-12 JSON Schemas in [`sche
 
 | Target Files                | Schema                                                                       | Key Fields                                                                                                            |
 | --------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `.principles/*.md`          | [`schemas/principles.schema.json`](schemas/principles.schema.json)           | `id`, `title`, `type`, `status`, `scope`, `owner`, `authority`, `created`, `lastVerified`, `reviewAfter`, `appliesTo` |
-| `.rules/global/*.md`        | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json)         | `name`, `description`, `scope`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                          |
-| `.rules/typescript/**/*.md` | [`schemas/typescript-rule.schema.json`](schemas/typescript-rule.schema.json) | `name`, `description`, `scope`, `appliesTo`, `layers`, `principles`, `alwaysApply`                                    |
-| `.agents/*/AGENT.md`        | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `consultedSkills`, `workflows`, `rules`                  |
-| `.skills/**/SKILL.md`       | [`schemas/skill.schema.json`](schemas/skill.schema.json)                     | `name`, `description`, `compatibility`, `disable-model-invocation`, `tags`                                            |
-| `.evals/**/*.json`          | [`schemas/eval.schema.json`](schemas/eval.schema.json)                       | `id`, `title`, `description`, `targetSkills`, `targetAgents`, `targetRules`, `scenarios`                              |
+| `principles/*.md`           | [`schemas/principles.schema.json`](schemas/principles.schema.json)           | `id`, `title`, `type`, `status`, `scope`, `owner`, `authority`, `created`, `lastVerified`, `reviewAfter`, `appliesTo` |
+| `rules/global/*.md`         | [`schemas/global-rule.schema.json`](schemas/global-rule.schema.json)         | `name`, `description`, `scope`, `appliesTo`, `layers`, `alwaysApply`, `tags`                                          |
+| `rules/typescript/**/*.md`  | [`schemas/typescript-rule.schema.json`](schemas/typescript-rule.schema.json) | `name`, `description`, `scope`, `appliesTo`, `layers`, `principles`, `alwaysApply`                                    |
+| `agents/*/AGENT.md`         | [`schemas/agent.schema.json`](schemas/agent.schema.json)                     | `name`, `title`, `role`, `description`, `aliases`, `skills`, `consultedSkills`, `workflows`, `rules`                  |
+| `skills/**/SKILL.md`        | [`schemas/skill.schema.json`](schemas/skill.schema.json)                     | `name`, `description`, `compatibility`, `disable-model-invocation`, `tags`                                            |
+| `evals/**/*.json`           | [`schemas/eval.schema.json`](schemas/eval.schema.json)                       | `id`, `title`, `description`, `targetSkills`, `targetAgents`, `targetRules`, `scenarios`                              |
 | `README.md`, `**/README.md` | [`schemas/index.schema.json`](schemas/index.schema.json)                     | `title`, `type: index`, `tags`                                                                                        |
 
 ---
@@ -119,4 +119,22 @@ pnpm format               # Format .ts, .md, and .json with Prettier
 pnpm format:check         # Verify Prettier formatting without writing changes
 ```
 
-Follow [`AGENTS.md`](AGENTS.md) (imported by [`CLAUDE.md`](CLAUDE.md)) for the 3-tier intent-gating and `/context` workflow, [`.rules/global/git-commit.md`](.rules/global/git-commit.md) for Conventional Commits and PR titles, and [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the full contributor checklist.
+Follow [`AGENTS.md`](AGENTS.md) (imported by [`CLAUDE.md`](CLAUDE.md)) for the 3-tier intent-gating and `/context` workflow, [`rules/global/git-commit.md`](rules/global/git-commit.md) for Conventional Commits and PR titles, and [`docs/guide/maintenance.md`](docs/guide/maintenance.md) for the full contributor checklist.
+
+<!-- factory-index:start -->
+
+### Generated coverage links
+
+- [`.github`](.github)
+- [`agents`](agents)
+- [`docs`](docs)
+- [`docs/guide/HOME.md`](docs/guide/HOME.md)
+- [`evals`](evals)
+- [`principles`](principles)
+- [`rules`](rules)
+- [`schemas`](schemas)
+- [`scripts`](scripts)
+- [`skills`](skills)
+- [`templates`](templates)
+
+<!-- factory-index:end -->

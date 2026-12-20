@@ -17,30 +17,30 @@ contextMap: ../CONTEXT-MAP.md
 - **Problem:** Root-anchored `appliesTo` globs (`src/...`, `prisma/...`, `tests/...`) in API, database, hooks, and project-structure rules miss Turborepo workspaces (`apps/web/`, `apps/api/`, `packages/db/`). Additionally, `resolve-context.ts` only accepts file paths (not pre-file layers) and prints bare file paths, lowering agent rule awareness before coding.
 - **User Value:** Agents deterministically resolve and see applicable frontend, backend, hooks, and database TypeScript rules before writing code in both single-app and Turborepo repositories—with zero added dependencies, scripts, or config complexity.
 - **Success Criteria:**
-  - All `.rules/typescript/` `appliesTo` globs are prefix-agnostic (`**/`) and match both single-app (`src/...`) and Turborepo (`apps/*/src/...`, `packages/*/src/...`, `**/prisma/...`) paths.
+  - All `rules/typescript/` `appliesTo` globs are prefix-agnostic (`**/`) and match both single-app (`src/...`) and Turborepo (`apps/*/src/...`, `packages/*/src/...`, `**/prisma/...`) paths.
   - `project-structure.md` and `module-architecture.md` concisely state per-app/package `src/` root and workspace boundary practices inline (zero new rule files).
   - `scripts/resolve-context.ts` supports `--layers <csv>` (domain shortcuts + frontmatter `layers`, fail-fast on unknown names) and defaults compact text output to `- <path> — <description>` while keeping JSON `rules: string[]` backward-compatible.
-  - `AGENTS.md`, `docs/guide/submodule-setup.md`, `.skills/productivity/{plan,execute}/SKILL.md`, and `scripts/README.md` instruct agents to resolve and read matched TS rules before planning/coding.
+  - `AGENTS.md`, `docs/guide/submodule-setup.md`, `skills/productivity/{plan,execute}/SKILL.md`, and `scripts/README.md` instruct agents to resolve and read matched TS rules before planning/coding.
   - `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm format:check` all pass.
 
 ## 2. Actors, Ownership & Boundaries
 
-| Actor / System       | Permissions / Authority                                                  | Boundary Touched                                         |
-| -------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
-| User / Host Dev      | Prompts frontend/backend features in single-app or Turborepo host repo   | Host `AGENTS.md`, `/context`, `/plan`, `/execute`        |
-| AI Agent             | Resolves and reads matched `.rules/typescript/` before writing TS code   | `AGENTS.md`, `.skills/`, `docs/guide/submodule-setup.md` |
-| `resolve-context.ts` | Deterministically resolves rules, descriptions, principles & specialists | `scripts/resolve-context.ts`, `scripts/lib/routing/`     |
+| Actor / System       | Permissions / Authority                                                  | Boundary Touched                                        |
+| -------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------- |
+| User / Host Dev      | Prompts frontend/backend features in single-app or Turborepo host repo   | Host `AGENTS.md`, `/context`, `/plan`, `/execute`       |
+| AI Agent             | Resolves and reads matched `rules/typescript/` before writing TS code    | `AGENTS.md`, `skills/`, `docs/guide/submodule-setup.md` |
+| `resolve-context.ts` | Deterministically resolves rules, descriptions, principles & specialists | `scripts/resolve-context.ts`, `scripts/lib/routing/`    |
 
 ## 3. Scope & Non-Goals
 
 - **In Scope:**
-  - Normalize root-anchored `appliesTo` globs to `**/` across `.rules/typescript/{api,database,hooks}/*.md` and `.rules/typescript/common/project-structure.md`.
-  - Add a concise 3–4 bullet workspace/Turborepo boundary note inline in `.rules/typescript/common/project-structure.md` and `.rules/typescript/api/module-architecture.md` (`src/` applies per app/package root; shared contracts live in `packages/*`; `apps/*` never import other `apps/*`; cross-package imports use public entrypoints).
+  - Normalize root-anchored `appliesTo` globs to `**/` across `rules/typescript/{api,database,hooks}/*.md` and `rules/typescript/common/project-structure.md`.
+  - Add a concise 3–4 bullet workspace/Turborepo boundary note inline in `rules/typescript/common/project-structure.md` and `rules/typescript/api/module-architecture.md` (`src/` applies per app/package root; shared contracts live in `packages/*`; `apps/*` never import other `apps/*`; cross-package imports use public entrypoints).
   - Extend `scripts/lib/routing/context-resolver.ts` and `scripts/resolve-context.ts`:
-    - Add `--layers <csv>` accepting both `.rules/typescript/` domain names (`api`, `common`, `database`, `hooks`, `ui`) and frontmatter `layers` (`controllers`, `services`, `data`, `database`, `hooks`, `state`, `ui`, `components`, `common`, etc.), auto-including `alwaysApply: true` TS rules unless `--no-always` is passed, triggering lazy specialists (`ui-ux-agent`, `db-agent`), and failing fast on unknown layer tokens with the valid list.
+    - Add `--layers <csv>` accepting both `rules/typescript/` domain names (`api`, `common`, `database`, `hooks`, `ui`) and frontmatter `layers` (`controllers`, `services`, `data`, `database`, `hooks`, `state`, `ui`, `components`, `common`, etc.), auto-including `alwaysApply: true` TS rules unless `--no-always` is passed, triggering lazy specialists (`ui-ux-agent`, `db-agent`), and failing fast on unknown layer tokens with the valid list.
     - Default compact plain-text output to `- <path> — <description>` (using existing rule frontmatter `description`); preserve `rules: string[]` in JSON and expose `ruleDescriptions` alongside it.
     - Add unit tests in `scripts/tests/context-resolver.test.ts` covering Turborepo paths, `--layers`, unknown-layer error handling, combined `--files` + `--layers`, and compact description formatting.
-  - Update `AGENTS.md`, `docs/guide/submodule-setup.md`, `.skills/productivity/{plan,execute}/SKILL.md`, and `scripts/README.md` with pre-code resolve-and-read guidance (respecting 120-line `SKILL.md` cap).
+  - Update `AGENTS.md`, `docs/guide/submodule-setup.md`, `skills/productivity/{plan,execute}/SKILL.md`, and `scripts/README.md` with pre-code resolve-and-read guidance (respecting 120-line `SKILL.md` cap).
 - **Non-Goals (Explicitly Excluded):**
   - No new rule files (e.g., no `monorepo-boundaries.md`), no new runtime dependencies, no new scripts (`init-host.ts`, `sync-rules.ts`), and no `.context-factory.json` config layer.
   - No bundled ESLint/Biome/`tsconfig` preset packages inside this repo.
@@ -59,9 +59,9 @@ contextMap: ../CONTEXT-MAP.md
 
 | Source (`path:line` or URL)                             | State      | Fact & Consequence                                                                             |
 | ------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- |
-| `.rules/typescript/ui/*.md:5`                           | `verified` | Already uses `**/src/...` and `**/app/...` globs (monorepo-safe).                              |
-| `.rules/typescript/{api,database,hooks}/*.md:5`         | `verified` | Root-anchored `src/...`, `pages/...`, `prisma/...`, `tests/...` miss Turborepo paths.          |
-| `.rules/typescript/common/project-structure.md:5`       | `verified` | Anchored to `src/**/*.ts{,x}`, `app/**/*.ts{,x}` (misses `apps/web/src/...`).                  |
+| `rules/typescript/ui/*.md:5`                            | `verified` | Already uses `**/src/...` and `**/app/...` globs (monorepo-safe).                              |
+| `rules/typescript/{api,database,hooks}/*.md:5`          | `verified` | Root-anchored `src/...`, `pages/...`, `prisma/...`, `tests/...` miss Turborepo paths.          |
+| `rules/typescript/common/project-structure.md:5`        | `verified` | Anchored to `src/**/*.ts{,x}`, `app/**/*.ts{,x}` (misses `apps/web/src/...`).                  |
 | `scripts/lib/routing/context-resolver.ts:36-41,139-248` | `verified` | Loads `appliesTo`, `principles`, `alwaysApply`; ignores existing `layers` & `description`.     |
 | `scripts/resolve-context.ts:11-108`                     | `verified` | CLI supports `--files`, `--diff`, `--no-always`, `--json`; lacks `--layers` and descriptions.  |
 | `docs/guide/submodule-setup.md:99-115`                  | `verified` | Host `AGENTS.md` snippet mentions `--files`/`--diff` only; lacks pre-code read-first guidance. |

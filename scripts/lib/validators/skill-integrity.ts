@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { parse as parseYaml } from "yaml";
 
+import { FACTORY_LAYOUT } from "../config/layout.ts";
 import type { SchemaFinding } from "../types/validation.ts";
 import { pathExists, toPosixRelative } from "../utils/fs.ts";
 import { extractRelativeMarkdownLinks } from "../utils/markdown-links.ts";
@@ -16,13 +17,20 @@ export interface SkillIntegrityResult {
   readonly linkedAgents: string[];
 }
 
-/**
- * Extracts repository-relative dot-prefixed paths (e.g. `.templates/CONTEXT.md`)
- * referenced inside a skill's `compatibility` frontmatter string.
- */
+const COMPATIBILITY_ROOTS = [
+  FACTORY_LAYOUT.roots.templates,
+  FACTORY_LAYOUT.roots.rules,
+  FACTORY_LAYOUT.roots.skills,
+  FACTORY_LAYOUT.roots.principles,
+  FACTORY_LAYOUT.roots.agents,
+].join("|");
+
+/** Extracts canonical factory paths referenced in skill compatibility text. */
 export function extractCompatibilityPaths(compatibility: string): string[] {
-  const pattern =
-    /\.(?:templates|rules|skills|principles|agents)\/[A-Za-z0-9._/-]+/g;
+  const pattern = new RegExp(
+    `(?<![A-Za-z0-9._/-])(?:${COMPATIBILITY_ROOTS})/[A-Za-z0-9._/-]+`,
+    "g",
+  );
   const results = new Set<string>();
 
   for (const match of compatibility.matchAll(pattern)) {
@@ -172,7 +180,7 @@ export async function validateSkillIntegrity(
     }
   }
 
-  // Verify relative Markdown links and collect any `.agents/<name>/AGENT.md` owners.
+  // Verify relative Markdown links and collect any `agents/<name>/AGENT.md` owners.
   const linkedRelPaths = new Set<string>();
   for (const link of extractRelativeMarkdownLinks(rawMarkdown)) {
     const resolved = path.resolve(skillDir, link);
@@ -185,7 +193,10 @@ export async function validateSkillIntegrity(
       continue;
     }
     linkedRelPaths.add(repoRel);
-    if (repoRel.startsWith(".agents/") && repoRel.endsWith("/AGENT.md")) {
+    if (
+      repoRel.startsWith(`${FACTORY_LAYOUT.roots.agents}/`) &&
+      repoRel.endsWith("/AGENT.md")
+    ) {
       linkedAgents.add(repoRel);
     }
   }

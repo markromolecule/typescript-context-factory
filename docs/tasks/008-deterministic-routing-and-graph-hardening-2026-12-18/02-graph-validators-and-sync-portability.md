@@ -24,18 +24,18 @@ tags: [task, phase, validators, sync-skills, portability]
 ## Scope & Files
 
 - **In Scope:**
-  - `scripts/lib/validators/cross-references.ts` — support `skills` + `consultedSkills` bidirectional checks (rejecting overlap between the two on one agent), validate 100% agent coverage of all `.rules/`, and validate `.principles/` & `.rules/typescript/` frontmatter ↔ body link parity.
+  - `scripts/lib/validators/cross-references.ts` — support `skills` + `consultedSkills` bidirectional checks (rejecting overlap between the two on one agent), validate 100% agent coverage of all `rules/`, and validate `principles/` & `rules/typescript/` frontmatter ↔ body link parity.
   - `scripts/lib/validators/agent-integrity.ts` — validate that every path declared in `AGENT.md` frontmatter `rules:` exists on disk.
-  - `scripts/lib/loaders/context-loader.ts` — collect `consultedSkills`, `agentRules`, and relative body links inside `.principles/*.md`, `.rules/global/*.md`, and `.rules/typescript/**/*.md` (flagging broken links).
+  - `scripts/lib/loaders/context-loader.ts` — collect `consultedSkills`, `agentRules`, and relative body links inside `principles/*.md`, `rules/global/*.md`, and `rules/typescript/**/*.md` (flagging broken links).
   - `scripts/lib/utils/markdown-links.ts` — preserve fenced code blocks during link rewriting, emit portable **relative** paths for project-scoped submodule installs (`!global` when `factoryRoot` is within host repo), anchor to `factoryRoot` only for `--global` / out-of-tree installs, and rewrite frontmatter `compatibility` paths cleanly.
   - `scripts/sync-skills.ts` — add `--clean` flag backed by `.factory-sync-manifest.json` inside each destination skills folder so removed/renamed factory skills/files are pruned without ever touching host-owned custom skills.
 - **Out of Scope:**
   - New `resolve-context.ts` and `check-gates.ts` scripts (Phase 03) and unit tests (Phase 04).
-- **Applicable Rules & Principles:** [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/error-handling.md`](../../../.rules/typescript/common/error-handling.md), [`.rules/typescript/common/module-and-imports.md`](../../../.rules/typescript/common/module-and-imports.md).
+- **Applicable Rules & Principles:** [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`principles/kiss.md`](../../../principles/kiss.md), [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/error-handling.md`](../../../rules/typescript/common/error-handling.md), [`rules/typescript/common/module-and-imports.md`](../../../rules/typescript/common/module-and-imports.md).
 
 ## Tasks
 
-- [x] `02.1` — Validate relative Markdown links in `.principles/` & `.rules/` and enforce frontmatter ↔ body link parity for `.principles/*.md` (`appliesTo`) and `.rules/typescript/**/*.md` (`principles`).
+- [x] `02.1` — Validate relative Markdown links in `principles/` & `rules/` and enforce frontmatter ↔ body link parity for `principles/*.md` (`appliesTo`) and `rules/typescript/**/*.md` (`principles`).
 - [x] `02.2` — Validate `AGENT.md` `rules:` path existence in `agent-integrity.ts` and enforce 100% rule coverage across registered agents in `cross-references.ts`.
 - [x] `02.3` — Upgrade `validateAgentSkillCrossReferences` to validate both `skills` and `consultedSkills` bidirectionally and disallow duplicates across both lists.
 - [x] `02.4` — Fix `rewritePortableMarkdownLinks` (fenced-code preservation, relative project-scoped links vs. absolute `--global` links, `compatibility` path rewriting).

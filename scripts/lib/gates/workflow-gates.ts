@@ -59,7 +59,7 @@ function countLines(raw: string): number {
 }
 
 /**
- * Validates a commit subject or PR title against `.rules/global/git-commit.md`:
+ * Validates a commit subject or PR title against `rules/global/git-commit.md`:
  * allowed type, optional lowercase scope, optional `!`, lowercase or acronym
  * start, <= 72 characters, and no trailing period.
  */
@@ -362,7 +362,7 @@ export interface PreShipGateOptions {
 /**
  * Verifies pre-ship invariants: branch isolation (never `main`/`master`, matches
  * `TASK.md` `task_branch` when provided), every branch commit subject obeys
- * `.rules/global/git-commit.md`, and zero secret/`.env` files are staged.
+ * `rules/global/git-commit.md`, and zero secret/`.env` files are staged.
  */
 export async function checkPreShipGate(
   options: PreShipGateOptions,
@@ -426,7 +426,7 @@ export async function checkPreShipGate(
     if (!isConventionalCommitSubject(subject)) {
       errors.push({
         code: "invalid-commit-subject",
-        message: `Commit subject violates Conventional Commits (.rules/global/git-commit.md): "${subject}"`,
+        message: `Commit subject violates Conventional Commits (rules/global/git-commit.md): "${subject}"`,
       });
     }
   }

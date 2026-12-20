@@ -65,19 +65,7 @@ jobs:
       - name: "Package release archive and checksums"
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          ARCHIVE_NAME="typescript-context-factory-${RELEASE_TAG}.tar.gz"
-          tar -czf "$ARCHIVE_NAME" \
-            scripts \
-            schemas \
-            .principles \
-            .rules \
-            .agents \
-            .skills \
-            .templates \
-            package.json \
-            README.md
-          sha256sum "$ARCHIVE_NAME" > SHA256SUMS.txt
+        run: pnpm package:release
 
       - name: "Publish GitHub Release"
         env:

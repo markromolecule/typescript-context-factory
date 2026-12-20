@@ -22,8 +22,8 @@ function makeDoc(
 }
 
 test("validateAgentSkillCrossReferences validates skills + consultedSkills and rejects overlap", () => {
-  const agentDoc = makeDoc(".agents/ui-ux-agent/AGENT.md", "agent");
-  const skillDoc = makeDoc(".skills/productivity/context/SKILL.md", "skill");
+  const agentDoc = makeDoc("agents/ui-ux-agent/AGENT.md", "agent");
+  const skillDoc = makeDoc("skills/productivity/context/SKILL.md", "skill");
   const docs = [agentDoc, skillDoc];
 
   validateAgentSkillCrossReferences(
@@ -41,8 +41,8 @@ test("validateAgentSkillCrossReferences validates skills + consultedSkills and r
 });
 
 test("validateAgentSkillCrossReferences accepts consultedSkills without requiring skills entry", () => {
-  const agentDoc = makeDoc(".agents/db-agent/AGENT.md", "agent");
-  const skillDoc = makeDoc(".skills/productivity/context/SKILL.md", "skill");
+  const agentDoc = makeDoc("agents/db-agent/AGENT.md", "agent");
+  const skillDoc = makeDoc("skills/productivity/context/SKILL.md", "skill");
   const docs = [agentDoc, skillDoc];
 
   validateAgentSkillCrossReferences(
@@ -58,11 +58,11 @@ test("validateAgentSkillCrossReferences accepts consultedSkills without requirin
 
 test("validateAgentRuleCoverage flags orphaned rules", () => {
   const coveredRule = makeDoc(
-    ".rules/typescript/api/service-layer.md",
+    "rules/typescript/api/service-layer.md",
     "typescript-rule",
   );
   const orphanRule = makeDoc(
-    ".rules/typescript/hooks/query-hooks.md",
+    "rules/typescript/hooks/query-hooks.md",
     "typescript-rule",
   );
   const docs = [coveredRule, orphanRule];
@@ -71,7 +71,7 @@ test("validateAgentRuleCoverage flags orphaned rules", () => {
     docs,
     new Set([coveredRule.filePath, orphanRule.filePath]),
     new Map([
-      [".agents/architect-agent/AGENT.md", new Set([coveredRule.filePath])],
+      ["agents/architect-agent/AGENT.md", new Set([coveredRule.filePath])],
     ]),
   );
 
@@ -81,8 +81,8 @@ test("validateAgentRuleCoverage flags orphaned rules", () => {
 });
 
 test("validatePrincipleRuleBodyParity flags missing cross-reference links in principle bodies", () => {
-  const principleDoc = makeDoc(".principles/kiss.md", "principle");
-  const rulePath = ".rules/typescript/database/prisma-orm.md";
+  const principleDoc = makeDoc("principles/kiss.md", "principle");
+  const rulePath = "rules/typescript/database/prisma-orm.md";
   const docs = [principleDoc];
 
   validatePrincipleRuleBodyParity(

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 /**
  * Resolves the root directory of typescript-context-factory from this module's
  * location (`scripts/lib/utils/paths.ts` -> repository root), so scripts locate
- * `.skills/`, `.templates/`, `.rules/`, and `.principles/` even when invoked
+ * `skills/`, `templates/`, `rules/`, and `principles/` even when invoked
  * from another repository (e.g. a Git submodule host).
  */
 export function resolveFactoryRoot(): string {

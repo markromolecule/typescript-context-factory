@@ -20,7 +20,7 @@ tags: [task, docs, validation, submodule]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/readme-cross-links-and-submodule-guides-2026-12-18/CONTEXT.md)
 - **Accepted ADRs:** [`ADR-0007`](../../adr/ADR-0007-readme-index-graph-and-completeness-validation.md)
-- **Governing Rules & Principles:** [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/module-and-imports.md`](../../../.rules/typescript/common/module-and-imports.md)
+- **Governing Rules & Principles:** [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`principles/kiss.md`](../../../principles/kiss.md), [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/module-and-imports.md`](../../../rules/typescript/common/module-and-imports.md)
 
 ## 2. Branch Allocation
 

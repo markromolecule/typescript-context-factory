@@ -23,6 +23,7 @@ updated: 2026-12-20
 | `context-workflow-guardrails-and-factory-sync` | `ready` | [`context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md`](./context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md) | [`TASK.md`](../tasks/009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md) | `feat/009-context-workflow-guardrails-and-factory-sync` | `pm-agent`  |
 | `ts-rule-routing-and-awareness`                | `ready` | [`ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md`](./ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md)                               | [`TASK.md`](../tasks/010-ts-rule-routing-and-awareness-2026-12-19/TASK.md)                | `feat/010-ts-rule-routing-and-awareness`                | `pm-agent`  |
 | `context-reuse-turborepo-and-test-rigor`       | `ready` | [`context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md`](./context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md)             | [`TASK.md`](../tasks/011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md)       | `feat/011-context-reuse-turborepo-and-test-rigor`       | `pm-agent`  |
+| `visible-content-layout-and-automation`        | `ready` | [`visible-content-layout-and-automation-2026-12-20/CONTEXT.md`](./visible-content-layout-and-automation-2026-12-20/CONTEXT.md)               | [`TASK.md`](../tasks/012-visible-content-layout-and-automation-2026-12-20/TASK.md)        | `feat/012-visible-content-layout-and-automation`        | `pm-agent`  |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -37,14 +38,16 @@ updated: 2026-12-20
 | `ADR-0007` | Dynamic README Index Discovery, Link Validation & Completeness Enforcement                 | `accepted` | [`ADR-0007-readme-index-graph-and-completeness-validation.md`](../adr/ADR-0007-readme-index-graph-and-completeness-validation.md)       | `readme-cross-links-and-submodule-guides`   |
 | `ADR-0008` | Deterministic On-Demand Context Routing, Split Agent Consultation & Mechanical Gate Checks | `accepted` | [`ADR-0008-deterministic-context-routing-and-graph-contracts.md`](../adr/ADR-0008-deterministic-context-routing-and-graph-contracts.md) | `deterministic-routing-and-graph-hardening` |
 | `ADR-0009` | Active-Branch Context Reuse, Turborepo `@packages` Rule & Failure-Sensitivity Test Rigor   | `accepted` | [`ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md`](../adr/ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md)       | `context-reuse-turborepo-and-test-rigor`    |
+| `ADR-0010` | Visible Agent Sources and Generated Skill Targets                                          | `accepted` | [`ADR-0010-visible-agent-sources-and-generated-skill-targets.md`](../adr/ADR-0010-visible-agent-sources-and-generated-skill-targets.md) | `visible-content-layout-and-automation`     |
+| `ADR-0011` | Typed Layout Manifest and Release Packaging                                                | `accepted` | [`ADR-0011-typed-layout-manifest-and-release-packaging.md`](../adr/ADR-0011-typed-layout-manifest-and-release-packaging.md)             | `visible-content-layout-and-automation`     |
 
 ## Key Codebase Pointers
 
 | Boundary / Module      | Path                                                | Why It Matters                                                       |
 | ---------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
-| UI/UX Agent            | `.agents/ui-ux-agent/`                              | Target agent definition and prompt files (`AGENT.md`, `prompts/`).   |
-| UI/UX Skill            | `.skills/engineering/ui-ux/`                        | Target skill creating `DESIGN.md` and enforcing anti-slop craft.     |
-| Design System Template | `.templates/DESIGN.md`                              | Machine-readable template for web/mobile design tokens & standards.  |
-| UI Styling Rules       | `.rules/typescript/ui/`                             | Existing frontend, feedback, overlay, form, and code-org UI rules.   |
+| UI/UX Agent            | `agents/ui-ux-agent/`                               | Target agent definition and prompt files (`AGENT.md`, `prompts/`).   |
+| UI/UX Skill            | `skills/engineering/ui-ux/`                         | Target skill creating `DESIGN.md` and enforcing anti-slop craft.     |
+| Design System Template | `templates/DESIGN.md`                               | Machine-readable template for web/mobile design tokens & standards.  |
+| UI Styling Rules       | `rules/typescript/ui/`                              | Existing frontend, feedback, overlay, form, and code-org UI rules.   |
 | Validators & Schemas   | `scripts/lib/validators/`, `schemas/`               | Enforces 120-line `SKILL.md` cap, frontmatter schemas, and bi-links. |
 | Maintenance Scripts    | `scripts/{validate,sync-skills,check-staleness}.ts` | Zero-build strict validation, staleness cron, and flat skill sync.   |

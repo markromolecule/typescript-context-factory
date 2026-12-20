@@ -20,7 +20,7 @@ tags: [task, routing, rules, typescript, monorepo]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md)
 - **Accepted ADRs:** None required.
-- **Governing Rules & Principles:** [`type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`kiss.md`](../../../.principles/kiss.md), [`single-responsibility.md`](../../../.principles/single-responsibility.md)
+- **Governing Rules & Principles:** [`type-safety.md`](../../../rules/typescript/common/type-safety.md), [`pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`kiss.md`](../../../principles/kiss.md), [`single-responsibility.md`](../../../principles/single-responsibility.md)
 
 ## 2. Branch Allocation
 
@@ -41,7 +41,7 @@ tags: [task, routing, rules, typescript, monorepo]
 ## 4. Risks & Blockers
 
 - Preserving JSON `rules: string[]` backward compatibility in `resolve-context.ts` while adding `ruleDescriptions` and default `- <path> — <description>` compact text formatting.
-- Keeping `.skills/productivity/{plan,execute}/SKILL.md` strictly ≤ 120 lines and `CONTEXT-MAP.md` ≤ 60 lines.
+- Keeping `skills/productivity/{plan,execute}/SKILL.md` strictly ≤ 120 lines and `CONTEXT-MAP.md` ≤ 60 lines.
 
 ## 5. Approval & Completion Gate
 

@@ -18,9 +18,21 @@ Step-by-step onboarding and operational guides for mounting `typescript-context-
 | Architecture & Relationships | [`architecture-and-relationships.md`](./architecture-and-relationships.md) | Visual graph, directory relationship matrix, automated invariants, and accepted ADRs                                            |
 | Maintenance & Contributing   | [`maintenance.md`](./maintenance.md)                                       | Local scripts, artifact-addition checklist, CI/daily cron workflows, and Conventional Commit PR rules                           |
 
+<!-- factory-index:start -->
+
+### Generated coverage links
+
+- [`HOME.md`](HOME.md)
+- [`architecture-and-relationships.md`](architecture-and-relationships.md)
+- [`maintenance.md`](maintenance.md)
+- [`submodule-setup.md`](submodule-setup.md)
+- [`workflow-guide.md`](workflow-guide.md)
+
+<!-- factory-index:end -->
+
 ## Connected To
 
 - **Parent Hub:** [`docs/README.md`](../README.md)
 - **Root Quickstart:** [Repository `README.md`](../../README.md)
-- **Skills & Sync Script:** [`.skills/`](../../.skills/README.md) and [`scripts/sync-skills.ts`](../../scripts/sync-skills.ts)
+- **Skills & Sync Script:** [`skills/`](../../skills/README.md) and [`scripts/sync-skills.ts`](../../scripts/sync-skills.ts)
 - **Link Validation:** Every relative link across `docs/guide/*.md` is verified automatically by [`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts).

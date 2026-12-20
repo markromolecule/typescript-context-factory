@@ -24,7 +24,7 @@ tags: [task, phase, docs, guides, submodule]
 ## Scope & Files
 
 - **In Scope:**
-  - `README.md` — Rewrite as a clear, submodule-first entry point: 60-second `.context-factory/` quickstart (noting custom paths also work), visual architecture/relationship map linking all 10 top-level directories (`.agents/`, `.evals/`, `.github/`, `.principles/`, `.rules/`, `.skills/`, `.templates/`, `docs/`, `schemas/`, `scripts/`), link to `docs/guide/HOME.md` & bite-sized guides, schemas table, and maintenance commands.
+  - `README.md` — Rewrite as a clear, submodule-first entry point: 60-second `.context-factory/` quickstart (noting custom paths also work), visual architecture/relationship map linking all 10 top-level directories (`agents/`, `evals/`, `.github/`, `principles/`, `rules/`, `skills/`, `templates/`, `docs/`, `schemas/`, `scripts/`), link to `docs/guide/HOME.md` & bite-sized guides, schemas table, and maintenance commands.
   - `docs/guide/HOME.md` — Streamlined guide hub orienting new users and linking the 4 focused guides below (preserving backwards compatibility for existing `HOME.md` links).
   - `docs/guide/submodule-setup.md` — Step-by-step Git submodule installation (`.context-factory/` default + custom mount path note), cloning with `--recurse-submodules`, `sync-skills.ts` (project vs global targets table), host `package.json` & `AGENTS.md`/`CLAUDE.md` integration, updating the submodule, and troubleshooting.
   - `docs/guide/workflow-guide.md` — Clear walkthrough of the 5 agents (`pm`, `architect`, `ui-ux`, `db`, `devops`), 10 skills, interactive pre-plan gates (`context → grill-with-docs → adr → plan`), and autonomous post-plan delivery (`execute → test → review → ship` with Conventional Commit PRs and dual-surface API docs).
@@ -32,8 +32,8 @@ tags: [task, phase, docs, guides, submodule]
   - `docs/guide/maintenance.md` — Guide for contributing to or maintaining the factory: `validate:strict`, `check:staleness`, `sync-skills`, index completeness rules (`ADR-0007`), CI/daily cron automation, and Conventional Commits.
   - `docs/guide/README.md` — Sync links to `HOME.md` and all 4 focused guides.
 - **Out of Scope:**
-  - Editing `.skills/` or `.evals/` (Phase `04`).
-- **Applicable Rules & Principles:** [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md)
+  - Editing `skills/` or `evals/` (Phase `04`).
+- **Applicable Rules & Principles:** [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md)
 
 ## Tasks
 

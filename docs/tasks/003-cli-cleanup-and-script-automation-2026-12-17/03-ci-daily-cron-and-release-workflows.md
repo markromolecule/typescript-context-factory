@@ -26,11 +26,11 @@ tags: [task, phase, ci, github-actions, cron]
 - **In Scope:**
   - `.github/workflows/ci.yml` — replace `build` job with `typecheck` (Node `[22, 24]`, no `pnpm build`); switch `validate-context` job to `pnpm validate:strict` and include `pnpm check:staleness` (or verify staleness on PRs too if appropriate — keep push/PR focused on `format:check`, `typecheck`, `validate:strict`); update `ci-gate` needs/labels.
   - `.github/workflows/daily-maintenance.yml` — new workflow triggered on daily `schedule` (`cron: "0 2 * * *"`) + `workflow_dispatch`, minimal `contents: read` permissions, concurrency guard, running `pnpm format:check`, `pnpm typecheck`, `pnpm validate:strict`, and `pnpm check:staleness` (fails workflow on drift/staleness to notify via GitHub Actions).
-  - `.github/workflows/release.yml` — drop `pnpm build` step, switch verification to `pnpm validate:strict`, and package `scripts`, `schemas`, `.principles`, `.rules`, `.agents`, `.skills`, `.templates`, `package.json`, and `README.md` (no `dist`).
+  - `.github/workflows/release.yml` — drop `pnpm build` step, switch verification to `pnpm validate:strict`, and package `scripts`, `schemas`, `principles`, `rules`, `agents`, `skills`, `templates`, `package.json`, and `README.md` (no `dist`).
 - **Out of Scope:**
   - Auto-opening GitHub Issues from cron failures (explicitly excluded in `CONTEXT.md` Non-Goals).
   - Modifying `.github/workflows/pr-checks.yml` or `.github/workflows/security.yml` unless broken by `app/` removal (inspect `security.yml` to confirm `codeql` with `build-mode: none` still works cleanly on `scripts/`).
-- **Applicable Rules & Principles:** [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md).
+- **Applicable Rules & Principles:** [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md).
 
 ## Tasks
 

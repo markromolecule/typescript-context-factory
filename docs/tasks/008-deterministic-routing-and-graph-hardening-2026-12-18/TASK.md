@@ -20,7 +20,7 @@ tags: [task, routing, validation, sync, gates, testing]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/deterministic-routing-and-graph-hardening-2026-12-18/CONTEXT.md)
 - **Accepted ADRs:** [`ADR-0008`](../../adr/ADR-0008-deterministic-context-routing-and-graph-contracts.md)
-- **Governing Rules & Principles:** [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md)
+- **Governing Rules & Principles:** [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`rules/global/git-commit.md`](../../../rules/global/git-commit.md)
 
 ## 2. Branch Allocation
 
