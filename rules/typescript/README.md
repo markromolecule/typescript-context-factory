@@ -6,27 +6,19 @@ tags: [rules, typescript, architecture, context-engineering]
 
 # TypeScript Engineering Rules (`rules/typescript/`)
 
-Domain-organized TypeScript rules validated against [`schemas/typescript-rule.schema.json`](../../schemas/typescript-rule.schema.json) and bidirectionally cross-referenced with [`principles/`](../../principles/README.md).
+Unified, domain-organized TypeScript rules validated against [`schemas/typescript-rule.schema.json`](../../schemas/typescript-rule.schema.json) and bidirectionally synced with [`principles/`](../../principles/README.md).
 
 ## Rule Domains
 
-| Domain                     | Directory                           | Focus                                                                                                                                            |
-| -------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| API & Backend              | [`api/`](./api/README.md)           | Operation-first modules, thin controllers/routes, service layer, DTO serialization, dual-surface OpenAPI + `docs/api/` docs, and backend testing |
-| Common TypeScript          | [`common/`](./common/README.md)     | Strict type safety, runtime validation, async discipline, typed errors, imports/boundaries, pragmatic design, and project structure              |
-| Database (Prisma + Kysely) | [`database/`](./database/README.md) | Hybrid Prisma ORM & Kysely query boundary, schema evolution, cursor/keyset pagination, ESR indexing, and data-layer testing                      |
-| Hooks & Client State       | [`hooks/`](./hooks/README.md)       | Composable custom hooks, TanStack Query (`query-hooks`, `mutation-hooks`), and minimal Zustand client stores                                     |
-| UI & Frontend Craft        | [`ui/`](./ui/README.md)             | Anti-slop frontend styling (`DESIGN.md`), component organization, accessible forms, overlays/dialogs, and async interaction feedback             |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`api`](api)
-- [`common`](common)
-- [`database`](database)
-- [`hooks`](hooks)
-- [`ui`](ui)
+| Entry                  | Summary                                                                                                                                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`api`](api)           | Engineering standards for backend TypeScript APIs: thin HTTP transport layers, explicit DTO boundaries, testable service orchestration, dual-surface endpoint documentation, and boundary testing.       |
+| [`common`](common)     | Cross-layer TypeScript fundamentals applied across backend services, frontend applications, shared packages, and automation scripts.                                                                     |
+| [`database`](database) | Hybrid **Prisma ORM + Kysely** persistence rules covering schema evolution, standard CRUD vs. complex SQL boundaries, cursor/keyset pagination, ESR composite indexing, and isolated data-layer testing. |
+| [`hooks`](hooks)       | Standards for React custom hooks, TanStack Query server-state caching and mutations, and minimal Zustand shared client stores.                                                                           |
+| [`ui`](ui)             | Frontend architecture, visual craft, testing, and interaction standards that pair with repo-root `DESIGN.md` to prevent generic AI UI slop and enforce accessible, responsive components.                |
 
 <!-- factory-index:end -->
 
@@ -34,6 +26,6 @@ Domain-organized TypeScript rules validated against [`schemas/typescript-rule.sc
 
 - **Parent Hub:** [`rules/README.md`](../README.md)
 - **Sibling Rules:** [`rules/global/`](../global/README.md)
-- **Governing Principles:** [`principles/`](../../principles/README.md) (bidirectional links verified by [`cross-references.ts`](../../scripts/lib/validators/cross-references.ts))
+- **Governing Principles:** [`principles/`](../../principles/README.md)
 - **Schema Contract:** [`schemas/typescript-rule.schema.json`](../../schemas/typescript-rule.schema.json)
 - **Consumed By Agents & Skills:** [`agents/`](../../agents/README.md), [`review`](../../skills/engineering/review/SKILL.md), [`refactor`](../../skills/engineering/refactor/SKILL.md), [`test`](../../skills/engineering/test/SKILL.md), [`ui-ux`](../../skills/engineering/ui-ux/SKILL.md)

@@ -31,14 +31,14 @@ alwaysApply: true
 
 ## Type assertions and casting discipline
 
-- Forbid type assertions (`as Type`) for bypassing type checking. Type assertions hide bugs and break compile-time safety guarantees.
+- Forbid type assertions (`as Type`) for bypassing type checking. Only permit a narrow assertion inside a dedicated boundary parser/constructor immediately after runtime validation (or in negative test fixtures).
 - Restrict `as const` to immutable value definitions, literal arrays, and configuration maps.
 - Avoid non-null assertions (`!`). Use explicit null-checking conditionals, fallback defaults (`??`), or invariant assertion functions that provide runtime failure diagnostics.
 - When narrowing types, write custom type predicates (`function isUser(val: unknown): val is User`) with runtime validation checks rather than arbitrary casts.
 
 ## Branded and nominal identifiers
 
-- Use branded/nominal types (e.g. `type UserId = string & { readonly __brand: unique symbol }`) for primary keys and distinct entity identifiers to prevent accidentally passing an `OrderId` to a function expecting a `UserId`.
+- Use branded/nominal types (e.g., `type UserId = string & { readonly __brand: unique symbol }`) at domain and service boundaries when mixing distinct entity IDs (`UserId` vs. `OrderId`) is a real risk; convert at DTO/repository edges rather than fighting ORM-generated row types.
 - Provide typed constructor/parsing helpers for branded types at application boundaries.
 
 ## Generics discipline

@@ -6,6 +6,8 @@ appliesTo:
   [
     "**/src/**/db/**/*.test.ts",
     "**/src/**/db/**/*.spec.ts",
+    "**/packages/db/**/*.test.ts",
+    "**/packages/db/**/*.spec.ts",
     "**/src/**/repositories/**/*.test.ts",
     "**/src/**/repositories/**/*.spec.ts",
     "**/src/modules/**/data/**/*.test.ts",

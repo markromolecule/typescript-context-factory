@@ -24,6 +24,7 @@ rules:
   - "rules/typescript/ui/dialogs-and-overlays.md"
   - "rules/typescript/ui/forms-and-validation.md"
   - "rules/typescript/ui/code-organization.md"
+  - "rules/typescript/ui/testing-ui.md"
 tags:
   [
     "ui-ux",
@@ -60,4 +61,4 @@ Before creating or redefining a project's `DESIGN.md` or visual direction:
 
 - **Read `DESIGN.md` first:** Never create, style, or edit a UI component without first reading repo-root `DESIGN.md` and [`rules/typescript/ui/frontend.md`](../../rules/typescript/ui/frontend.md).
 - **Zero ad-hoc token drift:** Consume semantic tokens exclusively; propose updates to `DESIGN.md` rather than inventing one-off colors, radii, shadows, or fonts.
-- **Prompts:** Use [`prompts/system-prompt.md`](./prompts/system-prompt.md) for core agent behavior and [`prompts/subagent-invocation.md`](./prompts/subagent-invocation.md) when delegating UI/UX tasks.
+- **Delegation:** Invoke lazily with `AGENT.md`, `skills/engineering/ui-ux/SKILL.md`, mood-board paths, and repo-root `DESIGN.md` when UI surfaces are in scope.

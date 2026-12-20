@@ -6,27 +6,20 @@ tags: [rules, typescript, ui, frontend, design-system]
 
 # UI & Frontend Rules (`rules/typescript/ui/`)
 
-Frontend architecture, visual craft, and interaction standards that pair with repo-root [`DESIGN.md`](../../../templates/DESIGN.md) to prevent generic AI UI slop and enforce accessible, responsive components.
+Frontend architecture, visual craft, testing, and interaction standards that pair with repo-root [`DESIGN.md`](../../../templates/DESIGN.md) to prevent generic AI UI slop and enforce accessible, responsive components.
 
 ## Rules
 
-| Rule                     | File                                                   | Summary                                                                                                  |
-| ------------------------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Code Organization        | [`code-organization.md`](./code-organization.md)       | Organize React/Next.js/Vite/Astro UI by ownership, dependency direction, and stable public boundaries    |
-| Dialogs & Overlays       | [`dialogs-and-overlays.md`](./dialogs-and-overlays.md) | Accessible dialogs, drawers, sheets, popovers, and confirmations without trapping users                  |
-| Forms & Validation       | [`forms-and-validation.md`](./forms-and-validation.md) | Accessible forms that prevent errors, preserve user input, and provide clear recovery                    |
-| Frontend Styling & Craft | [`frontend.md`](./frontend.md)                         | Typography, color tokens, spacing, layout, responsiveness, motion, and anti-slop `DESIGN.md` enforcement |
-| Interaction Feedback     | [`interaction-feedback.md`](./interaction-feedback.md) | Visible, local, recoverable loading, empty, success, error, optimistic, and retry states                 |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`code-organization.md`](code-organization.md)
-- [`dialogs-and-overlays.md`](dialogs-and-overlays.md)
-- [`forms-and-validation.md`](forms-and-validation.md)
-- [`frontend.md`](frontend.md)
-- [`interaction-feedback.md`](interaction-feedback.md)
+| Entry                                                | Summary                                                                                                                                                                      |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`code-organization.md`](code-organization.md)       | Organize frontend code by ownership, dependency direction, and stable public boundaries.                                                                                     |
+| [`dialogs-and-overlays.md`](dialogs-and-overlays.md) | Choose and implement dialogs, sheets, popovers, and confirmations without trapping users in unnecessary interruption.                                                        |
+| [`forms-and-validation.md`](forms-and-validation.md) | Design efficient, accessible forms that prevent mistakes, preserve user effort, and make recovery clear.                                                                     |
+| [`frontend.md`](frontend.md)                         | Enforce styling guidelines for typography, color, spacing, layout, responsiveness, and motion to eliminate generic LLM styling and ensure premium craftsmanship.             |
+| [`interaction-feedback.md`](interaction-feedback.md) | Make asynchronous UI state visible, local, recoverable, and proportionate to the user's action.                                                                              |
+| [`testing-ui.md`](testing-ui.md)                     | Verify frontend components and user journeys with behavior-first accessible queries, network-boundary mocks, and explicit loading, error, and keyboard-interaction coverage. |
 
 <!-- factory-index:end -->
 

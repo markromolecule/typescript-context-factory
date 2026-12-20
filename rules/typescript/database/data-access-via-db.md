@@ -5,6 +5,8 @@ scope: Repositories, query functions, transactions, persistence mapping, query o
 appliesTo:
   [
     "**/src/**/db/**/*.ts",
+    "**/packages/db/**/*.ts",
+    "**/db/**/*.ts",
     "**/src/**/repositories/**/*.ts",
     "**/*.repository.ts",
   ]

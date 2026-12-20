@@ -6,6 +6,8 @@ appliesTo:
   [
     "**/*.routes.ts",
     "**/*.controller.ts",
+    "**/src/**/routers/**/*.ts",
+    "**/src/**/routes/**/*.ts",
     "**/app/api/**/*.ts",
     "**/pages/api/**/*.ts",
   ]

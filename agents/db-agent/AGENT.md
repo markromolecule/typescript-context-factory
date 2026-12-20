@@ -42,4 +42,4 @@ tags: ["database", "prisma", "kysely", "migrations", "indexing", "pagination"]
 
 - Reject `selectAll()`, unbounded nested `include` trees, N+1 loops, raw ORM model leaks to HTTP responses, and unindexed dynamic sorts.
 - Escalate destructive migrations, data-model forks, or storage engine changes through [`adr`](../../skills/productivity/adr/SKILL.md) before implementation.
-- **Prompts:** Use [`prompts/system-prompt.md`](./prompts/system-prompt.md) for core agent behavior and [`prompts/subagent-invocation.md`](./prompts/subagent-invocation.md) when delegating database tasks.
+- **Delegation:** Invoke lazily with `AGENT.md` and touched schema/migration/repository file paths only when persistence boundaries are in scope.

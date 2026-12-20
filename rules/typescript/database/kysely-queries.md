@@ -5,6 +5,8 @@ scope: Complex SQL query builders, reporting/analytics queries, dynamic filter p
 appliesTo:
   [
     "**/src/**/db/**/*.ts",
+    "**/packages/db/**/*.ts",
+    "**/db/**/*.ts",
     "**/src/**/repositories/**/*.ts",
     "**/*.repository.ts",
     "**/*.query.ts",

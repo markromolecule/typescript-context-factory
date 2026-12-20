@@ -2,7 +2,13 @@
 name: schema-db
 description: Evolve Prisma schemas and migrations while generating accurate Prisma Client and Kysely runtime types.
 scope: schema.prisma, prisma.config.ts, migrations, generated DB types, and database package exports.
-appliesTo: ["**/prisma/**/*.prisma", "**/src/**/db/**/*.ts"]
+appliesTo:
+  [
+    "**/prisma/**/*.prisma",
+    "**/src/**/db/**/*.ts",
+    "**/packages/db/**/*.ts",
+    "**/db/**/*.ts",
+  ]
 layers: ["database", "data"]
 principles: ["principles/single-responsibility.md", "principles/open-closed.md"]
 alwaysApply: false

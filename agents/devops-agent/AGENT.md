@@ -18,6 +18,8 @@ rules:
   - "rules/global/git-commit.md"
   - "rules/typescript/common/runtime-validation.md"
   - "rules/typescript/common/error-handling.md"
+  - "rules/typescript/common/observability-and-logging.md"
+  - "rules/typescript/common/security-and-auth.md"
 tags:
   [
     "devops",
@@ -49,4 +51,4 @@ tags:
 
 - Never weaken CI checks, skip branch protections, commit `.env`/credentials, or deploy destructive DB changes without a documented rollback path.
 - Escalate new cloud providers, IAM/network boundary changes, or deployment topology forks through [`adr`](../../skills/productivity/adr/SKILL.md) before execution.
-- **Prompts:** Use [`prompts/system-prompt.md`](./prompts/system-prompt.md) for core agent behavior and [`prompts/subagent-invocation.md`](./prompts/subagent-invocation.md) when delegating DevOps tasks.
+- **Delegation:** Invoke lazily with `AGENT.md` and touched CI/deploy/env/observability paths only when platform or release boundaries are in scope.

@@ -10,23 +10,24 @@ created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
 appliesTo:
-  [
-    "rules/typescript/api/controllers-and-routes.md",
-    "rules/typescript/api/data-access-via-api.md",
-    "rules/typescript/api/module-architecture.md",
-    "rules/typescript/api/service-layer.md",
-    "rules/typescript/api/testing.md",
-    "rules/typescript/common/error-handling.md",
-    "rules/typescript/common/module-and-imports.md",
-    "rules/typescript/common/monorepo-turborepo.md",
-    "rules/typescript/database/data-access-via-db.md",
-    "rules/typescript/database/kysely-queries.md",
-    "rules/typescript/database/prisma-orm.md",
-    "rules/typescript/database/testing-data-access-layer.md",
-    "rules/typescript/hooks/mutation-hooks.md",
-    "rules/typescript/hooks/query-hooks.md",
-    "rules/typescript/ui/code-organization.md",
-  ]
+  - rules/typescript/api/controllers-and-routes.md
+  - rules/typescript/api/data-access-via-api.md
+  - rules/typescript/api/module-architecture.md
+  - rules/typescript/api/service-layer.md
+  - rules/typescript/api/testing.md
+  - rules/typescript/common/error-handling.md
+  - rules/typescript/common/module-and-imports.md
+  - rules/typescript/common/monorepo-turborepo.md
+  - rules/typescript/common/observability-and-logging.md
+  - rules/typescript/common/security-and-auth.md
+  - rules/typescript/database/data-access-via-db.md
+  - rules/typescript/database/kysely-queries.md
+  - rules/typescript/database/prisma-orm.md
+  - rules/typescript/database/testing-data-access-layer.md
+  - rules/typescript/hooks/mutation-hooks.md
+  - rules/typescript/hooks/query-hooks.md
+  - rules/typescript/ui/code-organization.md
+  - rules/typescript/ui/testing-ui.md
 supersedes: []
 sources:
   - "Robert C. Martin — The Dependency Inversion Principle, C++ Report (1996)"
@@ -82,18 +83,21 @@ graph TD
 
 ## Cross-References
 
-- [Backend Module Architecture](../rules/typescript/api/module-architecture.md)
 - [Controllers and Routes](../rules/typescript/api/controllers-and-routes.md)
-- [Service Layer](../rules/typescript/api/service-layer.md)
 - [Data Access via API](../rules/typescript/api/data-access-via-api.md)
+- [Backend Module Architecture](../rules/typescript/api/module-architecture.md)
+- [Service Layer](../rules/typescript/api/service-layer.md)
 - [Backend Testing](../rules/typescript/api/testing.md)
 - [Error Handling and Result Types](../rules/typescript/common/error-handling.md)
 - [Module Resolution and Import Discipline](../rules/typescript/common/module-and-imports.md)
-- [Turborepo Monorepo and Shared Packages](../rules/typescript/common/monorepo-turborepo.md)
+- [Turborepo Monorepo & Shared `@packages` Standard](../rules/typescript/common/monorepo-turborepo.md)
+- [Observability, Logging, and Runtime Lifecycle](../rules/typescript/common/observability-and-logging.md)
+- [Security and Authorization](../rules/typescript/common/security-and-auth.md)
 - [Data Access via Database](../rules/typescript/database/data-access-via-db.md)
-- [Kysely Queries](../rules/typescript/database/kysely-queries.md)
-- [Prisma ORM](../rules/typescript/database/prisma-orm.md)
+- [Kysely Complex Queries](../rules/typescript/database/kysely-queries.md)
+- [Prisma ORM Usage](../rules/typescript/database/prisma-orm.md)
 - [Testing Data Access](../rules/typescript/database/testing-data-access-layer.md)
-- [Query Hooks](../rules/typescript/hooks/query-hooks.md)
 - [Mutation Hooks](../rules/typescript/hooks/mutation-hooks.md)
+- [Query Hooks](../rules/typescript/hooks/query-hooks.md)
 - [Frontend Code Organization](../rules/typescript/ui/code-organization.md)
+- [Frontend and UI Testing](../rules/typescript/ui/testing-ui.md)

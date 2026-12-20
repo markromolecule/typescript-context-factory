@@ -10,32 +10,33 @@ created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
 appliesTo:
-  [
-    "rules/typescript/api/api-documentation.md",
-    "rules/typescript/api/controllers-and-routes.md",
-    "rules/typescript/api/data-access-via-api.md",
-    "rules/typescript/api/dto-and-serialization.md",
-    "rules/typescript/api/module-architecture.md",
-    "rules/typescript/api/service-layer.md",
-    "rules/typescript/api/testing.md",
-    "rules/typescript/common/async-discipline.md",
-    "rules/typescript/common/monorepo-turborepo.md",
-    "rules/typescript/common/project-structure.md",
-    "rules/typescript/common/runtime-validation.md",
-    "rules/typescript/database/data-access-via-db.md",
-    "rules/typescript/database/kysely-queries.md",
-    "rules/typescript/database/prisma-orm.md",
-    "rules/typescript/database/query-optimization-and-pagination.md",
-    "rules/typescript/database/schema-db.md",
-    "rules/typescript/hooks/custom-hooks.md",
-    "rules/typescript/hooks/mutation-hooks.md",
-    "rules/typescript/hooks/query-hooks.md",
-    "rules/typescript/hooks/zustand-store.md",
-    "rules/typescript/ui/code-organization.md",
-    "rules/typescript/ui/dialogs-and-overlays.md",
-    "rules/typescript/ui/forms-and-validation.md",
-    "rules/typescript/ui/interaction-feedback.md",
-  ]
+  - rules/typescript/api/api-documentation.md
+  - rules/typescript/api/controllers-and-routes.md
+  - rules/typescript/api/data-access-via-api.md
+  - rules/typescript/api/dto-and-serialization.md
+  - rules/typescript/api/module-architecture.md
+  - rules/typescript/api/service-layer.md
+  - rules/typescript/api/testing.md
+  - rules/typescript/common/async-discipline.md
+  - rules/typescript/common/monorepo-turborepo.md
+  - rules/typescript/common/observability-and-logging.md
+  - rules/typescript/common/project-structure.md
+  - rules/typescript/common/runtime-validation.md
+  - rules/typescript/common/security-and-auth.md
+  - rules/typescript/database/data-access-via-db.md
+  - rules/typescript/database/kysely-queries.md
+  - rules/typescript/database/prisma-orm.md
+  - rules/typescript/database/query-optimization-and-pagination.md
+  - rules/typescript/database/schema-db.md
+  - rules/typescript/hooks/custom-hooks.md
+  - rules/typescript/hooks/mutation-hooks.md
+  - rules/typescript/hooks/query-hooks.md
+  - rules/typescript/hooks/zustand-store.md
+  - rules/typescript/ui/code-organization.md
+  - rules/typescript/ui/dialogs-and-overlays.md
+  - rules/typescript/ui/forms-and-validation.md
+  - rules/typescript/ui/interaction-feedback.md
+  - rules/typescript/ui/testing-ui.md
 supersedes: []
 sources:
   - "Robert C. Martin — Clean Architecture (2017), Ch. 7: SRP"
@@ -78,26 +79,29 @@ In full-stack TypeScript systems, responsibility boundaries must be partitioned 
 ## Cross-References
 
 - [API Documentation](../rules/typescript/api/api-documentation.md)
-- [Backend Module Architecture](../rules/typescript/api/module-architecture.md)
 - [Controllers and Routes](../rules/typescript/api/controllers-and-routes.md)
-- [Service Layer](../rules/typescript/api/service-layer.md)
 - [Data Access via API](../rules/typescript/api/data-access-via-api.md)
 - [DTO and Serialization](../rules/typescript/api/dto-and-serialization.md)
+- [Backend Module Architecture](../rules/typescript/api/module-architecture.md)
+- [Service Layer](../rules/typescript/api/service-layer.md)
 - [Backend Testing](../rules/typescript/api/testing.md)
 - [Async and Concurrency Discipline](../rules/typescript/common/async-discipline.md)
-- [Turborepo Monorepo and Shared Packages](../rules/typescript/common/monorepo-turborepo.md)
+- [Turborepo Monorepo & Shared `@packages` Standard](../rules/typescript/common/monorepo-turborepo.md)
+- [Observability, Logging, and Runtime Lifecycle](../rules/typescript/common/observability-and-logging.md)
 - [React and Next.js Project Structure](../rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../rules/typescript/common/runtime-validation.md)
+- [Security and Authorization](../rules/typescript/common/security-and-auth.md)
 - [Data Access via Database](../rules/typescript/database/data-access-via-db.md)
-- [Kysely Queries](../rules/typescript/database/kysely-queries.md)
-- [Prisma ORM](../rules/typescript/database/prisma-orm.md)
+- [Kysely Complex Queries](../rules/typescript/database/kysely-queries.md)
+- [Prisma ORM Usage](../rules/typescript/database/prisma-orm.md)
 - [Query Optimization and Pagination](../rules/typescript/database/query-optimization-and-pagination.md)
 - [Prisma and Kysely Schema](../rules/typescript/database/schema-db.md)
 - [Custom Hooks](../rules/typescript/hooks/custom-hooks.md)
-- [Query Hooks](../rules/typescript/hooks/query-hooks.md)
 - [Mutation Hooks](../rules/typescript/hooks/mutation-hooks.md)
+- [Query Hooks](../rules/typescript/hooks/query-hooks.md)
 - [Zustand Stores](../rules/typescript/hooks/zustand-store.md)
 - [Frontend Code Organization](../rules/typescript/ui/code-organization.md)
 - [Dialogs and Overlays](../rules/typescript/ui/dialogs-and-overlays.md)
 - [Forms and Validation](../rules/typescript/ui/forms-and-validation.md)
 - [Interaction Feedback](../rules/typescript/ui/interaction-feedback.md)
+- [Frontend and UI Testing](../rules/typescript/ui/testing-ui.md)

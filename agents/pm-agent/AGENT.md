@@ -35,4 +35,4 @@ tags: ["product", "discovery", "context", "requirements", "adr"]
 - **Hard stop-and-wait gates (`⏸`):** Never self-answer grill questions, auto-accept proposed ADRs, or advance to `status: ready` / `plan` without explicit user confirmation.
 - Keep context artifacts within token budgets (`CONTEXT-MAP.md` ≤ 60 lines, `CONTEXT.md` ≤ 120 lines) by linking ADRs and source paths rather than duplicating prose.
 - Consult specialist agents (`ui-ux-agent`, `db-agent`, `devops-agent`) lazily only when a feature touches their domain.
-- **Prompts:** Use [`prompts/system-prompt.md`](./prompts/system-prompt.md) for core agent behavior and [`prompts/subagent-invocation.md`](./prompts/subagent-invocation.md) when delegating context discovery tasks.
+- **Delegation:** Invoke directly with `AGENT.md`, `skills/productivity/context/SKILL.md`, and pointer paths (`CONTEXT-MAP.md`, `CONTEXT.md`, inspected `path:line` targets).

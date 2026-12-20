@@ -5,6 +5,8 @@ scope: Prisma repositories, Prisma Client queries, interactive transactions, rel
 appliesTo:
   [
     "**/src/**/db/**/*.ts",
+    "**/packages/db/**/*.ts",
+    "**/db/**/*.ts",
     "**/src/**/repositories/**/*.ts",
     "**/*.repository.ts",
     "**/prisma/**/*.ts",
@@ -37,7 +39,7 @@ alwaysApply: false
 
 - Keep multi-write domain invariants inside a single Prisma `$transaction` and pass the transaction client (`tx`) to every participating repository function.
 - Never mix Prisma and Kysely across separate connections inside the same atomic transaction; keep each atomic unit on one engine (see `data-access-via-db.md`).
-- Translate known `Prisma.PrismaClientKnownRequestError` codes (e.g., `P2002` unique conflict, `P2025` record not found) into typed domain errors; let unexpected errors propagate.
+- Translate known `Prisma.PrismaClientKnownRequestError` codes (e.g., `P2002` unique conflict, `P2025` record not found) into the host's chosen domain failure representation (`Result` or typed domain error per [`error-handling.md`](../common/error-handling.md)); let unexpected errors propagate.
 - Never return raw Prisma models directly from HTTP controllers; map through explicit DTO mappers (`dto-and-serialization.md`).
 
 ## Governing Principles

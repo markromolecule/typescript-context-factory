@@ -1,6 +1,6 @@
 ---
 name: monorepo-turborepo
-description: Standardize Turborepo monorepo shared packages (packages/*) consumed by apps/* with strict one-way dependency graphs, public package exports, and cache-safe pipelines.
+description: "Standardize Turborepo monorepo shared packages (`packages/*`) consumed by `apps/*` with strict one-way dependency graphs, public package exports, and cache-safe pipelines."
 scope: Turborepo workspace layouts, shared internal packages under packages/*, app package manifests, and turbo.json build/test pipelines.
 appliesTo:
   [

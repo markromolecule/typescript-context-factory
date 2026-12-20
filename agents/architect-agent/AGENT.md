@@ -28,8 +28,10 @@ rules:
   - "rules/typescript/common/async-discipline.md"
   - "rules/typescript/common/module-and-imports.md"
   - "rules/typescript/common/monorepo-turborepo.md"
+  - "rules/typescript/common/observability-and-logging.md"
   - "rules/typescript/common/pragmatic-design.md"
   - "rules/typescript/common/project-structure.md"
+  - "rules/typescript/common/security-and-auth.md"
   - "rules/typescript/common/type-safety.md"
 tags: ["architecture", "adr", "grill", "plan", "typescript", "principles"]
 ---
@@ -55,4 +57,4 @@ tags: ["architecture", "adr", "grill", "plan", "typescript", "principles"]
 - Consult `db-agent`, `ui-ux-agent`, or `devops-agent` only when a decision touches their domain (lazy-loading to avoid context bloat).
 - Keep ADRs compact (≤ 80 lines), `TASK.md` ≤ 70 lines, and prune raw Q&A transcripts from `CONTEXT.md`.
 - Challenge speculative complexity using [`principles/kiss.md`](../../principles/kiss.md) and [`rules/typescript/common/pragmatic-design.md`](../../rules/typescript/common/pragmatic-design.md).
-- **Prompts:** Use [`prompts/system-prompt.md`](./prompts/system-prompt.md) for core agent behavior and [`prompts/subagent-invocation.md`](./prompts/subagent-invocation.md) when delegating architecture tasks.
+- **Delegation:** Invoke directly with `AGENT.md`, the target skill, and pointer paths only (`CONTEXT.md`, `TASK.md`, diff/phase files)—never duplicate rule prose.

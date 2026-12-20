@@ -6,8 +6,10 @@ appliesTo:
   [
     "**/src/**/hooks/**/*.ts",
     "**/src/**/hooks/**/*.tsx",
-    "**/use*.ts",
-    "**/use*.tsx",
+    "**/use-*.ts",
+    "**/use-*.tsx",
+    "**/use[A-Z]*.ts",
+    "**/use[A-Z]*.tsx",
   ]
 layers: ["hooks", "state"]
 principles:

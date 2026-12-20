@@ -10,12 +10,11 @@ created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
 appliesTo:
-  [
-    "rules/typescript/api/testing.md",
-    "rules/typescript/common/error-handling.md",
-    "rules/typescript/common/type-safety.md",
-    "rules/typescript/database/testing-data-access-layer.md",
-  ]
+  - rules/typescript/api/testing.md
+  - rules/typescript/common/error-handling.md
+  - rules/typescript/common/type-safety.md
+  - rules/typescript/database/testing-data-access-layer.md
+  - rules/typescript/ui/testing-ui.md
 supersedes: []
 sources:
   - "Barbara Liskov & Jeannette Wing — A Behavioral Notion of Subtyping, ACM TOPLAS (1994)"
@@ -60,4 +59,4 @@ When implementing an interface or extending a base class:
 - [Error Handling and Result Types](../rules/typescript/common/error-handling.md)
 - [Type Safety](../rules/typescript/common/type-safety.md)
 - [Testing Data Access](../rules/typescript/database/testing-data-access-layer.md)
-- [Interface Segregation Principle](./interface-segregation.md)
+- [Frontend and UI Testing](../rules/typescript/ui/testing-ui.md)
