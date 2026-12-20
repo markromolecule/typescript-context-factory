@@ -49,4 +49,4 @@ tags: [task, refactor, automation]
 - [x] Task branch created and verified (`feat/012-visible-content-layout-and-automation`)
 - [x] User approved phase breakdown before `execute` starts (`2026-12-20`: “continue”)
 - [x] All phases verified with passing commands (`pnpm typecheck`, `pnpm format:check`, tests)
-- [ ] Ready to open PR from `feat/012-visible-content-layout-and-automation` into `main`
+- [x] Ready to open PR from `feat/012-visible-content-layout-and-automation` into `main`
