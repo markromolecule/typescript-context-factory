@@ -10,21 +10,14 @@ Standards for React custom hooks, TanStack Query server-state caching and mutati
 
 ## Rules
 
-| Rule           | File                                       | Summary                                                                                                      |
-| -------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Custom Hooks   | [`custom-hooks.md`](./custom-hooks.md)     | Composable hooks with stable referential identities, clean effect lifecycles, and separated UI/state logic   |
-| Query Hooks    | [`query-hooks.md`](./query-hooks.md)       | Centralized query keys, typed inputs, deliberate cache policies, prefetching, and UI-independent data access |
-| Mutation Hooks | [`mutation-hooks.md`](./mutation-hooks.md) | Typed TanStack Query mutations with safe optimistic updates, deterministic rollback, and narrow invalidation |
-| Zustand Store  | [`zustand-store.md`](./zustand-store.md)   | Minimal shared client state with selector-based subscriptions and deterministic reset behavior               |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`custom-hooks.md`](custom-hooks.md)
-- [`mutation-hooks.md`](mutation-hooks.md)
-- [`query-hooks.md`](query-hooks.md)
-- [`zustand-store.md`](zustand-store.md)
+| Entry                                    | Summary                                                                                                                                                   |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`custom-hooks.md`](custom-hooks.md)     | Build focused, composable custom React hooks with stable referential identities, clear lifecycle discipline, and strict separation of UI and state logic. |
+| [`mutation-hooks.md`](mutation-hooks.md) | Implement TanStack Query mutations with typed variables, safe optimistic cache updates, deterministic error rollback, and narrow invalidation.            |
+| [`query-hooks.md`](query-hooks.md)       | Build stable TanStack Query hooks with centralized keys, typed inputs, deliberate caching, and UI-independent data access.                                |
+| [`zustand-store.md`](zustand-store.md)   | Use Zustand for minimal shared client state with selector-based subscriptions and deterministic reset behavior.                                           |
 
 <!-- factory-index:end -->
 

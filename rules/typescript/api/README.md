@@ -10,27 +10,17 @@ Engineering standards for backend TypeScript APIs: thin HTTP transport layers, e
 
 ## Rules
 
-| Rule                 | File                                                       | Summary                                                                                                                              |
-| -------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| API Documentation    | [`api-documentation.md`](./api-documentation.md)           | Document every HTTP/RPC endpoint in OpenAPI 3.1 (Scalar/Swagger) derived from validation schemas + synchronized `docs/api/` Markdown |
-| Controllers & Routes | [`controllers-and-routes.md`](./controllers-and-routes.md) | Keep HTTP transport thin, validated, framework-idiomatic, and isolated from business/data logic                                      |
-| Data Access via API  | [`data-access-via-api.md`](./data-access-via-api.md)       | Typed, observable, testable adapters for external or internal HTTP services                                                          |
-| DTO & Serialization  | [`dto-and-serialization.md`](./dto-and-serialization.md)   | Keep validated requests, domain values, persistence inputs, and public responses explicitly separate                                 |
-| Module Architecture  | [`module-architecture.md`](./module-architecture.md)       | Operation-first backend modules with explicit `routes → controllers → services → data` boundaries                                    |
-| Service Layer        | [`service-layer.md`](./service-layer.md)                   | Multi-step business workflows and invariants in testable services with injected dependencies                                         |
-| Backend Testing      | [`testing.md`](./testing.md)                               | Focused boundary tests across controllers, services, serializers, and public contracts                                               |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`api-documentation.md`](api-documentation.md)
-- [`controllers-and-routes.md`](controllers-and-routes.md)
-- [`data-access-via-api.md`](data-access-via-api.md)
-- [`dto-and-serialization.md`](dto-and-serialization.md)
-- [`module-architecture.md`](module-architecture.md)
-- [`service-layer.md`](service-layer.md)
-- [`testing.md`](testing.md)
+| Entry                                                    | Summary                                                                                                                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`api-documentation.md`](api-documentation.md)           | Document every HTTP/RPC endpoint in interactive OpenAPI 3.1 specs (Scalar or Swagger) derived from validation schemas and keep domain-grouped docs/api/ Markdown synchronized. |
+| [`controllers-and-routes.md`](controllers-and-routes.md) | Keep HTTP transport code thin, validated, framework-idiomatic, and separate from business/data logic.                                                                          |
+| [`data-access-via-api.md`](data-access-via-api.md)       | Implement typed, observable, and testable access to external or internal HTTP APIs.                                                                                            |
+| [`dto-and-serialization.md`](dto-and-serialization.md)   | Keep each backend operation's validated request, domain values, persistence inputs, and public response explicitly separate.                                                   |
+| [`module-architecture.md`](module-architecture.md)       | Organize backend capabilities as operation-first modules with explicit transport, policy, and persistence boundaries.                                                          |
+| [`service-layer.md`](service-layer.md)                   | Place multi-step business workflows and invariants in testable services with explicit dependencies.                                                                            |
+| [`testing.md`](testing.md)                               | Assign focused tests to backend operation boundaries while retaining database and network adapter testing ownership.                                                           |
 
 <!-- factory-index:end -->
 

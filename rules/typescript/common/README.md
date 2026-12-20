@@ -10,29 +10,20 @@ Cross-layer TypeScript fundamentals applied across backend services, frontend ap
 
 ## Rules
 
-| Rule                           | File                                               | Summary                                                                                                        |
-| ------------------------------ | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Async & Concurrency Discipline | [`async-discipline.md`](./async-discipline.md)     | Prevent floating promises, avoid async waterfalls, propagate `AbortSignal`, and bound concurrency              |
-| Error Handling                 | [`error-handling.md`](./error-handling.md)         | Typed error representations, Result patterns for predictable domain failures, and safe `catch` narrowing       |
-| Module & Imports               | [`module-and-imports.md`](./module-and-imports.md) | Explicit module boundaries, `import type` discipline, clean path aliases, and zero circular dependencies       |
-| Monorepo & Turborepo           | [`monorepo-turborepo.md`](./monorepo-turborepo.md) | Turborepo `packages/*` shared code tiers, strict DAG & runtime isolation, `"exports"`, and `turbo.json` cache  |
-| Pragmatic Design               | [`pragmatic-design.md`](./pragmatic-design.md)     | YAGNI, KISS, composition over inheritance, and Law of Demeter with explicit DTO boundary exceptions            |
-| Project Structure              | [`project-structure.md`](./project-structure.md)   | Feature-slice organization and rendering boundaries for React, Next.js, Vite, and Astro apps                   |
-| Runtime Validation             | [`runtime-validation.md`](./runtime-validation.md) | Validate all I/O boundaries at runtime, infer TypeScript types from schemas, and handle parse failures cleanly |
-| Type Safety                    | [`type-safety.md`](./type-safety.md)               | Strict narrowing, exhaustiveness checks, branded IDs, and banning `any` or unsafe assertions                   |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`async-discipline.md`](async-discipline.md)
-- [`error-handling.md`](error-handling.md)
-- [`module-and-imports.md`](module-and-imports.md)
-- [`monorepo-turborepo.md`](monorepo-turborepo.md)
-- [`pragmatic-design.md`](pragmatic-design.md)
-- [`project-structure.md`](project-structure.md)
-- [`runtime-validation.md`](runtime-validation.md)
-- [`type-safety.md`](type-safety.md)
+| Entry                                                          | Summary                                                                                                                                                                                |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`async-discipline.md`](async-discipline.md)                   | Prevent floating promises, eliminate async waterfalls, enforce AbortSignal propagation, protect connection pools, and ensure deterministic concurrency control.                        |
+| [`error-handling.md`](error-handling.md)                       | Standardize typed error representations, Result patterns for predictable domain failures, and safe catch-block handling.                                                               |
+| [`module-and-imports.md`](module-and-imports.md)               | Standardize module boundary imports, enforce verbatim type imports, maintain path aliases, and prevent circular dependencies.                                                          |
+| [`monorepo-turborepo.md`](monorepo-turborepo.md)               | Standardize Turborepo monorepo shared packages (`packages/*`) consumed by `apps/*` with strict one-way dependency graphs, public package exports, and cache-safe pipelines.            |
+| [`observability-and-logging.md`](observability-and-logging.md) | Standardize structured JSON logging with correlation IDs, PII/secret redaction, liveness/readiness health endpoints, and graceful shutdown in TypeScript services.                     |
+| [`pragmatic-design.md`](pragmatic-design.md)                   | Enforce pragmatic TypeScript design: YAGNI, KISS, composition over inheritance, and unified Law of Demeter / tell-don't-ask with explicit DTO and boundary exceptions.                 |
+| [`project-structure.md`](project-structure.md)                 | Structure React, Next.js, Vite, and Astro applications using feature slices, standardized subfolder conventions, and strict rendering boundaries.                                      |
+| [`runtime-validation.md`](runtime-validation.md)               | Mandate runtime validation at all I/O boundaries, infer TypeScript types directly from schemas, and handle parsing errors safely.                                                      |
+| [`security-and-auth.md`](security-and-auth.md)                 | Enforce server-side authentication, tenant-scoped authorization, safe output/injection hygiene, webhook signature verification, and secret/PII redaction across TypeScript boundaries. |
+| [`type-safety.md`](type-safety.md)                             | Enforce strict type safety, exhaustiveness checking, branded identifiers, and disciplined narrowing while banning any and unsafe assertions.                                           |
 
 <!-- factory-index:end -->
 

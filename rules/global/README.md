@@ -10,19 +10,13 @@ Language-agnostic behavioral and delivery rules that govern decision-making, nam
 
 ## Rules
 
-| Rule                     | File                                               | Scope                                                                                                       |
-| ------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 1-3-1 Decision Framework | [`1-3-1-rule.md`](./1-3-1-rule.md)                 | Compare 1 problem, 3 viable options, and 1 recommendation for material architecture choices                 |
-| Git Commits & PR Titles  | [`git-commit.md`](./git-commit.md)                 | Enforce Conventional Commits for every commit subject and Pull Request title, plus safe branch/push hygiene |
-| Naming Conventions       | [`naming-conventions.md`](./naming-conventions.md) | Predictable domain-intent naming for files, symbols, routes, database objects, and tests                    |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`1-3-1-rule.md`](1-3-1-rule.md)
-- [`git-commit.md`](git-commit.md)
-- [`naming-conventions.md`](naming-conventions.md)
+| Entry                                            | Summary                                                                                                                                                                     |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`1-3-1-rule.md`](1-3-1-rule.md)                 | Compare one problem statement, three viable approaches, and one recommendation for material technical decisions.                                                            |
+| [`git-commit.md`](git-commit.md)                 | Create focused, reviewable Conventional Commits and Conventional Commit Pull Request titles while shipping repository changes safely without modifying unrelated user work. |
+| [`naming-conventions.md`](naming-conventions.md) | Apply predictable TypeScript, file, route, database, and test names while respecting framework conventions.                                                                 |
 
 <!-- factory-index:end -->
 

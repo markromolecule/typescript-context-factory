@@ -10,23 +10,23 @@ created: 2026-10-10
 lastVerified: 2026-10-10
 reviewAfter: 2027-04-10
 appliesTo:
-  [
-    "rules/typescript/api/module-architecture.md",
-    "rules/typescript/api/service-layer.md",
-    "rules/typescript/common/async-discipline.md",
-    "rules/typescript/common/monorepo-turborepo.md",
-    "rules/typescript/common/pragmatic-design.md",
-    "rules/typescript/common/project-structure.md",
-    "rules/typescript/common/runtime-validation.md",
-    "rules/typescript/common/type-safety.md",
-    "rules/typescript/database/prisma-orm.md",
-    "rules/typescript/database/query-optimization-and-pagination.md",
-    "rules/typescript/hooks/zustand-store.md",
-    "rules/typescript/ui/dialogs-and-overlays.md",
-    "rules/typescript/ui/forms-and-validation.md",
-    "rules/typescript/ui/frontend.md",
-    "rules/typescript/ui/interaction-feedback.md",
-  ]
+  - rules/typescript/api/module-architecture.md
+  - rules/typescript/api/service-layer.md
+  - rules/typescript/common/async-discipline.md
+  - rules/typescript/common/monorepo-turborepo.md
+  - rules/typescript/common/observability-and-logging.md
+  - rules/typescript/common/pragmatic-design.md
+  - rules/typescript/common/project-structure.md
+  - rules/typescript/common/runtime-validation.md
+  - rules/typescript/common/security-and-auth.md
+  - rules/typescript/common/type-safety.md
+  - rules/typescript/database/prisma-orm.md
+  - rules/typescript/database/query-optimization-and-pagination.md
+  - rules/typescript/hooks/zustand-store.md
+  - rules/typescript/ui/dialogs-and-overlays.md
+  - rules/typescript/ui/forms-and-validation.md
+  - rules/typescript/ui/frontend.md
+  - rules/typescript/ui/interaction-feedback.md
 supersedes: []
 sources:
   - "Clarence 'Kelly' Johnson — Lockheed Skunk Works design principle (1960)"
@@ -60,11 +60,13 @@ interface ValidationRule<T> {
 class ValidationPipeline<T> {
   private rules: ValidationRule<T>[] = [];
   addRule(rule: ValidationRule<T>): this {
-    thisrules.push(rule);
+    this.rules.push(rule);
     return this;
   }
   execute(target: T): string[] {
-    return thisrules.filter((r) => !r.evaluate(target)).map((r) => r.errorCode);
+    return this.rules
+      .filter((r) => !r.evaluate(target))
+      .map((r) => r.errorCode);
   }
 }
 
@@ -114,12 +116,14 @@ export function validateSignupInput(input: unknown): SignupInput {
 - [Backend Module Architecture](../rules/typescript/api/module-architecture.md)
 - [Service Layer](../rules/typescript/api/service-layer.md)
 - [Async and Concurrency Discipline](../rules/typescript/common/async-discipline.md)
-- [Turborepo Monorepo and Shared Packages](../rules/typescript/common/monorepo-turborepo.md)
+- [Turborepo Monorepo & Shared `@packages` Standard](../rules/typescript/common/monorepo-turborepo.md)
+- [Observability, Logging, and Runtime Lifecycle](../rules/typescript/common/observability-and-logging.md)
 - [Pragmatic Design Principles](../rules/typescript/common/pragmatic-design.md)
 - [React and Next.js Project Structure](../rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../rules/typescript/common/runtime-validation.md)
+- [Security and Authorization](../rules/typescript/common/security-and-auth.md)
 - [Type Safety](../rules/typescript/common/type-safety.md)
-- [Prisma ORM](../rules/typescript/database/prisma-orm.md)
+- [Prisma ORM Usage](../rules/typescript/database/prisma-orm.md)
 - [Query Optimization and Pagination](../rules/typescript/database/query-optimization-and-pagination.md)
 - [Zustand Stores](../rules/typescript/hooks/zustand-store.md)
 - [Dialogs and Overlays](../rules/typescript/ui/dialogs-and-overlays.md)

@@ -306,3 +306,93 @@ test("resolveContextForFiles lazy-loads monorepo-turborepo.md on Turborepo files
     `Expected single-app files NOT to load ${monorepoRule}`,
   );
 });
+
+test("precision routing prevents user.ts/backend false positives, catches packages/db, and scopes principles", async () => {
+  const factoryRoot = resolveFactoryRoot();
+
+  // Backend user.ts must NOT match React custom-hooks or frontend project-structure.
+  const backendUser = await resolveContextForFiles({
+    factoryRoot,
+    files: ["apps/api/src/server/routers/user.ts"],
+  });
+  assert.ok(
+    !backendUser.rules.includes("rules/typescript/hooks/custom-hooks.md"),
+  );
+  assert.ok(
+    !backendUser.rules.includes("rules/typescript/common/project-structure.md"),
+  );
+  assert.ok(
+    backendUser.rules.includes(
+      "rules/typescript/api/controllers-and-routes.md",
+    ),
+  );
+  assert.ok(
+    backendUser.rules.includes("rules/typescript/common/security-and-auth.md"),
+  );
+  assert.ok(
+    backendUser.rules.includes(
+      "rules/typescript/common/observability-and-logging.md",
+    ),
+  );
+  assert.ok(
+    backendUser.principles.length < 8,
+    `Expected scoped principles (< 8), got ${backendUser.principles.length}`,
+  );
+
+  // Genuine hook filenames outside hooks/ (camelCase and kebab-case) must still match custom-hooks.md.
+  for (const hookFile of [
+    "src/features/auth/useAuth.ts",
+    "src/utils/use-debounce.ts",
+  ]) {
+    const hookMatch = await resolveContextForFiles({
+      factoryRoot,
+      files: [hookFile],
+      includeAlways: false,
+    });
+    assert.ok(
+      hookMatch.rules.includes("rules/typescript/hooks/custom-hooks.md"),
+      `Expected custom-hooks.md to match "${hookFile}"`,
+    );
+  }
+
+  // Monorepo packages/db/src/client.ts must match database rules and trigger db-agent.
+  const dbPkg = await resolveContextForFiles({
+    factoryRoot,
+    files: ["packages/db/src/client.ts"],
+  });
+  assert.ok(dbPkg.rules.includes("rules/typescript/database/prisma-orm.md"));
+  assert.ok(
+    dbPkg.rules.includes("rules/typescript/database/kysely-queries.md"),
+  );
+  assert.ok(
+    dbPkg.rules.includes("rules/typescript/database/data-access-via-db.md"),
+  );
+  assert.ok(
+    !dbPkg.rules.includes("rules/typescript/common/project-structure.md"),
+  );
+  assert.deepEqual(dbPkg.specialists, ["agents/db-agent/AGENT.md"]);
+
+  // UI component tests must match testing-ui.md.
+  const uiTest = await resolveContextForFiles({
+    factoryRoot,
+    files: ["apps/web/src/components/Button.test.tsx"],
+    includeAlways: false,
+  });
+  assert.ok(uiTest.rules.includes("rules/typescript/ui/testing-ui.md"));
+
+  // Generic TS utility should return minimal baseline principles unless allPrinciples is requested.
+  const genericUtil = await resolveContextForFiles({
+    factoryRoot,
+    files: ["lib/format-currency.ts"],
+  });
+  assert.deepEqual(genericUtil.principles, [
+    "principles/kiss.md",
+    "principles/single-responsibility.md",
+  ]);
+  const fullPrinciples = await resolveContextForFiles({
+    factoryRoot,
+    files: ["lib/format-currency.ts"],
+    allPrinciples: true,
+  });
+  assert.equal(fullPrinciples.principles.length, 8);
+});

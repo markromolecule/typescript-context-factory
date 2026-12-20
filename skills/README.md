@@ -8,50 +8,31 @@ tags: [skills, context-engineering]
 
 Canonical, token-efficient agent skills (each `SKILL.md` ≤ 120 lines) exported as flat skill folders with rewritten portable links into AI clients via [`scripts/sync-skills.ts`](../scripts/sync-skills.ts).
 
-## Categories
-
-- [**Productivity Workflow (`productivity/`)**](./productivity/README.md) — End-to-end delivery orchestration (`context → adr → plan → execute → ship`).
-- [**Engineering & Craft (`engineering/`)**](./engineering/README.md) — Technical interrogation, testing, holistic review, refactoring, and UI/UX craft (`grill-with-docs`, `test`, `review`, `refactor`, `ui-ux`).
-
-## Productivity Workflow
-
-- [`context`](./productivity/context/SKILL.md) — Ground feature requests into `CONTEXT-MAP.md` & `CONTEXT.md` and orchestrate pre-plan discovery.
-- [`adr`](./productivity/adr/SKILL.md) — Record user-approved 1-3-1 Architecture Decision Records under `docs/adr/`.
-- [`plan`](./productivity/plan/SKILL.md) — Create an isolated task branch and phased `TASK.md` + `01-*.md` plan awaiting user approval.
-- [`execute`](./productivity/execute/SKILL.md) — Autonomously run approved phases `01 → N` with targeted checks, 3-attempt circuit-breakers, and automatic `test → review → ship` handoff.
-- [`ship`](./productivity/ship/SKILL.md) — Document new endpoints/features host-first (`templates/FEATURE-DOC.md` fallback), update affected READMEs, run final verification, audit Conventional Commits, push to `origin/<task_branch>`, and open/update a Conventional Commit PR.
-
-## Engineering & Craft
-
-- [`grill-with-docs`](./engineering/grill-with-docs/SKILL.md) — Stop-and-wait design interrogation to resolve ambiguities and sharpen `CONTEXT.md`.
-- [`test`](./engineering/test/SKILL.md) — Targeted affected-module and failure-seeking end-to-end testing (never weaken failing assertions).
-- [`review`](./engineering/review/SKILL.md) — Holistic diff audit for bugs, `rules/typescript/`, `principles/`, modularity, docs, and `DESIGN.md` with auto-fixes.
-- [`refactor`](./engineering/refactor/SKILL.md) — Contract-preserving TypeScript modularization guided by `rules/typescript/` & `principles/`.
-- [`ui-ux`](./engineering/ui-ux/SKILL.md) — Mood-board pre-requisite audit, repo-root `DESIGN.md` creation, and four-pillar anti-slop UI reviews.
+## Categories & Skills
 
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`engineering`](engineering)
-- [`engineering/grill-with-docs/SKILL.md`](engineering/grill-with-docs/SKILL.md)
-- [`engineering/refactor/SKILL.md`](engineering/refactor/SKILL.md)
-- [`engineering/review/SKILL.md`](engineering/review/SKILL.md)
-- [`engineering/test/SKILL.md`](engineering/test/SKILL.md)
-- [`engineering/ui-ux/SKILL.md`](engineering/ui-ux/SKILL.md)
-- [`productivity`](productivity)
-- [`productivity/adr/SKILL.md`](productivity/adr/SKILL.md)
-- [`productivity/context/SKILL.md`](productivity/context/SKILL.md)
-- [`productivity/execute/SKILL.md`](productivity/execute/SKILL.md)
-- [`productivity/plan/SKILL.md`](productivity/plan/SKILL.md)
-- [`productivity/ship/SKILL.md`](productivity/ship/SKILL.md)
+| Entry                                                                          | Summary                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`engineering`](engineering)                                                   | Technical quality, interrogation, testing, code review, modularization, and UI/UX craft skills invoked either automatically inside the feature delivery pipeline or standalone via `/` and `$`.                                                                 |
+| [`engineering/grill-with-docs/SKILL.md`](engineering/grill-with-docs/SKILL.md) | Relentlessly interview the user on a feature's CONTEXT.md with mandatory stop-and-wait Q&A turns to resolve ambiguities, sharpen boundaries, create minimal supporting docs (glossary), and trigger adr for architectural forks (/grill-with-docs, [GRILL]).    |
+| [`engineering/refactor/SKILL.md`](engineering/refactor/SKILL.md)               | Refactor and modularize complex TypeScript code into clean, maintainable, single-responsibility modules guided by rules/typescript/ and principles/ while preserving public contracts and behavior (/refactor, [REFACTOR]).                                     |
+| [`engineering/review/SKILL.md`](engineering/review/SKILL.md)                   | Perform a holistic diff review for bugs, TypeScript rules, architectural principles, modularity, scalability, and UI DESIGN.md compliance, auto-fixing violations and re-verifying before shipping (/review, [REVIEW]).                                         |
+| [`engineering/test/SKILL.md`](engineering/test/SKILL.md)                       | Design and run targeted affected-module and adversarial end-to-end tests that hunt for bugs and unconsidered edge cases without cluttering the codebase or weakening failing assertions (/test, [TEST]).                                                        |
+| [`engineering/ui-ux/SKILL.md`](engineering/ui-ux/SKILL.md)                     | Audit user mood boards as a pre-requisite, create or maintain repo-root DESIGN.md from templates/DESIGN.md, and enforce anti-slop web/mobile UI craftsmanship across emil-design-eng, apple-design, better-ui, and ui-ux-pro-max (/ui-ux, [UI-UX]).             |
+| [`productivity`](productivity)                                                 | End-to-end feature orchestration skills driving interactive pre-plan discovery (`context → grill-with-docs → adr → plan`) and autonomous post-plan delivery (`execute → test → review → ship`).                                                                 |
+| [`productivity/adr/SKILL.md`](productivity/adr/SKILL.md)                       | Analyze and record a durable architecture decision under docs/adr/ using the 1-3-1 rule, repository evidence, explicit tradeoffs, and user approval before syncing a 1-line link back into CONTEXT.md and CONTEXT-MAP.md (/adr, [ADR]).                         |
+| [`productivity/context/SKILL.md`](productivity/context/SKILL.md)               | Turn an ambiguous feature or change request into lean, verified documentation (CONTEXT-MAP.md, CONTEXT.md, and linked ADRs) by enforcing mandatory grill-with-docs interrogation and user-approved adr decisions before plan handoff (/context, [CONTEXT]).     |
+| [`productivity/execute/SKILL.md`](productivity/execute/SKILL.md)               | Autonomously execute an approved phased TASK.md continuously from Phase 01 through Phase N on the isolated task_branch with per-phase targeted verification, 3-attempt circuit-breakers, and automatic handoff to test, review, and ship (/execute, [EXECUTE]). |
+| [`productivity/plan/SKILL.md`](productivity/plan/SKILL.md)                     | Turn a ready, grilled CONTEXT.md handoff into an isolated Git task branch and a structured, phased implementation plan under docs/tasks/ using TASK.md and PHASE.md templates without writing production code (/plan, [PLAN]).                                  |
+| [`productivity/ship/SKILL.md`](productivity/ship/SKILL.md)                     | Generate or update host-first API and feature documentation, run final verification checks, audit Conventional Commit subjects, push cleanly to origin/<task_branch>, and open/update a Conventional Commit PR (/ship, [SHIP]).                                 |
 
 <!-- factory-index:end -->
 
 ## Connected To
 
 - **Root Index:** [Repository Overview](../README.md)
-- **Owning Agents:** [`agents/`](../agents/README.md) (bidirectional `AGENT.md` ↔ `SKILL.md` links enforced by [`cross-references.ts`](../scripts/lib/validators/cross-references.ts))
+- **Owning Agents:** [`agents/`](../agents/README.md) (bidirectional `AGENT.md` ↔ `SKILL.md` links)
 - **Templates & Rules:** [`templates/`](../templates/README.md), [`rules/`](../rules/README.md), and [`principles/`](../principles/README.md)
 - **Validation & Sync:** [`schemas/skill.schema.json`](../schemas/skill.schema.json), [`skill-integrity.ts`](../scripts/lib/validators/skill-integrity.ts), and [`scripts/sync-skills.ts`](../scripts/sync-skills.ts)
 - **Evaluation Suites:** [`evals/`](../evals/README.md)

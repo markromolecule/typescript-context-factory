@@ -1,7 +1,7 @@
 ---
 feature: ts-rule-routing-and-awareness
 date: 2026-12-19
-status: ready # draft | grilling | ready
+status: shipped
 grill_status: completed # pending | completed | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]

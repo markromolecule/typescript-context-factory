@@ -10,23 +10,15 @@ Technical quality, interrogation, testing, code review, modularization, and UI/U
 
 ## Skills
 
-| Skill             | File                                                     | Primary Owner                                              | Purpose                                                                                                                     |
-| ----------------- | -------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `grill-with-docs` | [`grill-with-docs/SKILL.md`](./grill-with-docs/SKILL.md) | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Mandatory stop-and-wait design interrogation to resolve ambiguities and sharpen `CONTEXT.md`                                |
-| `test`            | [`test/SKILL.md`](./test/SKILL.md)                       | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Targeted affected-module and adversarial failure-seeking E2E testing (never weaken failing assertions)                      |
-| `review`          | [`review/SKILL.md`](./review/SKILL.md)                   | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Holistic branch diff review for bugs, `rules/typescript/`, `principles/`, modularity, docs, and `DESIGN.md` with auto-fixes |
-| `refactor`        | [`refactor/SKILL.md`](./refactor/SKILL.md)               | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Contract-preserving TypeScript modularization guided by `rules/typescript/` & `principles/`                                 |
-| `ui-ux`           | [`ui-ux/SKILL.md`](./ui-ux/SKILL.md)                     | [`ui-ux-agent`](../../agents/ui-ux-agent/AGENT.md)         | Mood-board pre-requisite audit, repo-root `DESIGN.md` creation, and four-pillar anti-slop UI reviews                        |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`grill-with-docs/SKILL.md`](grill-with-docs/SKILL.md)
-- [`refactor/SKILL.md`](refactor/SKILL.md)
-- [`review/SKILL.md`](review/SKILL.md)
-- [`test/SKILL.md`](test/SKILL.md)
-- [`ui-ux/SKILL.md`](ui-ux/SKILL.md)
+| Entry                                                  | Summary                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`grill-with-docs/SKILL.md`](grill-with-docs/SKILL.md) | Relentlessly interview the user on a feature's CONTEXT.md with mandatory stop-and-wait Q&A turns to resolve ambiguities, sharpen boundaries, create minimal supporting docs (glossary), and trigger adr for architectural forks (/grill-with-docs, [GRILL]). |
+| [`refactor/SKILL.md`](refactor/SKILL.md)               | Refactor and modularize complex TypeScript code into clean, maintainable, single-responsibility modules guided by rules/typescript/ and principles/ while preserving public contracts and behavior (/refactor, [REFACTOR]).                                  |
+| [`review/SKILL.md`](review/SKILL.md)                   | Perform a holistic diff review for bugs, TypeScript rules, architectural principles, modularity, scalability, and UI DESIGN.md compliance, auto-fixing violations and re-verifying before shipping (/review, [REVIEW]).                                      |
+| [`test/SKILL.md`](test/SKILL.md)                       | Design and run targeted affected-module and adversarial end-to-end tests that hunt for bugs and unconsidered edge cases without cluttering the codebase or weakening failing assertions (/test, [TEST]).                                                     |
+| [`ui-ux/SKILL.md`](ui-ux/SKILL.md)                     | Audit user mood boards as a pre-requisite, create or maintain repo-root DESIGN.md from templates/DESIGN.md, and enforce anti-slop web/mobile UI craftsmanship across emil-design-eng, apple-design, better-ui, and ui-ux-pro-max (/ui-ux, [UI-UX]).          |
 
 <!-- factory-index:end -->
 

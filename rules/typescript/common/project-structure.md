@@ -3,8 +3,17 @@ name: next-react-project-structure
 description: Structure React, Next.js, Vite, and Astro applications using feature slices, standardized subfolder conventions, and strict rendering boundaries.
 scope: Frontend application directories, feature modules, hooks organization, routes, and framework configuration.
 appliesTo:
-  ["**/src/**/*.ts", "**/src/**/*.tsx", "**/app/**/*.ts", "**/app/**/*.tsx"]
-layers: ["ui", "common"]
+  [
+    "**/*.tsx",
+    "**/app/**/*.ts",
+    "**/app/**/*.tsx",
+    "**/src/**/components/**/*",
+    "**/src/**/hooks/**/*",
+    "**/src/**/stores/**/*",
+    "**/src/**/pages/**/*",
+    "**/src/**/routes/**/*",
+  ]
+layers: ["ui", "hooks", "frontend"]
 principles:
   [
     "principles/single-responsibility.md",

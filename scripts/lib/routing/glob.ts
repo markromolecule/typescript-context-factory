@@ -50,6 +50,20 @@ export function globToRegExp(pattern: string): RegExp {
       continue;
     }
 
+    if (ch === "[") {
+      const closeIndex = normalized.indexOf("]", i + 1);
+      if (closeIndex !== -1) {
+        const inner = normalized.slice(i + 1, closeIndex);
+        if (inner.length > 0 && !inner.includes("/")) {
+          const negated = inner.startsWith("!") || inner.startsWith("^");
+          const body = negated ? inner.slice(1) : inner;
+          regex += `[${negated ? "^" : ""}${body.replace(/\\/g, "\\\\")}]`;
+          i = closeIndex + 1;
+          continue;
+        }
+      }
+    }
+
     if (ch === "{") {
       const closeIndex = normalized.indexOf("}", i + 1);
       if (closeIndex !== -1) {

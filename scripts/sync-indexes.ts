@@ -1,51 +1,39 @@
-import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-
-import { collectIndexTargets } from "./lib/loaders/index-targets.ts";
+#!/usr/bin/env node
+import { syncPrincipleRuleGraph } from "./lib/sync/graph-sync.ts";
+import { syncRepositoryIndexes } from "./lib/sync/index-sync.ts";
 import {
   GENERATED_INDEX_END,
   GENERATED_INDEX_START,
-  replaceGeneratedIndexBlock,
 } from "./lib/utils/marked-index.ts";
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
 
-const rootDir = resolveFactoryRoot();
-const dryRun = process.argv.includes("--dry-run");
-
-function renderGeneratedLinks(
-  indexPath: string,
-  targets: readonly string[],
-): string {
-  const indexDir = path.posix.dirname(indexPath);
-  const links = targets.map((target) => {
-    const href = path.posix.relative(indexDir, target) || ".";
-    const label = href;
-    return `- [\`${label}\`](${href})`;
-  });
-  return ["### Generated coverage links", "", ...links].join("\n");
-}
-
 async function main(): Promise<void> {
-  const indexes = await collectIndexTargets(rootDir);
-  let changed = 0;
-  for (const [indexPath, targets] of indexes) {
-    const absolutePath = path.resolve(rootDir, indexPath);
-    const original = await readFile(absolutePath, "utf8");
-    const updated = replaceGeneratedIndexBlock(
-      original,
-      renderGeneratedLinks(indexPath, targets),
-    );
-    if (updated === original) continue;
-    changed += 1;
-    if (!dryRun) await writeFile(absolutePath, updated, "utf8");
+  const args = new Set(process.argv.slice(2));
+  const dryRun = args.has("--dry-run");
+  const indexesOnly = args.has("--indexes-only");
+  const graphOnly = args.has("--graph-only");
+  const rootDir = resolveFactoryRoot();
+  const verb = dryRun ? "Would update" : "Updated";
+
+  if (!indexesOnly) {
+    const graphResult = await syncPrincipleRuleGraph(rootDir, dryRun);
+    for (const filePath of graphResult.updatedPaths) {
+      process.stdout.write(`${verb} ${filePath}\n`);
+    }
     process.stdout.write(
-      `${dryRun ? "Would update" : "Updated"} ${indexPath}\n`,
+      `${verb} ${graphResult.updatedPaths.length} principle graph file(s).\n`,
     );
   }
-  process.stdout.write(
-    `${dryRun ? "Would update" : "Updated"} ${changed} index(es).\n` +
-      `Markers: ${GENERATED_INDEX_START} … ${GENERATED_INDEX_END}\n`,
-  );
+
+  if (!graphOnly) {
+    const indexResult = await syncRepositoryIndexes(rootDir, dryRun);
+    for (const filePath of indexResult.updatedPaths) {
+      process.stdout.write(`${verb} ${filePath}\n`);
+    }
+    process.stdout.write(
+      `${verb} ${indexResult.updatedPaths.length} index(es) (${GENERATED_INDEX_START} … ${GENERATED_INDEX_END}).\n`,
+    );
+  }
 }
 
 main().catch((error: unknown) => {

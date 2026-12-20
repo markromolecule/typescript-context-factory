@@ -10,20 +10,18 @@ created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
 appliesTo:
-  [
-    "rules/typescript/api/api-documentation.md",
-    "rules/typescript/api/data-access-via-api.md",
-    "rules/typescript/api/dto-and-serialization.md",
-    "rules/typescript/common/module-and-imports.md",
-    "rules/typescript/database/data-access-via-db.md",
-    "rules/typescript/database/kysely-queries.md",
-    "rules/typescript/database/prisma-orm.md",
-    "rules/typescript/database/query-optimization-and-pagination.md",
-    "rules/typescript/hooks/custom-hooks.md",
-    "rules/typescript/hooks/query-hooks.md",
-    "rules/typescript/hooks/zustand-store.md",
-    "rules/typescript/ui/code-organization.md",
-  ]
+  - rules/typescript/api/api-documentation.md
+  - rules/typescript/api/data-access-via-api.md
+  - rules/typescript/api/dto-and-serialization.md
+  - rules/typescript/common/module-and-imports.md
+  - rules/typescript/database/data-access-via-db.md
+  - rules/typescript/database/kysely-queries.md
+  - rules/typescript/database/prisma-orm.md
+  - rules/typescript/database/query-optimization-and-pagination.md
+  - rules/typescript/hooks/custom-hooks.md
+  - rules/typescript/hooks/query-hooks.md
+  - rules/typescript/hooks/zustand-store.md
+  - rules/typescript/ui/code-organization.md
 supersedes: []
 sources:
   - "Robert C. Martin — The Interface Segregation Principle, C++ Report (1996)"
@@ -72,8 +70,8 @@ Instead of passing an entire 30-field `UserRecord` object into an avatar compone
 - [DTO and Serialization](../rules/typescript/api/dto-and-serialization.md)
 - [Module Resolution and Import Discipline](../rules/typescript/common/module-and-imports.md)
 - [Data Access via Database](../rules/typescript/database/data-access-via-db.md)
-- [Kysely Queries](../rules/typescript/database/kysely-queries.md)
-- [Prisma ORM](../rules/typescript/database/prisma-orm.md)
+- [Kysely Complex Queries](../rules/typescript/database/kysely-queries.md)
+- [Prisma ORM Usage](../rules/typescript/database/prisma-orm.md)
 - [Query Optimization and Pagination](../rules/typescript/database/query-optimization-and-pagination.md)
 - [Custom Hooks](../rules/typescript/hooks/custom-hooks.md)
 - [Query Hooks](../rules/typescript/hooks/query-hooks.md)

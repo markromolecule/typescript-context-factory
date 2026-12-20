@@ -15,11 +15,11 @@ alwaysApply: true
 
 # Error Handling and Result Types
 
-## Result patterns for expected domain failures
+## Result patterns vs. typed domain errors
 
-- Prefer explicit Result types (`Result<T, E>` or `{ success: true, data: T } | { success: false, error: E }`) over throwing exceptions for expected business failures (e.g. `UserNotFound`, `InsufficientFunds`, `InvalidCredentials`).
-- Reserve exceptions (`throw new Error(...)`) for truly exceptional, unrecoverable system faults (e.g. network partition, disk failure, unexpected database disconnect).
-- Define custom domain error classes extending standard `Error` with `name` and structured metadata properties when throwing exceptions is required.
+- Prefer explicit Result types (`Result<T, E>` or `{ success: true, data: T } | { success: false, error: E }`) for expected business failures (e.g., `UserNotFound`, `InsufficientFunds`, `InvalidCredentials`).
+- Match an established host repository's domain-error convention consistently—do **not** mix `Result` returns and thrown custom domain errors inconsistently inside the same module.
+- Reserve exceptions (`throw new Error(...)`) for truly exceptional, unrecoverable system faults (e.g., network partition, disk failure, unexpected database disconnect), or when an established host standardizes on typed domain `Error` subclasses mapped centrally at HTTP boundaries.
 
 ## Safe catch blocks and error narrowing
 

@@ -1,7 +1,7 @@
 ---
 feature: <feature-slug>
 date: YYYY-MM-DD
-status: draft # draft | grilling | ready
+status: draft # draft | grilling | ready | shipped | archived
 grill_status: pending # pending | completed | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]

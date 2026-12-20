@@ -5,6 +5,8 @@ scope: Repositories, query builders, pagination DTOs, multi-table joins, search 
 appliesTo:
   [
     "**/src/**/db/**/*.ts",
+    "**/packages/db/**/*.ts",
+    "**/db/**/*.ts",
     "**/src/**/repositories/**/*.ts",
     "**/*.repository.ts",
   ]

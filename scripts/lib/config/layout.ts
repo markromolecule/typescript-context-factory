@@ -29,6 +29,7 @@ export const FACTORY_LAYOUT = {
   },
   releaseEntries: [
     ".githooks",
+    "docs/guide",
     "scripts",
     "schemas",
     "principles",

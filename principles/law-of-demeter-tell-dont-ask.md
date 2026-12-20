@@ -10,18 +10,16 @@ created: 2026-10-10
 lastVerified: 2026-10-10
 reviewAfter: 2027-04-10
 appliesTo:
-  [
-    "rules/typescript/api/dto-and-serialization.md",
-    "rules/typescript/api/module-architecture.md",
-    "rules/typescript/api/service-layer.md",
-    "rules/typescript/common/module-and-imports.md",
-    "rules/typescript/common/monorepo-turborepo.md",
-    "rules/typescript/common/pragmatic-design.md",
-    "rules/typescript/common/project-structure.md",
-    "rules/typescript/common/runtime-validation.md",
-    "rules/typescript/database/data-access-via-db.md",
-    "rules/typescript/database/kysely-queries.md",
-  ]
+  - rules/typescript/api/dto-and-serialization.md
+  - rules/typescript/api/module-architecture.md
+  - rules/typescript/api/service-layer.md
+  - rules/typescript/common/module-and-imports.md
+  - rules/typescript/common/monorepo-turborepo.md
+  - rules/typescript/common/pragmatic-design.md
+  - rules/typescript/common/project-structure.md
+  - rules/typescript/common/runtime-validation.md
+  - rules/typescript/database/data-access-via-db.md
+  - rules/typescript/database/kysely-queries.md
 supersedes: []
 sources:
   - "Karl Lieberherr & Ian Holland — Assuring Good Style for Object-Oriented Programs, IEEE Software (1989)"
@@ -128,13 +126,13 @@ export function mapUserDtoToResponse(dto: CreateUserDto): { email: string } {
 
 ## Cross-References
 
+- [DTO and Serialization](../rules/typescript/api/dto-and-serialization.md)
 - [Backend Module Architecture](../rules/typescript/api/module-architecture.md)
 - [Service Layer](../rules/typescript/api/service-layer.md)
-- [DTO and Serialization](../rules/typescript/api/dto-and-serialization.md)
-- [Pragmatic Design Principles](../rules/typescript/common/pragmatic-design.md)
 - [Module Resolution and Import Discipline](../rules/typescript/common/module-and-imports.md)
-- [Turborepo Monorepo and Shared Packages](../rules/typescript/common/monorepo-turborepo.md)
+- [Turborepo Monorepo & Shared `@packages` Standard](../rules/typescript/common/monorepo-turborepo.md)
+- [Pragmatic Design Principles](../rules/typescript/common/pragmatic-design.md)
 - [React and Next.js Project Structure](../rules/typescript/common/project-structure.md)
 - [Runtime Validation and Boundaries](../rules/typescript/common/runtime-validation.md)
 - [Data Access via Database](../rules/typescript/database/data-access-via-db.md)
-- [Kysely Queries](../rules/typescript/database/kysely-queries.md)
+- [Kysely Complex Queries](../rules/typescript/database/kysely-queries.md)

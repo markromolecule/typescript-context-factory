@@ -1,7 +1,7 @@
 ---
 feature: cli-cleanup-and-script-automation
 date: 2026-12-17
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]

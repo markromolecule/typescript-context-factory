@@ -10,21 +10,16 @@ Evaluation suites, fixtures, and rubrics verifying that rules, principles, skill
 
 ## Suites
 
-| Suite                 | File                                                               | Scope                                                                                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `context-to-plan`     | [`context-to-plan/eval.json`](./context-to-plan/eval.json)         | Verifies pre-plan workflow gates (`context → grill-with-docs → adr → plan`), mandatory stop-and-wait pauses, `grill_status` checks, and anti-bloat budgets                                            |
-| `autonomous-delivery` | [`autonomous-delivery/eval.json`](./autonomous-delivery/eval.json) | Verifies post-plan autonomous delivery (`execute → test → review → ship`), failure-seeking E2E testing, dual-surface API/README docs, 3-attempt circuit-breakers, and Conventional Commit PR shipping |
-
-> Generated run artifacts under `evals/results/` are excluded from Git, Prettier, and dynamic index discovery.
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`autonomous-delivery/eval.json`](autonomous-delivery/eval.json)
-- [`context-to-plan/eval.json`](context-to-plan/eval.json)
+| Entry                                                            | Summary                                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`autonomous-delivery/eval.json`](autonomous-delivery/eval.json) | Verifies that approving TASK.md drives continuous Phase 01 -> N execution, targeted adversarial E2E testing without weakened assertions, rule/principle review with auto-fixes, host-first endpoint documentation, and safe task_branch-only shipping with a 3-attempt circuit-breaker. |
+| [`context-to-plan/eval.json`](context-to-plan/eval.json)         | Verifies that AI agents follow the context -> grill-with-docs -> adr -> plan pipeline with mandatory stop-and-wait user gates, grill_status tracking, user-approved ADRs, isolated task branches, and anti-bloat budgets.                                                               |
 
 <!-- factory-index:end -->
+
+> Generated run artifacts under `evals/results/` are excluded from Git, Prettier, and dynamic index discovery.
 
 ## Connected To
 

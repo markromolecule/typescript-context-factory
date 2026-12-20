@@ -10,12 +10,10 @@ created: 2026-10-10
 lastVerified: 2026-10-10
 reviewAfter: 2027-04-10
 appliesTo:
-  [
-    "rules/typescript/common/error-handling.md",
-    "rules/typescript/common/pragmatic-design.md",
-    "rules/typescript/hooks/custom-hooks.md",
-    "rules/typescript/ui/code-organization.md",
-  ]
+  - rules/typescript/common/error-handling.md
+  - rules/typescript/common/pragmatic-design.md
+  - rules/typescript/hooks/custom-hooks.md
+  - rules/typescript/ui/code-organization.md
 supersedes: []
 sources:
   - "Gamma, Helm, Johnson, Vlissides — Design Patterns: Elements of Reusable Object-Oriented Software (1994), Ch. 1"
@@ -118,8 +116,7 @@ export async function updateUserEmail(
 
 ## Cross-References
 
-- [Pragmatic Design Principles](../rules/typescript/common/pragmatic-design.md)
 - [Error Handling and Result Types](../rules/typescript/common/error-handling.md)
+- [Pragmatic Design Principles](../rules/typescript/common/pragmatic-design.md)
 - [Custom Hooks](../rules/typescript/hooks/custom-hooks.md)
 - [Frontend Code Organization](../rules/typescript/ui/code-organization.md)
-- [Open/Closed Principle](./open-closed.md)

@@ -2,7 +2,7 @@
 
 Once your skills are synced from the `.context-factory/` submodule, invoke them in your AI coding client using `/` or `$`. The workflow splits cleanly into an **interactive pre-plan discovery phase** (with explicit `⏸` user checkpoints) and an **autonomous post-plan delivery pipeline**.
 
-> **Navigation:** [Guides Hub (`HOME.md`)](./HOME.md) · [Submodule Setup](./submodule-setup.md) · [Architecture & Relationships](./architecture-and-relationships.md) · [Maintenance](./maintenance.md)
+> **Navigation:** [Guides Hub (`README.md`)](./README.md) · [Submodule Setup](./submodule-setup.md) · [Architecture & Relationships](./architecture-and-relationships.md) · [Maintenance](./maintenance.md)
 
 ---
 

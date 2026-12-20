@@ -1,7 +1,7 @@
 ---
 feature: visible-content-layout-and-automation
 date: 2026-12-20
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]

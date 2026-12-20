@@ -59,7 +59,7 @@ test("scaffoldArtifact creates every supported artifact with its companions", as
       kind: "agent",
       slug: "new-agent",
     });
-    assert.equal(agent.createdPaths.length, 3);
+    assert.deepEqual(agent.createdPaths, ["agents/new-agent/AGENT.md"]);
     const principle = await scaffoldArtifact({
       rootDir,
       kind: "principle",

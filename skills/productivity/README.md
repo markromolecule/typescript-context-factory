@@ -10,23 +10,15 @@ End-to-end feature orchestration skills driving interactive pre-plan discovery (
 
 ## Skills
 
-| Skill     | File                                     | Primary Owner                                              | Purpose                                                                                                                                             |
-| --------- | ---------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `context` | [`context/SKILL.md`](./context/SKILL.md) | [`pm-agent`](../../agents/pm-agent/AGENT.md)               | Ground requests into `CONTEXT-MAP.md` & `CONTEXT.md` and orchestrate pre-plan discovery gates                                                       |
-| `adr`     | [`adr/SKILL.md`](./adr/SKILL.md)         | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Record user-approved 1-3-1 Architecture Decision Records under `docs/adr/`                                                                          |
-| `plan`    | [`plan/SKILL.md`](./plan/SKILL.md)       | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Create an isolated Git task branch and phased `TASK.md` + `01-*.md` plan awaiting user approval                                                     |
-| `execute` | [`execute/SKILL.md`](./execute/SKILL.md) | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Autonomously execute approved phases `01 → N` with targeted checks, 3-attempt circuit-breakers, and auto-chaining                                   |
-| `ship`    | [`ship/SKILL.md`](./ship/SKILL.md)       | [`architect-agent`](../../agents/architect-agent/AGENT.md) | Update host/API/index docs, verify quality gates, audit Conventional Commits, push `origin/<task_branch>`, and open/update a Conventional Commit PR |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`adr/SKILL.md`](adr/SKILL.md)
-- [`context/SKILL.md`](context/SKILL.md)
-- [`execute/SKILL.md`](execute/SKILL.md)
-- [`plan/SKILL.md`](plan/SKILL.md)
-- [`ship/SKILL.md`](ship/SKILL.md)
+| Entry                                  | Summary                                                                                                                                                                                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`adr/SKILL.md`](adr/SKILL.md)         | Analyze and record a durable architecture decision under docs/adr/ using the 1-3-1 rule, repository evidence, explicit tradeoffs, and user approval before syncing a 1-line link back into CONTEXT.md and CONTEXT-MAP.md (/adr, [ADR]).                         |
+| [`context/SKILL.md`](context/SKILL.md) | Turn an ambiguous feature or change request into lean, verified documentation (CONTEXT-MAP.md, CONTEXT.md, and linked ADRs) by enforcing mandatory grill-with-docs interrogation and user-approved adr decisions before plan handoff (/context, [CONTEXT]).     |
+| [`execute/SKILL.md`](execute/SKILL.md) | Autonomously execute an approved phased TASK.md continuously from Phase 01 through Phase N on the isolated task_branch with per-phase targeted verification, 3-attempt circuit-breakers, and automatic handoff to test, review, and ship (/execute, [EXECUTE]). |
+| [`plan/SKILL.md`](plan/SKILL.md)       | Turn a ready, grilled CONTEXT.md handoff into an isolated Git task branch and a structured, phased implementation plan under docs/tasks/ using TASK.md and PHASE.md templates without writing production code (/plan, [PLAN]).                                  |
+| [`ship/SKILL.md`](ship/SKILL.md)       | Generate or update host-first API and feature documentation, run final verification checks, audit Conventional Commit subjects, push cleanly to origin/<task_branch>, and open/update a Conventional Commit PR (/ship, [SHIP]).                                 |
 
 <!-- factory-index:end -->
 

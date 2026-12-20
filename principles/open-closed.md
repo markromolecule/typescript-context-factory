@@ -10,14 +10,12 @@ created: 2026-08-23
 lastVerified: 2026-10-17
 reviewAfter: 2027-04-17
 appliesTo:
-  [
-    "rules/typescript/api/controllers-and-routes.md",
-    "rules/typescript/common/pragmatic-design.md",
-    "rules/typescript/common/type-safety.md",
-    "rules/typescript/database/schema-db.md",
-    "rules/typescript/ui/dialogs-and-overlays.md",
-    "rules/typescript/ui/frontend.md",
-  ]
+  - rules/typescript/api/controllers-and-routes.md
+  - rules/typescript/common/pragmatic-design.md
+  - rules/typescript/common/type-safety.md
+  - rules/typescript/database/schema-db.md
+  - rules/typescript/ui/dialogs-and-overlays.md
+  - rules/typescript/ui/frontend.md
 supersedes: []
 sources:
   - "Bertrand Meyer — Object-Oriented Software Construction (1988)"
@@ -63,4 +61,3 @@ Rather than heavy classical OOP inheritance hierarchies, modern TypeScript and R
 - [Prisma and Kysely Schema](../rules/typescript/database/schema-db.md)
 - [Dialogs and Overlays](../rules/typescript/ui/dialogs-and-overlays.md)
 - [Frontend Styling and Craftsmanship](../rules/typescript/ui/frontend.md)
-- [Composition over Inheritance](./composition-over-inheritance.md)
