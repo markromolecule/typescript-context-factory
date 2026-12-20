@@ -10,21 +10,14 @@ Guides, architecture decisions, feature discovery briefs, and phased execution p
 
 ## Documentation Hubs
 
-| Section                | Directory                         | Purpose                                                                                                                               |
-| ---------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Developer Guides       | [`guide/`](./guide/README.md)     | Start here: Git submodule setup ([`HOME.md`](./guide/HOME.md)), AI skill syncing, feature workflow, architecture map, and maintenance |
-| Architecture Decisions | [`adr/`](./adr/README.md)         | Accepted 1-3-1 Architecture Decision Records (`ADR-0001` … `ADR-0007`)                                                                |
-| Feature Contexts       | [`context/`](./context/README.md) | Feature discovery briefs indexed via the single-source [`CONTEXT-MAP.md`](./context/CONTEXT-MAP.md)                                   |
-| Phased Task Plans      | [`tasks/`](./tasks/README.md)     | Sequential `TASK.md` + `0k-*.md` execution plans created by `plan`                                                                    |
-
 <!-- factory-index:start -->
 
-### Generated coverage links
-
-- [`adr`](adr)
-- [`context`](context)
-- [`guide`](guide)
-- [`tasks`](tasks)
+| Entry                | Summary                                                                                                                                                                                                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`adr`](adr)         | Compact, user-approved 1-3-1 records capturing material, hard-to-reverse architectural choices for the TypeScript Context Factory. Every ADR follows `templates/ADR.md` (≤ 80 lines) and is created via `adr`.                |
+| [`context`](context) | Token-efficient feature discovery briefs (`CONTEXT.md`, ≤ 120 lines) produced by `context` and `grill-with-docs` before planning begins.                                                                                      |
+| [`guide`](guide)     | Step-by-step onboarding and operational guides for mounting `typescript-context-factory` as a top-level Git submodule in your TypeScript repository, syncing skills to your AI tools, and running the full delivery workflow. |
+| [`tasks`](tasks)     | Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) scaffolded by `plan` from `ready` context briefs and executed autonomously via `execute`.                                                         |
 
 <!-- factory-index:end -->
 

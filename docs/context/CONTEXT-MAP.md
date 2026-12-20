@@ -6,24 +6,12 @@ updated: 2026-12-20
 
 # Context Map
 
-> **Token Budget:** Pointer index only (target ≤ 60 lines). Link to documents with 1-line summaries; never copy specs, ADRs, or source code here.
+> **Token Budget:** Pointer index only (target ≤ 60 lines). Completed/archived contexts live in [`ARCHIVE.md`](./ARCHIVE.md).
 
 ## Active Feature Contexts
 
-| Feature                                        | Status  | Context Brief                                                                                                                                | Task Plan                                                                                 | Task Branch                                             | Owner Agent |
-| ---------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----------- |
-| `ui-ux-agent-design-system`                    | `ready` | [`ui-ux-agent-design-system-2026-12-17/CONTEXT.md`](./ui-ux-agent-design-system-2026-12-17/CONTEXT.md)                                       | [`TASK.md`](../tasks/001-ui-ux-agent-design-system-2026-12-17/TASK.md)                    | `feat/001-ui-ux-agent-design-system`                    | `pm-agent`  |
-| `grill-context-agent-alignment`                | `ready` | [`grill-context-agent-alignment-2026-12-17/CONTEXT.md`](./grill-context-agent-alignment-2026-12-17/CONTEXT.md)                               | [`TASK.md`](../tasks/002-grill-context-agent-alignment-2026-12-17/TASK.md)                | `feat/002-grill-context-agent-alignment`                | `pm-agent`  |
-| `cli-cleanup-and-script-automation`            | `ready` | [`cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md`](./cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md)                       | [`TASK.md`](../tasks/003-cli-cleanup-and-script-automation-2026-12-17/TASK.md)            | `refactor/003-cli-cleanup-and-script-automation`        | `pm-agent`  |
-| `autonomous-delivery-pipeline`                 | `ready` | [`autonomous-delivery-pipeline-2026-12-17/CONTEXT.md`](./autonomous-delivery-pipeline-2026-12-17/CONTEXT.md)                                 | [`TASK.md`](../tasks/004-autonomous-delivery-pipeline-2026-12-18/TASK.md)                 | `feat/004-autonomous-delivery-pipeline`                 | `pm-agent`  |
-| `db-devops-agents-and-api-docs`                | `ready` | [`db-devops-agents-and-api-docs-2026-12-18/CONTEXT.md`](./db-devops-agents-and-api-docs-2026-12-18/CONTEXT.md)                               | [`TASK.md`](../tasks/005-db-devops-agents-and-api-docs-2026-12-18/TASK.md)                | `feat/005-db-devops-agents-and-api-docs`                | `pm-agent`  |
-| `ship-conventional-commits-and-pr-title`       | `ready` | [`ship-conventional-commits-and-pr-title-2026-12-18/CONTEXT.md`](./ship-conventional-commits-and-pr-title-2026-12-18/CONTEXT.md)             | [`TASK.md`](../tasks/006-ship-conventional-pr-title-2026-12-18/TASK.md)                   | `fix/006-ship-conventional-pr-title`                    | `pm-agent`  |
-| `readme-cross-links-and-submodule-guides`      | `ready` | [`readme-cross-links-and-submodule-guides-2026-12-18/CONTEXT.md`](./readme-cross-links-and-submodule-guides-2026-12-18/CONTEXT.md)           | [`TASK.md`](../tasks/007-readme-cross-links-and-submodule-guides-2026-12-18/TASK.md)      | `feat/007-readme-cross-links-and-submodule-guides`      | `pm-agent`  |
-| `deterministic-routing-and-graph-hardening`    | `ready` | [`deterministic-routing-and-graph-hardening-2026-12-18/CONTEXT.md`](./deterministic-routing-and-graph-hardening-2026-12-18/CONTEXT.md)       | [`TASK.md`](../tasks/008-deterministic-routing-and-graph-hardening-2026-12-18/TASK.md)    | `feat/008-deterministic-routing-and-graph-hardening`    | `pm-agent`  |
-| `context-workflow-guardrails-and-factory-sync` | `ready` | [`context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md`](./context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md) | [`TASK.md`](../tasks/009-context-workflow-guardrails-and-factory-sync-2026-12-18/TASK.md) | `feat/009-context-workflow-guardrails-and-factory-sync` | `pm-agent`  |
-| `ts-rule-routing-and-awareness`                | `ready` | [`ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md`](./ts-rule-routing-and-awareness-2026-12-19/CONTEXT.md)                               | [`TASK.md`](../tasks/010-ts-rule-routing-and-awareness-2026-12-19/TASK.md)                | `feat/010-ts-rule-routing-and-awareness`                | `pm-agent`  |
-| `context-reuse-turborepo-and-test-rigor`       | `ready` | [`context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md`](./context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md)             | [`TASK.md`](../tasks/011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md)       | `feat/011-context-reuse-turborepo-and-test-rigor`       | `pm-agent`  |
-| `visible-content-layout-and-automation`        | `ready` | [`visible-content-layout-and-automation-2026-12-20/CONTEXT.md`](./visible-content-layout-and-automation-2026-12-20/CONTEXT.md)               | [`TASK.md`](../tasks/012-visible-content-layout-and-automation-2026-12-20/TASK.md)        | `feat/012-visible-content-layout-and-automation`        | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 
@@ -40,14 +28,14 @@ updated: 2026-12-20
 | `ADR-0009` | Active-Branch Context Reuse, Turborepo `@packages` Rule & Failure-Sensitivity Test Rigor   | `accepted` | [`ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md`](../adr/ADR-0009-branch-reuse-turborepo-packages-and-test-rigor.md)       | `context-reuse-turborepo-and-test-rigor`    |
 | `ADR-0010` | Visible Agent Sources and Generated Skill Targets                                          | `accepted` | [`ADR-0010-visible-agent-sources-and-generated-skill-targets.md`](../adr/ADR-0010-visible-agent-sources-and-generated-skill-targets.md) | `visible-content-layout-and-automation`     |
 | `ADR-0011` | Typed Layout Manifest and Release Packaging                                                | `accepted` | [`ADR-0011-typed-layout-manifest-and-release-packaging.md`](../adr/ADR-0011-typed-layout-manifest-and-release-packaging.md)             | `visible-content-layout-and-automation`     |
+| `ADR-0012` | Single-Source Agents, Deduplicated Indexes, and Automated Graph Sync                       | `accepted` | [`ADR-0012-single-source-agents-and-graph-sync.md`](../adr/ADR-0012-single-source-agents-and-graph-sync.md)                             | `factory-hardening-and-ts-standards`        |
+| `ADR-0013` | Context Map Archival Lifecycle, Unified TS Rules, and Precision Routing                    | `accepted` | [`ADR-0013-context-map-archival-and-scoped-routing.md`](../adr/ADR-0013-context-map-archival-and-scoped-routing.md)                     | `factory-hardening-and-ts-standards`        |
 
 ## Key Codebase Pointers
 
-| Boundary / Module      | Path                                                | Why It Matters                                                       |
-| ---------------------- | --------------------------------------------------- | -------------------------------------------------------------------- |
-| UI/UX Agent            | `agents/ui-ux-agent/`                               | Target agent definition and prompt files (`AGENT.md`, `prompts/`).   |
-| UI/UX Skill            | `skills/engineering/ui-ux/`                         | Target skill creating `DESIGN.md` and enforcing anti-slop craft.     |
-| Design System Template | `templates/DESIGN.md`                               | Machine-readable template for web/mobile design tokens & standards.  |
-| UI Styling Rules       | `rules/typescript/ui/`                              | Existing frontend, feedback, overlay, form, and code-org UI rules.   |
-| Validators & Schemas   | `scripts/lib/validators/`, `schemas/`               | Enforces 120-line `SKILL.md` cap, frontmatter schemas, and bi-links. |
-| Maintenance Scripts    | `scripts/{validate,sync-skills,check-staleness}.ts` | Zero-build strict validation, staleness cron, and flat skill sync.   |
+| Boundary / Module  | Path                                                       | Why It Matters                                                               |
+| ------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Rules & Principles | `rules/typescript/`, `principles/`                         | Unified TS rules + canonical principles synced by `sync-indexes.ts`.         |
+| Agents & Skills    | `agents/*/AGENT.md`, `skills/`                             | Single-source agents and ≤ 120-line skills synced via `sync-skills`.         |
+| Routing & Gates    | `scripts/lib/routing/`, `scripts/lib/gates/`               | Deterministic context routing and `pre-plan`/`pre-execute`/`pre-ship` gates. |
+| Validators & Sync  | `scripts/lib/validators/`, `scripts/lib/sync/`, `schemas/` | Strict JSON Schema, graph integrity, archival, and host bootstrap.           |

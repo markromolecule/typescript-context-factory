@@ -1,7 +1,7 @@
 ---
 feature: grill-context-agent-alignment
 date: 2026-12-17
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]

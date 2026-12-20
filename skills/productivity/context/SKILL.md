@@ -59,7 +59,7 @@ docs/
 ### 5. Ready Gate & Jump to `plan` (`status: ready` — Stop & Confirm)
 
 - Audit `CONTEXT.md` against [`references/discovery-readiness.md`](./references/discovery-readiness.md) and verify `grill_status` is `completed` (or `user-opted-out`) with zero unapproved ADRs.
-- **Stop and present** the concise goal, scope, non-goals, and key decisions for explicit user confirmation. Only after the user confirms, set `status: ready` and jump to [`plan`](../plan/SKILL.md) using [`references/handoff.md`](./references/handoff.md).
+- **Stop and present** the concise goal, scope, non-goals, and key decisions for explicit user confirmation. When grilling ends with **zero** ADR forks needed, present this confirmation immediately in the final grill summary so the user can confirm scope and `status: ready` in one turn rather than back-to-back pauses. Only after confirmation, set `status: ready` and jump to [`plan`](../plan/SKILL.md) using [`references/handoff.md`](./references/handoff.md).
 
 ## Anti-Bloat & Token-Efficiency Rules
 

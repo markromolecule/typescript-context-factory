@@ -2,7 +2,7 @@
 
 Add `typescript-context-factory` as a **Git submodule at the top of your TypeScript repository** so your whole team and every AI coding agent share the exact same versioned principles, rules, agents, skills, and templates.
 
-> **Navigation:** [Guides Hub (`HOME.md`)](./HOME.md) · [Workflow Guide](./workflow-guide.md) · [Architecture & Relationships](./architecture-and-relationships.md) · [Maintenance](./maintenance.md)
+> **Navigation:** [Guides Hub (`README.md`)](./README.md) · [Workflow Guide](./workflow-guide.md) · [Architecture & Relationships](./architecture-and-relationships.md) · [Maintenance](./maintenance.md)
 
 ## Prerequisites
 
@@ -42,9 +42,19 @@ pnpm --dir .context-factory install --frozen-lockfile
 
 ---
 
-## 3. Sync Skills to Your AI Coding Clients
+## 3. Bootstrap Your Host Repo (One Command — Recommended)
 
-Export the 10 canonical skills (`context`, `grill-with-docs`, `adr`, `plan`, `execute`, `test`, `review`, `ship`, `refactor`, `ui-ux`) into flat AI client discovery folders using [`scripts/sync-skills.ts`](../../scripts/sync-skills.ts). It automatically rewrites relative Markdown links so every reference to `rules/`, `principles/`, `templates/`, `agents/`, and sibling skills resolves accurately inside your project.
+From your **host repository root**, run [`scripts/bootstrap-host.ts`](../../scripts/bootstrap-host.ts) (or let your AI agent run it once). It syncs all 10 skills with portable links, cleans stale managed copies, and safely wires a marked `AGENTS.md` block + `@AGENTS.md` `CLAUDE.md` pointer without overwriting custom host instructions:
+
+```bash
+# Preview changes without writing to disk
+node .context-factory/scripts/bootstrap-host.ts --targets codex,claude --dry-run
+
+# Sync skills + wire AGENTS.md / CLAUDE.md pointers
+node .context-factory/scripts/bootstrap-host.ts --targets codex,claude
+```
+
+To sync **only** skills (without touching `AGENTS.md`/`CLAUDE.md`), use [`scripts/sync-skills.ts`](../../scripts/sync-skills.ts):
 
 ### Option A — Project-Scoped Sync (Recommended for Teams)
 

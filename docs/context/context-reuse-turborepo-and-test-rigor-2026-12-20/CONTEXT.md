@@ -1,7 +1,7 @@
 ---
 feature: context-reuse-turborepo-and-test-rigor
 date: 2026-12-20
-status: ready # draft | grilling | ready
+status: shipped
 grill_status: completed # pending | completed | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]

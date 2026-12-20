@@ -1,7 +1,7 @@
 ---
 feature: readme-cross-links-and-submodule-guides
 date: 2026-12-18
-status: ready
+status: shipped
 grill_status: completed
 owner: pm-agent
 reviewers: [architect-agent]

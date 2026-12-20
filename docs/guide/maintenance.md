@@ -2,7 +2,7 @@
 
 How to validate, extend, and keep `typescript-context-factory` synchronized over time — both locally and through automated GitHub Actions.
 
-> **Navigation:** [Guides Hub (`HOME.md`)](./HOME.md) · [Submodule Setup](./submodule-setup.md) · [Workflow Guide](./workflow-guide.md) · [Architecture & Relationships](./architecture-and-relationships.md)
+> **Navigation:** [Guides Hub (`README.md`)](./README.md) · [Submodule Setup](./submodule-setup.md) · [Workflow Guide](./workflow-guide.md) · [Architecture & Relationships](./architecture-and-relationships.md)
 
 ---
 
@@ -19,7 +19,9 @@ pnpm resolve:context -- --files <csv>          # Resolve minimal rules, principl
 pnpm check:gates -- --gate pre-plan --context <path> # Run mechanical workflow gate checks
 pnpm check:staleness                           # Flag overdue principle reviewAfter dates & stalled contexts
 pnpm sync-skills -- --targets codex,claude --clean   # Export flat skills & prune stale managed files
-pnpm sync:indexes                               # Update explicitly marked generated README links
+pnpm bootstrap:host -- --targets codex,claude        # One-step host skill sync + AGENTS.md/CLAUDE.md wiring
+pnpm sync:indexes                                    # Auto-sync rule↔principle cross-references & single-source README indexes
+pnpm archive:context -- --context <path>             # Move shipped/archived CONTEXT.md out of CONTEXT-MAP.md into ARCHIVE.md
 pnpm new skill <name>                           # Scaffold an artifact and register its index link
 pnpm hooks:install                              # Opt in to this checkout's commit hooks
 pnpm format                                    # Format .ts, .md, and .json with Prettier
@@ -38,14 +40,14 @@ Because [`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts) 
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | New principle in `principles/`                      | Match [`principles.schema.json`](../../schemas/principles.schema.json), link it in [`principles/README.md`](../../principles/README.md), and ensure every `appliesTo` TypeScript rule links back in `principles` |
 | New global rule in `rules/global/`                  | Match [`global-rule.schema.json`](../../schemas/global-rule.schema.json) and link it in [`rules/global/README.md`](../../rules/global/README.md)                                                                 |
-| New TypeScript rule in `rules/typescript/<domain>/` | Match [`typescript-rule.schema.json`](../../schemas/typescript-rule.schema.json), add to `rules/typescript/<domain>/README.md`, and add its path to each referenced principle's `appliesTo`                      |
-| New agent in `agents/<name>/`                       | Create `AGENT.md` + `prompts/{system-prompt,subagent-invocation}.md`, link it in [`agents/README.md`](../../agents/README.md), and ensure every listed `SKILL.md` links back                                     |
-| New skill in `skills/<category>/<name>/`            | Keep `SKILL.md` ≤ 120 lines, include `agents/openai.yaml`, link every `references/*.md`, update `skills/<category>/README.md` + [`skills/README.md`](../../skills/README.md), and sync owner `AGENT.md` `skills` |
-| New template in `templates/`                        | Add it to [`templates/README.md`](../../templates/README.md)                                                                                                                                                     |
-| New ADR in `docs/adr/`                              | Link it in [`docs/adr/README.md`](../adr/README.md) and (once `accepted`) add a 1-line row in [`docs/context/CONTEXT-MAP.md`](../context/CONTEXT-MAP.md)                                                         |
-| New feature context or task plan                    | Link `CONTEXT.md` in [`docs/context/CONTEXT-MAP.md`](../context/CONTEXT-MAP.md) and `TASK.md` in [`docs/tasks/README.md`](../tasks/README.md)                                                                    |
-| New developer guide in `docs/guide/`                | Link it in [`docs/guide/README.md`](./README.md) and [`docs/guide/HOME.md`](./HOME.md)                                                                                                                           |
-| New script module in `scripts/`                     | Link it in [`scripts/README.md`](../../scripts/README.md)                                                                                                                                                        |
+| New TypeScript rule in `rules/typescript/<domain>/` | Match [`typescript-rule.schema.json`](../../schemas/typescript-rule.schema.json), register in an owner `AGENT.md` `rules:`, then run `pnpm sync:indexes` (auto-syncs `principles/*.md` & READMEs)                |
+| New agent in `agents/<name>/`                       | Create single-source `AGENT.md` (`ADR-0012`), ensure every listed `SKILL.md` links back, then run `pnpm sync:indexes`                                                                                            |
+| New skill in `skills/<category>/<name>/`            | Keep `SKILL.md` ≤ 120 lines, include `agents/openai.yaml`, link every `references/*.md`, sync owner `AGENT.md` `skills`, then run `pnpm sync:indexes`                                                            |
+| New template in `templates/`                        | Create template and run `pnpm sync:indexes`                                                                                                                                                                      |
+| New ADR in `docs/adr/`                              | Create via `pnpm new adr <slug>`, link in [`docs/context/CONTEXT-MAP.md`](../context/CONTEXT-MAP.md) once `accepted`, and run `pnpm sync:indexes`                                                                |
+| New feature context or task plan                    | Link active `CONTEXT.md` in [`docs/context/CONTEXT-MAP.md`](../context/CONTEXT-MAP.md) (archive via `pnpm archive:context` at `/ship`) and run `pnpm sync:indexes`                                               |
+| New developer guide in `docs/guide/`                | Add guide under `docs/guide/` and run `pnpm sync:indexes`                                                                                                                                                        |
+| New script module in `scripts/`                     | Add script/module and run `pnpm sync:indexes`                                                                                                                                                                    |
 
 ---
 

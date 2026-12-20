@@ -1,7 +1,7 @@
 ---
 feature: deterministic-routing-and-graph-hardening
 date: 2026-12-18
-status: ready # draft | grilling | ready
+status: shipped
 grill_status: completed # pending | completed | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]

@@ -25,7 +25,7 @@ Inspect `git diff <base_commit>...HEAD` for any added or modified HTTP/RPC endpo
 - **Template fallback:** If no host doc exists for the added surface, create a lean doc from [`templates/FEATURE-DOC.md`](../../../templates/FEATURE-DOC.md):
   - HTTP/RPC endpoints → `docs/api/<domain>/<resource>.md` (plus link in `docs/api/README.md` alongside the live Scalar/Swagger UI URL; include auth/RBAC, behavior, error recovery, and runnable curl/TS examples).
   - Non-API features → `docs/features/<feature>.md` (purpose, entry points, config/env, verified edge cases).
-- **Directory `README.md` & cross-reference sync:** Whenever directories, rules, principles, agents, skills, templates, scripts, ADRs, guides, or public modules are added, renamed, or removed, update affected parent/category `README.md` indexes and verify zero broken relative links (e.g., via `pnpm validate:strict` when available).
+- **Directory `README.md`, graph & context archival sync (run automatically):** Whenever rules, principles, agents, skills, templates, scripts, ADRs, or guides change, run `node <factory>/scripts/sync-indexes.ts` (when inside the factory) to keep `principles/` and `README.md` indexes synced; archive the shipped `CONTEXT.md` out of `CONTEXT-MAP.md` into `docs/context/ARCHIVE.md` via `node <factory>/scripts/archive-context.ts --context <CONTEXT.md> --status shipped`.
 - Skip creating a new feature/API doc file when the change is purely internal refactoring with zero public API, route, config, directory-structure, or behavioral change.
 
 ### 2. Final Verification & Hygiene Gate

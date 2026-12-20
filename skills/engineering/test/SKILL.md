@@ -15,7 +15,7 @@ Verify changed modules thoroughly by testing **affected boundaries end-to-end** 
 - **Specialist Consultants (lazy-loaded only if touched):** [`db-agent`](../../../agents/db-agent/AGENT.md) (isolated DB migrations, constraints, pagination, and transaction rollback tests).
 - **Governing Rules & Reference:**
   - [`references/adversarial-testing.md`](./references/adversarial-testing.md) — anti-mess scoping, failure-seeking edge-case matrix, and signal-preservation rules.
-  - [`rules/typescript/api/testing.md`](../../../rules/typescript/api/testing.md) & [`rules/typescript/database/testing-data-access-layer.md`](../../../rules/typescript/database/testing-data-access-layer.md).
+  - [`rules/typescript/api/testing.md`](../../../rules/typescript/api/testing.md), [`rules/typescript/database/testing-data-access-layer.md`](../../../rules/typescript/database/testing-data-access-layer.md), & [`rules/typescript/ui/testing-ui.md`](../../../rules/typescript/ui/testing-ui.md).
 
 ## Core Principle: A Failing Test Is Signal, Not a Nuisance
 
