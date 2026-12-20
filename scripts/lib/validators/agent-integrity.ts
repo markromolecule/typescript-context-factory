@@ -6,7 +6,7 @@ import { pathExists, toPosixRelative } from "../utils/fs.ts";
 import { extractRelativeMarkdownLinks } from "../utils/markdown-links.ts";
 import { getStringListField } from "../utils/records.ts";
 
-/** Prompt files required under `.agents/<name>/prompts/` for every registered agent. */
+/** Prompt files required under `agents/<name>/prompts/` for every registered agent. */
 export const REQUIRED_AGENT_PROMPTS = [
   "system-prompt.md",
   "subagent-invocation.md",
@@ -100,7 +100,7 @@ async function validateAgentPrompts(
 }
 
 /**
- * Runs structural integrity checks on a registered `.agents/<name>/AGENT.md`:
+ * Runs structural integrity checks on a registered `agents/<name>/AGENT.md`:
  * relative Markdown links in `AGENT.md`, frontmatter `rules:` path existence,
  * presence and non-emptiness of required `prompts/` files, and relative
  * Markdown links inside `prompts/*.md`.

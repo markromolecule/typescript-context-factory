@@ -32,20 +32,20 @@ tags: [task, phase, scripts, typescript]
   - `scripts/lib/targets.ts` — migrated AI client target directory definitions (`codex`, `claude`, `cursor`, `antigravity`, `gemini`) for skill syncing.
   - `scripts/validate.ts` — direct CLI script (`node scripts/validate.ts [--strict] [--json]`).
   - `scripts/sync-skills.ts` — direct skill sync script (`node scripts/sync-skills.ts [--global] [--targets <list>] [--dry-run]`).
-  - `scripts/check-staleness.ts` — new staleness checker flagging expired `reviewAfter` dates in `.principles/*.md` and `docs/context/*/CONTEXT.md` files stuck in `draft` or `grilling` for > 14 days (`--max-draft-days` configurable).
+  - `scripts/check-staleness.ts` — new staleness checker flagging expired `reviewAfter` dates in `principles/*.md` and `docs/context/*/CONTEXT.md` files stuck in `draft` or `grilling` for > 14 days (`--max-draft-days` configurable).
   - `tsconfig.json` — switch to `noEmit: true`, `allowImportingTsExtensions: true`, `erasableSyntaxOnly: true`, `include: ["scripts/**/*.ts"]` (drop `rootDir`/`outDir`/`declaration`).
   - `package.json` — update `engines.node` to `>=22.18.0`; remove `exports`, `bin`, `build`, `ctx`; update scripts to `typecheck`, `validate`, `validate:strict`, `check:staleness`, `sync-skills`, `format`, `format:check`, `format:ts` (`scripts/**/*.ts`), `format:md`, `format:json`.
 - **Out of Scope:**
-  - Deleting `app/` and `dist/` or populating `.principles/*.md` `sources` (Phase 02).
+  - Deleting `app/` and `dist/` or populating `principles/*.md` `sources` (Phase 02).
   - Updating `.github/workflows/*` (Phase 03) or Markdown docs/rules/skills/evals (Phase 04).
-- **Applicable Rules & Principles:** [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/module-and-imports.md`](../../../.rules/typescript/common/module-and-imports.md), [`.rules/typescript/common/error-handling.md`](../../../.rules/typescript/common/error-handling.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md).
+- **Applicable Rules & Principles:** [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/module-and-imports.md`](../../../rules/typescript/common/module-and-imports.md), [`rules/typescript/common/error-handling.md`](../../../rules/typescript/common/error-handling.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md).
 
 ## Tasks
 
 - [x] `01.1` — Copy and adapt `parsers/`, `types/`, `utils/`, `loaders/` (`document-discovery.ts`, `context-loader.ts`), `validators/`, and `targets.ts` into `scripts/lib/` using erasable TypeScript and explicit `.ts` relative imports (`import type` for types).
 - [x] `01.2` — Implement `scripts/validate.ts` (replacing `validate.command.ts` + `cli/validate.ts`, supporting `--strict` and `--json`).
 - [x] `01.3` — Implement `scripts/sync-skills.ts` (adapting `install.command.ts` with `resolveFactoryRoot()` pointing to repo root from `scripts/`).
-- [x] `01.4` — Implement `scripts/check-staleness.ts` to inspect `.principles/*.md` (`reviewAfter < today`) and `docs/context/*/CONTEXT.md` (`status` in `draft|grilling` with `date` older than 14 days), exiting `1` on findings with clear file-level output.
+- [x] `01.4` — Implement `scripts/check-staleness.ts` to inspect `principles/*.md` (`reviewAfter < today`) and `docs/context/*/CONTEXT.md` (`status` in `draft|grilling` with `date` older than 14 days), exiting `1` on findings with clear file-level output.
 - [x] `01.5` — Update `tsconfig.json` (`noEmit: true`, `allowImportingTsExtensions: true`, `erasableSyntaxOnly: true`, `scripts/**/*.ts`) and `package.json` (`engines.node`, remove `exports`/`bin`/`build`/`ctx`, wire new `scripts`).
 
 ## Verification

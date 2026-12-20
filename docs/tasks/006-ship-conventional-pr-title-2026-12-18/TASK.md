@@ -20,7 +20,7 @@ tags: [task, ship, git-commit, conventional-commits, pr-title]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/ship-conventional-commits-and-pr-title-2026-12-18/CONTEXT.md)
 - **Accepted ADRs:** `None`
-- **Governing Rules & Principles:** [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md)
+- **Governing Rules & Principles:** [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md)
 
 ## 2. Branch Allocation
 
@@ -34,12 +34,12 @@ tags: [task, ship, git-commit, conventional-commits, pr-title]
 
 | Phase | File                                                                                       | Goal                                                                                    | Depends On | Verification                                                                                                                                         | Status |
 | ----- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `01`  | [`01-git-commit-and-ship-enforcement.md`](./01-git-commit-and-ship-enforcement.md)         | Add PR Title section to `git-commit.md` and harden `ship/SKILL.md` (≤ 120 lines)        | `—`        | `node scripts/validate.ts --strict && wc -l .skills/productivity/ship/SKILL.md`                                                                      | `done` |
+| `01`  | [`01-git-commit-and-ship-enforcement.md`](./01-git-commit-and-ship-enforcement.md)         | Add PR Title section to `git-commit.md` and harden `ship/SKILL.md` (≤ 120 lines)        | `—`        | `node scripts/validate.ts --strict && wc -l skills/productivity/ship/SKILL.md`                                                                       | `done` |
 | `02`  | [`02-agent-workflow-eval-sync-and-verify.md`](./02-agent-workflow-eval-sync-and-verify.md) | Sync `plan`, `handoff`, `architect-agent`, `openai.yaml`, `eval.json` & run full checks | `01`       | `node scripts/validate.ts --strict && ./node_modules/.bin/tsc --noEmit && ./node_modules/.bin/prettier --check . && node scripts/check-staleness.ts` | `done` |
 
 ## 4. Risks & Blockers
 
-- **`SKILL.md` 120-line budget:** Keep `.skills/productivity/ship/SKILL.md` concise (`≤ 120` lines) while making pre-push commit verification and PR title enforcement unambiguous.
+- **`SKILL.md` 120-line budget:** Keep `skills/productivity/ship/SKILL.md` concise (`≤ 120` lines) while making pre-push commit verification and PR title enforcement unambiguous.
 
 ## 5. Approval & Completion Gate
 

@@ -20,7 +20,7 @@ tags: [task, workflow, guardrails, sync, validation]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/context-workflow-guardrails-and-factory-sync-2026-12-18/CONTEXT.md)
 - **Accepted ADRs:** None required
-- **Governing Rules & Principles:** [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md)
+- **Governing Rules & Principles:** [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`rules/global/git-commit.md`](../../../rules/global/git-commit.md)
 
 ## 2. Branch Allocation
 
@@ -40,7 +40,7 @@ tags: [task, workflow, guardrails, sync, validation]
 
 ## 4. Risks & Blockers
 
-- Keep `AGENTS.md` lean and free of duplicated `.rules/` prose so it stays well within client rule budgets (e.g., Antigravity's 24 KB/file and 20k-token aggregate rules budget).
+- Keep `AGENTS.md` lean and free of duplicated `rules/` prose so it stays well within client rule budgets (e.g., Antigravity's 24 KB/file and 20k-token aggregate rules budget).
 - Relative link validation for root agent files must not break `validate.ts` if a downstream copy omits optional `CLAUDE.md`.
 
 ## 5. Approval & Completion Gate

@@ -29,8 +29,8 @@ tags: [task, phase, docs, verification]
   - `scripts/README.md` — Index new `scripts/tests/index-integrity.test.ts`.
   - `docs/tasks/README.md` — Mark Task `009` status accurately.
 - **Out of Scope:**
-  - Creating `.templates/AGENTS.md` or multi-client `.rules/` exporters (explicit non-goals in `CONTEXT.md`).
-- **Applicable Rules & Principles:** [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md), [`.principles/kiss.md`](../../../.principles/kiss.md)
+  - Creating `templates/AGENTS.md` or multi-client `rules/` exporters (explicit non-goals in `CONTEXT.md`).
+- **Applicable Rules & Principles:** [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`principles/kiss.md`](../../../principles/kiss.md)
 
 ## Tasks
 

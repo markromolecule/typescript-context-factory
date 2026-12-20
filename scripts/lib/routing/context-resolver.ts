@@ -5,6 +5,7 @@ import {
   listAgentSpecFiles,
   listFlatMarkdownFiles,
 } from "../loaders/document-discovery.ts";
+import { FACTORY_LAYOUT } from "../config/layout.ts";
 import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
 import { toPosix, toPosixRelative, walkFiles } from "../utils/fs.ts";
 import {
@@ -32,9 +33,9 @@ const DEVOPS_TRIGGER_PATTERNS = [
 ] as const;
 
 const LAZY_SPECIALIST_AGENTS = new Set([
-  ".agents/db-agent/AGENT.md",
-  ".agents/ui-ux-agent/AGENT.md",
-  ".agents/devops-agent/AGENT.md",
+  `${FACTORY_LAYOUT.roots.agents}/db-agent/AGENT.md`,
+  `${FACTORY_LAYOUT.roots.agents}/ui-ux-agent/AGENT.md`,
+  `${FACTORY_LAYOUT.roots.agents}/devops-agent/AGENT.md`,
 ]);
 
 interface LoadedRule {
@@ -89,7 +90,7 @@ function formatFactoryAssetPath(
 }
 
 function extractTypeScriptDomain(relPath: string): string | undefined {
-  const prefix = ".rules/typescript/";
+  const prefix = `${FACTORY_LAYOUT.roots.rules}/typescript/`;
   if (!relPath.startsWith(prefix)) {
     return undefined;
   }
@@ -101,10 +102,10 @@ function extractTypeScriptDomain(relPath: string): string | undefined {
 
 async function loadRules(factoryRoot: string): Promise<LoadedRule[]> {
   const globalFiles = await listFlatMarkdownFiles(
-    path.resolve(factoryRoot, ".rules/global"),
+    path.resolve(factoryRoot, FACTORY_LAYOUT.roots.rules, "global"),
   );
   const tsFiles = await walkFiles(
-    path.resolve(factoryRoot, ".rules/typescript"),
+    path.resolve(factoryRoot, FACTORY_LAYOUT.roots.rules, "typescript"),
     (name) => name.endsWith(".md") && name !== "README.md",
   );
 
@@ -136,7 +137,7 @@ async function loadSpecialistAgents(
   factoryRoot: string,
 ): Promise<LoadedAgent[]> {
   const specFiles = await listAgentSpecFiles(
-    path.resolve(factoryRoot, ".agents"),
+    path.resolve(factoryRoot, FACTORY_LAYOUT.roots.agents),
   );
   const specialists: LoadedAgent[] = [];
 
@@ -160,8 +161,8 @@ async function loadSpecialistAgents(
 }
 
 /**
- * Deterministically resolves the minimal set of `.rules/`, governing
- * `.principles/`, and lazy specialist `.agents/` matching `options.files`
+ * Deterministically resolves the minimal set of `rules/`, governing
+ * `principles/`, and lazy specialist `agents/` matching `options.files`
  * and/or `options.layers`.
  */
 export async function resolveContextForFiles(
@@ -244,7 +245,9 @@ export async function resolveContextForFiles(
 
   const triggeredSpecialists = new Set<string>();
   for (const agent of specialists) {
-    if (agent.relPath === ".agents/devops-agent/AGENT.md") {
+    if (
+      agent.relPath === `${FACTORY_LAYOUT.roots.agents}/devops-agent/AGENT.md`
+    ) {
       const touchesDevops = normalizedFiles.some((file) =>
         DEVOPS_TRIGGER_PATTERNS.some((pattern) => matchesGlob(file, pattern)),
       );

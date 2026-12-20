@@ -44,7 +44,7 @@ pnpm --dir .context-factory install --frozen-lockfile
 
 ## 3. Sync Skills to Your AI Coding Clients
 
-Export the 10 canonical skills (`context`, `grill-with-docs`, `adr`, `plan`, `execute`, `test`, `review`, `ship`, `refactor`, `ui-ux`) into flat AI client discovery folders using [`scripts/sync-skills.ts`](../../scripts/sync-skills.ts). It automatically rewrites relative Markdown links so every reference to `.rules/`, `.principles/`, `.templates/`, `.agents/`, and sibling skills resolves accurately inside your project.
+Export the 10 canonical skills (`context`, `grill-with-docs`, `adr`, `plan`, `execute`, `test`, `review`, `ship`, `refactor`, `ui-ux`) into flat AI client discovery folders using [`scripts/sync-skills.ts`](../../scripts/sync-skills.ts). It automatically rewrites relative Markdown links so every reference to `rules/`, `principles/`, `templates/`, `agents/`, and sibling skills resolves accurately inside your project.
 
 ### Option A — Project-Scoped Sync (Recommended for Teams)
 
@@ -94,7 +94,7 @@ node .context-factory/scripts/sync-skills.ts --global --targets all
 
 ### Add a Lean Intent-Gating `AGENTS.md` + Thin `CLAUDE.md` Pointer
 
-Keep canonical instructions in your host repo's root `AGENTS.md` and import it from `CLAUDE.md` (`@AGENTS.md`) so agents never drift, never duplicate `.rules/` prose, and strictly separate Q&A/alignment from `/context`-gated implementation:
+Keep canonical instructions in your host repo's root `AGENTS.md` and import it from `CLAUDE.md` (`@AGENTS.md`) so agents never drift, never duplicate `rules/` prose, and strictly separate Q&A/alignment from `/context`-gated implementation:
 
 **Host `AGENTS.md`:**
 
@@ -107,8 +107,8 @@ Keep canonical instructions in your host repo's root `AGENTS.md` and import it f
 
 ## Engineering Context (`.context-factory/`)
 
-- **Resolve & read rules first (before planning or writing TypeScript):** Run `node .context-factory/scripts/resolve-context.ts --layers <ui,hooks,api,database>` (before files exist) or `--files <csv>` / `--diff main` (for existing files), then read every matched `.rules/typescript/` file before generating code
-- Rules & principles: `.context-factory/.rules/typescript/` and `.context-factory/.principles/`
+- **Resolve & read rules first (before planning or writing TypeScript):** Run `node .context-factory/scripts/resolve-context.ts --layers <ui,hooks,api,database>` (before files exist) or `--files <csv>` / `--diff main` (for existing files), then read every matched `rules/typescript/` file before generating code
+- Rules & principles: `.context-factory/rules/typescript/` and `.context-factory/principles/`
 - UI craft: run `/ui-ux` to create and enforce repo-root `DESIGN.md`
 - Refactoring: use `/refactor` for contract-preserving TypeScript modularization
 ```

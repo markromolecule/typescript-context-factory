@@ -20,7 +20,7 @@ tags: [task, agents, database, prisma, kysely, devops, api-docs]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/db-devops-agents-and-api-docs-2026-12-18/CONTEXT.md)
 - **Accepted ADRs:** [`ADR-0005`](../../adr/ADR-0005-hybrid-prisma-kysely-database-rules.md), [`ADR-0006`](../../adr/ADR-0006-dual-surface-api-documentation-standard.md)
-- **Governing Rules & Principles:** [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.principles/interface-segregation.md`](../../../.principles/interface-segregation.md), [`.principles/dependency-inversion.md`](../../../.principles/dependency-inversion.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/law-of-demeter-tell-dont-ask.md`](../../../.principles/law-of-demeter-tell-dont-ask.md)
+- **Governing Rules & Principles:** [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`principles/interface-segregation.md`](../../../principles/interface-segregation.md), [`principles/dependency-inversion.md`](../../../principles/dependency-inversion.md), [`principles/kiss.md`](../../../principles/kiss.md), [`principles/law-of-demeter-tell-dont-ask.md`](../../../principles/law-of-demeter-tell-dont-ask.md)
 
 ## 2. Branch Allocation
 

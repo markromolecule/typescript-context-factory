@@ -24,27 +24,27 @@ tags: [task, phase, skills, agents, handoff]
 ## Scope & Files
 
 - **In Scope:**
-  - `.skills/productivity/plan/SKILL.md` (≤ 120 lines) & `agents/openai.yaml` — state explicitly at Step 5 Approval Gate that approving `TASK.md` launches autonomous `execute → test → review → ship` on `task_branch` and pre-authorizes committing & pushing to `origin/<task_branch>` (never `main`, never force-push).
-  - `.skills/productivity/context/references/handoff.md` — extend workflow diagram & stage table to include post-plan autonomous stages (`execute`, `test`, `review`, `ship`) and circuit-breaker escalation rules.
-  - `.agents/architect-agent/AGENT.md`, `prompts/system-prompt.md`, & `prompts/subagent-invocation.md` — document ownership of `execute`, `test`, `review`, `ship`, continuous Phase 01 → N execution, adversarial E2E testing, and 3-attempt circuit-breaker.
-  - `.agents/pm-agent/AGENT.md`, `prompts/system-prompt.md`, & `prompts/subagent-invocation.md` — document `pm-agent` collaboration on `ship` documentation alignment with `CONTEXT.md`.
+  - `skills/productivity/plan/SKILL.md` (≤ 120 lines) & `agents/openai.yaml` — state explicitly at Step 5 Approval Gate that approving `TASK.md` launches autonomous `execute → test → review → ship` on `task_branch` and pre-authorizes committing & pushing to `origin/<task_branch>` (never `main`, never force-push).
+  - `skills/productivity/context/references/handoff.md` — extend workflow diagram & stage table to include post-plan autonomous stages (`execute`, `test`, `review`, `ship`) and circuit-breaker escalation rules.
+  - `agents/architect-agent/AGENT.md`, `prompts/system-prompt.md`, & `prompts/subagent-invocation.md` — document ownership of `execute`, `test`, `review`, `ship`, continuous Phase 01 → N execution, adversarial E2E testing, and 3-attempt circuit-breaker.
+  - `agents/pm-agent/AGENT.md`, `prompts/system-prompt.md`, & `prompts/subagent-invocation.md` — document `pm-agent` collaboration on `ship` documentation alignment with `CONTEXT.md`.
 - **Out of Scope:**
-  - Modifying `.agents/ui-ux-agent/` or authoring `.agents/db-agent/` / `.agents/devops-agent/`.
-  - Updating `.skills/README.md`, `HOME.md`, and `.evals/` (Phase 04).
-- **Applicable Rules & Principles:** [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md).
+  - Modifying `agents/ui-ux-agent/` or authoring `agents/db-agent/` / `agents/devops-agent/`.
+  - Updating `skills/README.md`, `HOME.md`, and `evals/` (Phase 04).
+- **Applicable Rules & Principles:** [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`principles/kiss.md`](../../../principles/kiss.md), [`principles/single-responsibility.md`](../../../principles/single-responsibility.md).
 
 ## Tasks
 
-- [x] `03.1` — Update `.skills/productivity/plan/SKILL.md` (keep ≤ 120 lines) and `agents/openai.yaml` to link `execute` and make `TASK.md` approval explicitly authorize autonomous `execute → test → review → ship` + `origin/<task_branch>` push.
-- [x] `03.2` — Update `.skills/productivity/context/references/handoff.md` to document both the interactive pre-plan gates (`⏸`) and the autonomous post-plan pipeline (`execute → test → review → ship`) plus circuit-breaker stop conditions.
-- [x] `03.3` — Update `.agents/architect-agent/` (`AGENT.md`, `prompts/system-prompt.md`, `prompts/subagent-invocation.md`) to reflect ownership and operating rules across `execute`, `test`, `review`, and `ship`.
-- [x] `03.4` — Update `.agents/pm-agent/` (`AGENT.md`, `prompts/system-prompt.md`, `prompts/subagent-invocation.md`) to reflect `ship` documentation alignment collaboration.
+- [x] `03.1` — Update `skills/productivity/plan/SKILL.md` (keep ≤ 120 lines) and `agents/openai.yaml` to link `execute` and make `TASK.md` approval explicitly authorize autonomous `execute → test → review → ship` + `origin/<task_branch>` push.
+- [x] `03.2` — Update `skills/productivity/context/references/handoff.md` to document both the interactive pre-plan gates (`⏸`) and the autonomous post-plan pipeline (`execute → test → review → ship`) plus circuit-breaker stop conditions.
+- [x] `03.3` — Update `agents/architect-agent/` (`AGENT.md`, `prompts/system-prompt.md`, `prompts/subagent-invocation.md`) to reflect ownership and operating rules across `execute`, `test`, `review`, and `ship`.
+- [x] `03.4` — Update `agents/pm-agent/` (`AGENT.md`, `prompts/system-prompt.md`, `prompts/subagent-invocation.md`) to reflect `ship` documentation alignment collaboration.
 
 ## Verification
 
-- **Checks:** `wc -l .skills/productivity/plan/SKILL.md .skills/productivity/context/SKILL.md && pnpm validate:strict && pnpm format:check`
+- **Checks:** `wc -l skills/productivity/plan/SKILL.md skills/productivity/context/SKILL.md && pnpm validate:strict && pnpm format:check`
 - **Test Cases:** Confirm `agent-integrity.ts`, `skill-integrity.ts`, and `cross-references.ts` all pass with 0 findings across all agents and skills.
 
 ## Risks & Rollback
 
-- Ensure `plan/SKILL.md` stays ≤ 120 lines and `agent-integrity.ts` finds zero broken relative links inside updated `prompts/*.md`. Rollback via `git checkout -- .skills/productivity/plan/ .skills/productivity/context/references/handoff.md .agents/`.
+- Ensure `plan/SKILL.md` stays ≤ 120 lines and `agent-integrity.ts` finds zero broken relative links inside updated `prompts/*.md`. Rollback via `git checkout -- skills/productivity/plan/ skills/productivity/context/references/handoff.md agents/`.

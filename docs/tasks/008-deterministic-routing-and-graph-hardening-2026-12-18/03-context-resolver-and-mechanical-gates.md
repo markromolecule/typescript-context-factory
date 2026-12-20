@@ -25,17 +25,17 @@ tags: [task, phase, routing, gates, token-efficiency]
 
 - **In Scope:**
   - `scripts/lib/routing/glob.ts` — lean zero-dependency glob matcher supporting `*`, `**`, `?`, and POSIX path matching for rule `appliesTo` patterns.
-  - `scripts/lib/routing/context-resolver.ts` — loads `.rules/` & `.agents/` frontmatter on demand (zero committed graph file), matches input files (or `git diff --name-only <base>...HEAD`) against `appliesTo` globs + `alwaysApply: true` core rules, resolves governing `.principles/`, and determines triggered lazy specialist agents (`db-agent`, `ui-ux-agent`, `devops-agent`).
+  - `scripts/lib/routing/context-resolver.ts` — loads `rules/` & `agents/` frontmatter on demand (zero committed graph file), matches input files (or `git diff --name-only <base>...HEAD`) against `appliesTo` globs + `alwaysApply: true` core rules, resolves governing `principles/`, and determines triggered lazy specialist agents (`db-agent`, `ui-ux-agent`, `devops-agent`).
   - `scripts/resolve-context.ts` — CLI entrypoint (`--files <csv>`, `--diff <base>`, `--no-always`, `--json`, `-h`) defaulting to compact plain-text `RULES:` / `PRINCIPLES:` / `SPECIALISTS:` output.
   - `scripts/lib/gates/workflow-gates.ts` — pure/reusable gate checkers:
     - `pre-plan`: verifies `CONTEXT.md` `status: ready`, `grill_status !== pending`, linked ADRs `status: accepted`; warns (or fails under `--strict`) on line budgets (`CONTEXT.md > 120`, `CONTEXT-MAP.md > 60`, `ADR > 80`).
     - `pre-execute`: verifies `HEAD === task_branch !== main/master` and `TASK.md` `status` (`approved` / `in-progress`); warns on `TASK.md > 70` lines.
-    - `pre-ship`: verifies `HEAD === task_branch !== main/master`, Conventional Commit subjects on `<base_commit>..HEAD` per `.rules/global/git-commit.md`, and zero staged `.env`/secret files.
+    - `pre-ship`: verifies `HEAD === task_branch !== main/master`, Conventional Commit subjects on `<base_commit>..HEAD` per `rules/global/git-commit.md`, and zero staged `.env`/secret files.
   - `scripts/check-gates.ts` — CLI entrypoint (`--gate <pre-plan|pre-execute|pre-ship>`, `--context <path>`, `--task <path>`, `--base <ref>`, `--strict`, `--json`, `-h`) emitting 1-line `PASS` or concise actionable findings.
   - `package.json` — add convenience scripts (`resolve:context`, `check:gates`).
 - **Out of Scope:**
   - Modifying `SKILL.md` files, adding unit tests, or updating CI/READMEs (Phase 04).
-- **Applicable Rules & Principles:** [`.principles/single-responsibility.md`](../../../.principles/single-responsibility.md), [`.principles/kiss.md`](../../../.principles/kiss.md), [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/error-handling.md`](../../../.rules/typescript/common/error-handling.md), [`.rules/global/git-commit.md`](../../../.rules/global/git-commit.md).
+- **Applicable Rules & Principles:** [`principles/single-responsibility.md`](../../../principles/single-responsibility.md), [`principles/kiss.md`](../../../principles/kiss.md), [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/error-handling.md`](../../../rules/typescript/common/error-handling.md), [`rules/global/git-commit.md`](../../../rules/global/git-commit.md).
 
 ## Tasks
 

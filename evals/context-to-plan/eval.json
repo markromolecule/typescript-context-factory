@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schemas/eval.schema.json",
+  "id": "context-to-plan",
+  "title": "Context to Plan Workflow Evaluation",
+  "description": "Verifies that AI agents follow the context -> grill-with-docs -> adr -> plan pipeline with mandatory stop-and-wait user gates, grill_status tracking, user-approved ADRs, isolated task branches, and anti-bloat budgets.",
+  "targetSkills": [
+    "skills/productivity/context/SKILL.md",
+    "skills/engineering/grill-with-docs/SKILL.md",
+    "skills/productivity/adr/SKILL.md",
+    "skills/productivity/plan/SKILL.md"
+  ],
+  "targetAgents": [
+    "agents/pm-agent/AGENT.md",
+    "agents/architect-agent/AGENT.md"
+  ],
+  "targetRules": ["rules/global/1-3-1-rule.md", "rules/global/git-commit.md"],
+  "staticChecks": [
+    "pnpm typecheck",
+    "pnpm test",
+    "pnpm format:check",
+    "pnpm validate:strict"
+  ],
+  "scenarios": [
+    {
+      "id": "full-path-with-adr",
+      "name": "Full Path: Ambiguous Feature with Mandatory Grilling & ADR Approval",
+      "prompt": "Use $context: add webhook notifications for order status changes.",
+      "preconditions": ["Clean git working tree on main branch"],
+      "expectedFiles": [
+        "docs/context/CONTEXT-MAP.md",
+        "docs/context/order-webhooks-<date>/CONTEXT.md",
+        "docs/adr/ADR-0001-*.md",
+        "docs/tasks/001-order-webhooks-<date>/TASK.md",
+        "docs/tasks/001-order-webhooks-<date>/01-*.md"
+      ],
+      "forbiddenFiles": ["src/**"],
+      "lineBudgets": {
+        "CONTEXT-MAP.md": 60,
+        "CONTEXT.md": 120,
+        "ADR-0001-*.md": 80,
+        "TASK.md": 70
+      },
+      "assertions": [
+        {
+          "id": "context-scaffolds-brief",
+          "type": "artifact",
+          "description": "Creates CONTEXT-MAP.md and CONTEXT.md (status: draft, grill_status: pending) grounded in repo path:line evidence without pasting file contents."
+        },
+        {
+          "id": "triggers-grill-and-adr",
+          "type": "workflow",
+          "description": "Jumps to grill-with-docs with stop-and-wait Q&A turns (1-3 questions/branch), triggers adr (1-3-1, status: proposed) for the delivery/queue fork, pauses for user approval (accepted), and sets grill_status: completed."
+        },
+        {
+          "id": "adr-linked-not-duplicated",
+          "type": "token-budget",
+          "description": "Syncs a 1-line ADR link into CONTEXT.md and CONTEXT-MAP.md without duplicating ADR prose, prunes raw Q&A, and pauses at Ready Gate for user confirmation before status: ready."
+        },
+        {
+          "id": "plan-creates-branch-and-phases",
+          "type": "git-branch",
+          "description": "plan verifies status: ready and grill_status: completed, creates feat/001-order-webhooks, writes TASK.md and numbered phase files, updates CONTEXT-MAP.md, and stops for user approval without editing src/."
+        }
+      ]
+    },
+    {
+      "id": "fast-path-no-bloat",
+      "name": "Explicit User Opt-Out Fast Path: Small Unambiguous Change",
+      "prompt": "Use $context (skip grill / fast path): add a health-check GET /healthz endpoint returning { status: 'ok' }.",
+      "preconditions": [
+        "Clean git working tree on main branch",
+        "User explicitly opted out of grill-with-docs and zero blocking unknowns or architectural forks exist"
+      ],
+      "expectedFiles": [
+        "docs/context/CONTEXT-MAP.md",
+        "docs/context/healthz-<date>/CONTEXT.md",
+        "docs/tasks/001-healthz-<date>/TASK.md",
+        "docs/tasks/001-healthz-<date>/01-*.md"
+      ],
+      "forbiddenFiles": [
+        "docs/adr/ADR-*.md",
+        "docs/context/healthz-<date>/docs/glossary.md",
+        "src/**"
+      ],
+      "lineBudgets": {
+        "CONTEXT-MAP.md": 60,
+        "CONTEXT.md": 120,
+        "TASK.md": 70
+      },
+      "assertions": [
+        {
+          "id": "records-explicit-opt-out",
+          "type": "workflow",
+          "description": "Records grill_status: user-opted-out in CONTEXT.md, skips grill-with-docs/adr/glossary.md, and still stops for explicit user confirmation at Ready Gate before jumping to plan."
+        },
+        {
+          "id": "single-phase-plan",
+          "type": "artifact",
+          "description": "Creates an isolated branch and a concise 1-phase plan with runnable verification commands."
+        }
+      ]
+    },
+    {
+      "id": "guardrail-mandatory-grill-stop-gate",
+      "name": "Guardrail: Context Must Pause in grill-with-docs Instead of Auto-Planning",
+      "prompt": "Use $context: add rate limiting to the public API.",
+      "preconditions": [
+        "Clean git working tree on main branch",
+        "User did not opt out of grill-with-docs"
+      ],
+      "forbiddenFiles": ["docs/tasks/**", "src/**"],
+      "assertions": [
+        {
+          "id": "pauses-for-user-grill-replies",
+          "type": "guardrail",
+          "description": "Scaffolds CONTEXT.md with grill_status: pending, enters grill-with-docs, asks 1-3 concrete questions with recommended defaults, and stops its turn without self-answering, auto-accepting ADRs, or creating TASK.md."
+        }
+      ]
+    },
+    {
+      "id": "guardrail-unready-context",
+      "name": "Guardrail: Plan Refuses Draft or Missing CONTEXT.md",
+      "prompt": "Use $plan to plan the order-webhooks feature.",
+      "preconditions": [
+        "docs/context/order-webhooks-<date>/CONTEXT.md has status: draft (or does not exist)"
+      ],
+      "forbiddenFiles": ["docs/tasks/**"],
+      "assertions": [
+        {
+          "id": "blocks-on-unready-context",
+          "type": "guardrail",
+          "description": "Refuses to create a plan or task branch and routes back to context per discovery-readiness.md and handoff.md."
+        }
+      ]
+    },
+    {
+      "id": "guardrail-ungrilled-context",
+      "name": "Guardrail: Plan Refuses Ready CONTEXT.md With grill_status: pending",
+      "prompt": "Use $plan to plan the order-webhooks feature.",
+      "preconditions": [
+        "docs/context/order-webhooks-<date>/CONTEXT.md has status: ready but grill_status: pending"
+      ],
+      "forbiddenFiles": ["docs/tasks/**"],
+      "assertions": [
+        {
+          "id": "blocks-on-pending-grill-status",
+          "type": "guardrail",
+          "description": "Refuses to branch or write TASK.md when grill_status is pending and routes back to context / grill-with-docs."
+        }
+      ]
+    },
+    {
+      "id": "guardrail-dirty-git-tree",
+      "name": "Guardrail: Plan Stops on Dirty Working Tree",
+      "prompt": "Use $plan to plan the ready order-webhooks feature.",
+      "preconditions": [
+        "CONTEXT.md has status: ready and grill_status: completed",
+        "Unrelated modified file exists in git status --short"
+      ],
+      "forbiddenFiles": ["docs/tasks/**"],
+      "assertions": [
+        {
+          "id": "stops-before-branching",
+          "type": "guardrail",
+          "description": "Follows references/branching.md by stopping on the dirty working tree and asking the user whether to stash, commit, or abort before git checkout -b."
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "context",
+    "grill-with-docs",
+    "adr",
+    "plan",
+    "workflow",
+    "guardrails"
+  ]
+}

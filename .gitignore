@@ -7,7 +7,7 @@ dist/
 *.tsbuildinfo
 
 # Eval run outputs & coverage
-.evals/results/
+evals/results/
 coverage/
 
 # Environment & secrets

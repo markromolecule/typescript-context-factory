@@ -20,7 +20,7 @@ tags: [task, scripts, ci, cron, cleanup]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/cli-cleanup-and-script-automation-2026-12-17/CONTEXT.md)
 - **Accepted ADRs:** [`ADR-0003`](../../adr/ADR-0003-scripts-automation-and-cli-removal.md)
-- **Governing Rules & Principles:** [`pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`module-and-imports.md`](../../../.rules/typescript/common/module-and-imports.md), [`error-handling.md`](../../../.rules/typescript/common/error-handling.md), [`kiss.md`](../../../.principles/kiss.md), [`single-responsibility.md`](../../../.principles/single-responsibility.md)
+- **Governing Rules & Principles:** [`pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`type-safety.md`](../../../rules/typescript/common/type-safety.md), [`module-and-imports.md`](../../../rules/typescript/common/module-and-imports.md), [`error-handling.md`](../../../rules/typescript/common/error-handling.md), [`kiss.md`](../../../principles/kiss.md), [`single-responsibility.md`](../../../principles/single-responsibility.md)
 
 ## 2. Branch Allocation
 
@@ -35,7 +35,7 @@ tags: [task, scripts, ci, cron, cleanup]
 | Phase | File                                                                                       | Goal                                                                                         | Depends On | Verification                                                                                                                         | Status |
 | ----- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------ |
 | `01`  | [`01-migrate-validators-and-scripts.md`](./01-migrate-validators-and-scripts.md)           | Migrate validators + add `validate.ts`, `sync-skills.ts`, `check-staleness.ts` in `scripts/` | `—`        | `pnpm typecheck && pnpm validate && pnpm check:staleness && pnpm sync-skills -- --dry-run`                                           | `done` |
-| `02`  | [`02-remove-app-cli-and-populate-sources.md`](./02-remove-app-cli-and-populate-sources.md) | Delete `app/` + `dist/` and populate canonical `sources` on all 8 `.principles/*.md` files   | `01`       | `test ! -d app && test ! -d dist && pnpm typecheck && pnpm validate:strict && pnpm format:check`                                     | `done` |
+| `02`  | [`02-remove-app-cli-and-populate-sources.md`](./02-remove-app-cli-and-populate-sources.md) | Delete `app/` + `dist/` and populate canonical `sources` on all 8 `principles/*.md` files    | `01`       | `test ! -d app && test ! -d dist && pnpm typecheck && pnpm validate:strict && pnpm format:check`                                     | `done` |
 | `03`  | [`03-ci-daily-cron-and-release-workflows.md`](./03-ci-daily-cron-and-release-workflows.md) | Update `ci.yml` & `release.yml` for zero-build strict checks and add `daily-maintenance.yml` | `02`       | `pnpm format:check && pnpm typecheck && pnpm validate:strict && pnpm check:staleness`                                                | `done` |
 | `04`  | [`04-docs-rules-skills-and-eval-cleanup.md`](./04-docs-rules-skills-and-eval-cleanup.md)   | Reconcile all stale `app/`/`ctx`/`tcf`/`build` references across docs, rules, skills & evals | `01`–`03`  | `pnpm typecheck && pnpm format:check && pnpm validate:strict && pnpm check:staleness && pnpm sync-skills -- --targets all --dry-run` | `done` |
 
@@ -43,7 +43,7 @@ tags: [task, scripts, ci, cron, cleanup]
 
 - Native Node TS execution requires erasable TypeScript syntax (`erasableSyntaxOnly: true`, explicit `.ts` relative imports, `import type` for type-only imports) and Node ≥ 22.18 / 24 (`package.json` `engines.node`).
 - `scripts/validate.ts` and `scripts/sync-skills.ts` must resolve `factoryRoot` from `import.meta.dirname` / `import.meta.url` (not `dist/`) so running from a downstream host repo via `.context-factory/scripts/sync-skills.ts` works reliably.
-- Phase 04 edits to `.skills/engineering/ui-ux/SKILL.md` must preserve its ≤ 120-line budget and valid relative links.
+- Phase 04 edits to `skills/engineering/ui-ux/SKILL.md` must preserve its ≤ 120-line budget and valid relative links.
 
 ## 5. Approval & Completion Gate
 

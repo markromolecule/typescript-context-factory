@@ -1,6 +1,7 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 
+import { FACTORY_LAYOUT } from "../config/layout.ts";
 import type { DocumentKind } from "../types/validation.ts";
 import { pathExists, toPosixRelative, walkFiles } from "../utils/fs.ts";
 
@@ -9,23 +10,23 @@ import { pathExists, toPosixRelative, walkFiles } from "../utils/fs.ts";
  * and validate against `schemas/index.schema.json`.
  */
 export const REQUIRED_INDEX_READMES: readonly string[] = [
-  "README.md",
-  ".agents/README.md",
-  ".evals/README.md",
-  ".github/README.md",
-  ".principles/README.md",
-  ".rules/README.md",
-  ".rules/global/README.md",
-  ".rules/typescript/README.md",
-  ".skills/README.md",
-  ".templates/README.md",
-  "docs/README.md",
-  "docs/adr/README.md",
-  "docs/context/README.md",
-  "docs/guide/README.md",
-  "docs/tasks/README.md",
-  "schemas/README.md",
-  "scripts/README.md",
+  FACTORY_LAYOUT.roots.readme,
+  `${FACTORY_LAYOUT.roots.agents}/README.md`,
+  `${FACTORY_LAYOUT.roots.evals}/README.md`,
+  `${FACTORY_LAYOUT.roots.github}/README.md`,
+  `${FACTORY_LAYOUT.roots.principles}/README.md`,
+  `${FACTORY_LAYOUT.roots.rules}/README.md`,
+  `${FACTORY_LAYOUT.roots.rules}/global/README.md`,
+  `${FACTORY_LAYOUT.roots.rules}/typescript/README.md`,
+  `${FACTORY_LAYOUT.roots.skills}/README.md`,
+  `${FACTORY_LAYOUT.roots.templates}/README.md`,
+  `${FACTORY_LAYOUT.roots.docs}/README.md`,
+  `${FACTORY_LAYOUT.roots.docs}/adr/README.md`,
+  `${FACTORY_LAYOUT.roots.docs}/context/README.md`,
+  `${FACTORY_LAYOUT.roots.docs}/guide/README.md`,
+  `${FACTORY_LAYOUT.roots.docs}/tasks/README.md`,
+  `${FACTORY_LAYOUT.roots.schemas}/README.md`,
+  `${FACTORY_LAYOUT.roots.scripts}/README.md`,
 ];
 
 export interface DocumentGroup {
@@ -73,7 +74,7 @@ export async function listImmediateSubdirectories(
 }
 
 /**
- * Lists all `<agent>/AGENT.md` specification files under `.agents/`.
+ * Lists all `<agent>/AGENT.md` specification files under `agents/`.
  */
 export async function listAgentSpecFiles(agentsDir: string): Promise<string[]> {
   if (!(await pathExists(agentsDir))) {
@@ -96,15 +97,15 @@ export async function listAgentSpecFiles(agentsDir: string): Promise<string[]> {
 }
 
 /**
- * Recursively discovers all `SKILL.md` files under `.skills/`.
+ * Recursively discovers all `SKILL.md` files under `skills/`.
  */
 export async function listSkillFiles(skillsDir: string): Promise<string[]> {
   return walkFiles(skillsDir, (name) => name === "SKILL.md");
 }
 
 /**
- * Recursively discovers all JSON eval suites under `.evals/`, excluding
- * generated run artifacts under `.evals/results/`.
+ * Recursively discovers all JSON eval suites under `evals/`, excluding
+ * generated run artifacts under `evals/results/`.
  */
 export async function listEvalJsonFiles(evalsDir: string): Promise<string[]> {
   return walkFiles(
@@ -116,14 +117,16 @@ export async function listEvalJsonFiles(evalsDir: string): Promise<string[]> {
 
 /**
  * Dynamically discovers every `README.md` across the repository (excluding
- * generated `.evals/results/`, `node_modules/`, `.git/`, and `dist/`).
+ * generated `evals/results/`, `node_modules/`, `.git/`, and `dist/`).
  */
 export async function listIndexReadmes(rootDir: string): Promise<string[]> {
   return walkFiles(
     rootDir,
     (name, fullPath) =>
       name === "README.md" &&
-      !toPosixRelative(rootDir, fullPath).startsWith(".evals/results/"),
+      !toPosixRelative(rootDir, fullPath).startsWith(
+        `${FACTORY_LAYOUT.roots.evals}/results/`,
+      ),
   );
 }
 
@@ -137,32 +140,40 @@ export async function discoverRepositoryDocuments(
   return [
     {
       kind: "principle",
-      files: await listFlatMarkdownFiles(path.resolve(rootDir, ".principles")),
+      files: await listFlatMarkdownFiles(
+        path.resolve(rootDir, FACTORY_LAYOUT.roots.principles),
+      ),
     },
     {
       kind: "global-rule",
       files: await listFlatMarkdownFiles(
-        path.resolve(rootDir, ".rules/global"),
+        path.resolve(rootDir, FACTORY_LAYOUT.roots.rules, "global"),
       ),
     },
     {
       kind: "typescript-rule",
       files: await walkFiles(
-        path.resolve(rootDir, ".rules/typescript"),
+        path.resolve(rootDir, FACTORY_LAYOUT.roots.rules, "typescript"),
         (name) => name.endsWith(".md") && name !== "README.md",
       ),
     },
     {
       kind: "agent",
-      files: await listAgentSpecFiles(path.resolve(rootDir, ".agents")),
+      files: await listAgentSpecFiles(
+        path.resolve(rootDir, FACTORY_LAYOUT.roots.agents),
+      ),
     },
     {
       kind: "skill",
-      files: await listSkillFiles(path.resolve(rootDir, ".skills")),
+      files: await listSkillFiles(
+        path.resolve(rootDir, FACTORY_LAYOUT.roots.skills),
+      ),
     },
     {
       kind: "eval",
-      files: await listEvalJsonFiles(path.resolve(rootDir, ".evals")),
+      files: await listEvalJsonFiles(
+        path.resolve(rootDir, FACTORY_LAYOUT.roots.evals),
+      ),
     },
     {
       kind: "index",

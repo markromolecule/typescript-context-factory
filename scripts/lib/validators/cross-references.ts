@@ -1,4 +1,8 @@
 import type { DocumentValidationResult } from "../types/validation.ts";
+import { FACTORY_LAYOUT } from "../config/layout.ts";
+
+const PRINCIPLES_ROOT = `${FACTORY_LAYOUT.roots.principles}/`;
+const TYPESCRIPT_RULES_ROOT = `${FACTORY_LAYOUT.roots.rules}/typescript/`;
 
 /**
  * Records a validation finding on `doc` and marks the document invalid.
@@ -13,8 +17,8 @@ function recordFinding(
 }
 
 /**
- * Enforces bidirectional consistency between `.principles/` (`appliesTo`)
- * and `.rules/typescript/` (`principles`):
+ * Enforces bidirectional consistency between `principles/` (`appliesTo`)
+ * and `rules/typescript/` (`principles`):
  * - Every principle referenced by a TypeScript rule must exist and list that rule.
  * - Every TypeScript rule listed by a principle must exist and list that principle.
  */
@@ -58,7 +62,7 @@ export function validatePrincipleRuleCrossReferences(
     }
 
     for (const rulePath of rulePaths) {
-      if (!rulePath.startsWith(".rules/typescript/")) {
+      if (!rulePath.startsWith(TYPESCRIPT_RULES_ROOT)) {
         continue;
       }
       const referencedPrinciples = rulePrinciples.get(rulePath);
@@ -81,7 +85,7 @@ export function validatePrincipleRuleCrossReferences(
 
 /**
  * Enforces parity between YAML frontmatter cross-reference lists and Markdown
- * body links inside `.principles/*.md` (`appliesTo`) and `.rules/typescript/`
+ * body links inside `principles/*.md` (`appliesTo`) and `rules/typescript/`
  * (`principles`) so human-readable cross-references never drift from metadata.
  */
 export function validatePrincipleRuleBodyParity(
@@ -101,12 +105,12 @@ export function validatePrincipleRuleBodyParity(
     }
 
     const bodyTsRules = new Set(
-      [...bodyLinks].filter((link) => link.startsWith(".rules/typescript/")),
+      [...bodyLinks].filter((link) => link.startsWith(TYPESCRIPT_RULES_ROOT)),
     );
 
     for (const rulePath of appliesTo) {
       if (
-        rulePath.startsWith(".rules/typescript/") &&
+        rulePath.startsWith(TYPESCRIPT_RULES_ROOT) &&
         !bodyTsRules.has(rulePath)
       ) {
         recordFinding(
@@ -138,7 +142,8 @@ export function validatePrincipleRuleBodyParity(
     const bodyPrinciples = new Set(
       [...bodyLinks].filter(
         (link) =>
-          link.startsWith(".principles/") && link !== ".principles/README.md",
+          link.startsWith(PRINCIPLES_ROOT) &&
+          link !== `${PRINCIPLES_ROOT}README.md`,
       ),
     );
 
@@ -165,8 +170,8 @@ export function validatePrincipleRuleBodyParity(
 }
 
 /**
- * Enforces bidirectional consistency between `.agents/<name>/AGENT.md`
- * (`skills` and `consultedSkills`) and `.skills/` (`SKILL.md` agent links):
+ * Enforces bidirectional consistency between `agents/<name>/AGENT.md`
+ * (`skills` and `consultedSkills`) and `skills/` (`SKILL.md` agent links):
  * - An agent must not list the same skill in both `skills` and `consultedSkills`.
  * - Every skill listed in `skills` or `consultedSkills` must exist and link back.
  * - Every agent linked by a skill must exist and list that skill in `skills` or `consultedSkills`.
@@ -269,8 +274,8 @@ export function validateAgentSkillCrossReferences(
 }
 
 /**
- * Ensures every registered rule under `.rules/` is owned or enforced by at
- * least one agent in `.agents/<name>/AGENT.md` (`rules:`), preventing orphaned rules.
+ * Ensures every registered rule under `rules/` is owned or enforced by at
+ * least one agent in `agents/<name>/AGENT.md` (`rules:`), preventing orphaned rules.
  */
 export function validateAgentRuleCoverage(
   documents: DocumentValidationResult[],

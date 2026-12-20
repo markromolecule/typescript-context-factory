@@ -15,7 +15,7 @@ import { resolveFactoryRoot } from "../lib/utils/paths.ts";
 test("extractRelativeMarkdownLinks ignores external URLs, anchors, and fenced code blocks", () => {
   const md = [
     "# Sample",
-    "- [Rule](../.rules/global/git-commit.md#section)",
+    "- [Rule](../rules/global/git-commit.md#section)",
     "- [Web](https://example.com)",
     "- [Anchor](#local)",
     "```markdown",
@@ -24,15 +24,15 @@ test("extractRelativeMarkdownLinks ignores external URLs, anchors, and fenced co
   ].join("\n");
 
   assert.deepEqual(extractRelativeMarkdownLinks(md), [
-    "../.rules/global/git-commit.md",
+    "../rules/global/git-commit.md",
   ]);
 });
 
 test("rewritePortableMarkdownLinks emits relative paths for project-scoped submodule installs and preserves code blocks", () => {
   const hostRoot = "/repo";
   const factoryRoot = "/repo/.context-factory";
-  const sourceSkillDir = path.join(factoryRoot, ".skills/productivity/context");
-  const siblingSkillDir = path.join(factoryRoot, ".skills/productivity/plan");
+  const sourceSkillDir = path.join(factoryRoot, "skills/productivity/context");
+  const siblingSkillDir = path.join(factoryRoot, "skills/productivity/plan");
   const destSkillsRoot = path.join(hostRoot, ".claude/skills");
 
   const skillNameBySourceDir = new Map([
@@ -43,13 +43,13 @@ test("rewritePortableMarkdownLinks emits relative paths for project-scoped submo
   const input = [
     "---",
     "name: context",
-    "compatibility: Requires .templates/CONTEXT.md and .skills/productivity/plan/SKILL.md",
+    "compatibility: Requires templates/CONTEXT.md and skills/productivity/plan/SKILL.md",
     "---",
     "",
-    "See [template](../../../.templates/CONTEXT.md) and [plan](../plan/SKILL.md#steps).",
+    "See [template](../../../templates/CONTEXT.md) and [plan](../plan/SKILL.md#steps).",
     "Run `node <factory>/scripts/check-gates.ts --gate pre-plan --context CONTEXT.md`.",
     "```markdown",
-    "Keep [example](../../../.templates/CONTEXT.md) and `node <factory>/scripts/check-gates.ts` untouched inside code blocks.",
+    "Keep [example](../../../templates/CONTEXT.md) and `node <factory>/scripts/check-gates.ts` untouched inside code blocks.",
     "```",
   ].join("\n");
 
@@ -65,11 +65,11 @@ test("rewritePortableMarkdownLinks emits relative paths for project-scoped submo
 
   assert.match(
     output,
-    /compatibility: Requires \.context-factory\/\.templates\/CONTEXT\.md and \.claude\/skills\/plan\/SKILL\.md/,
+    /compatibility: Requires \.context-factory\/templates\/CONTEXT\.md and \.claude\/skills\/plan\/SKILL\.md/,
   );
   assert.match(
     output,
-    /\[template\]\(\.\.\/\.\.\/\.\.\/\.context-factory\/\.templates\/CONTEXT\.md\)/,
+    /\[template\]\(\.\.\/\.\.\/\.\.\/\.context-factory\/templates\/CONTEXT\.md\)/,
   );
   assert.match(output, /\[plan\]\(\.\.\/plan\/SKILL\.md#steps\)/);
   assert.match(
@@ -78,17 +78,17 @@ test("rewritePortableMarkdownLinks emits relative paths for project-scoped submo
   );
   assert.match(
     output,
-    /Keep \[example\]\(\.\.\/\.\.\/\.\.\/\.templates\/CONTEXT\.md\) and `node <factory>\/scripts\/check-gates\.ts` untouched inside code blocks\./,
+    /Keep \[example\]\(\.\.\/\.\.\/\.\.\/templates\/CONTEXT\.md\) and `node <factory>\/scripts\/check-gates\.ts` untouched inside code blocks\./,
   );
 });
 
 test("rewritePortableMarkdownLinks strips <factory>/ prefix when syncing inside the factory repo itself", () => {
   const factoryRoot = "/repo";
-  const sourceSkillDir = path.join(factoryRoot, ".skills/productivity/execute");
+  const sourceSkillDir = path.join(factoryRoot, "skills/productivity/execute");
   const destSkillsRoot = path.join(factoryRoot, ".claude/skills");
 
   const output = rewritePortableMarkdownLinks(
-    "---\nname: execute\ncompatibility: Requires .rules/global/git-commit.md\n---\n\nRun `node <factory>/scripts/check-gates.ts --gate pre-execute --task TASK.md`.",
+    "---\nname: execute\ncompatibility: Requires rules/global/git-commit.md\n---\n\nRun `node <factory>/scripts/check-gates.ts --gate pre-execute --task TASK.md`.",
     {
       sourceFilePath: path.join(sourceSkillDir, "SKILL.md"),
       factoryRoot,
@@ -100,10 +100,7 @@ test("rewritePortableMarkdownLinks strips <factory>/ prefix when syncing inside 
     },
   );
 
-  assert.match(
-    output,
-    /compatibility: Requires \.rules\/global\/git-commit\.md/,
-  );
+  assert.match(output, /compatibility: Requires rules\/global\/git-commit\.md/);
   assert.match(
     output,
     /`node scripts\/check-gates\.ts --gate pre-execute --task TASK\.md`/,
@@ -113,11 +110,11 @@ test("rewritePortableMarkdownLinks strips <factory>/ prefix when syncing inside 
 
 test("rewritePortableMarkdownLinks anchors factory assets to absolute paths for global installs", () => {
   const factoryRoot = "/opt/typescript-context-factory";
-  const sourceSkillDir = path.join(factoryRoot, ".skills/productivity/ship");
+  const sourceSkillDir = path.join(factoryRoot, "skills/productivity/ship");
   const destSkillsRoot = "/home/dev/.claude/skills";
 
   const output = rewritePortableMarkdownLinks(
-    "---\nname: ship\ncompatibility: Requires .rules/global/git-commit.md\n---\n\nFollow [git](../../../.rules/global/git-commit.md) and run `node <factory>/scripts/check-gates.ts --gate pre-ship`.",
+    "---\nname: ship\ncompatibility: Requires rules/global/git-commit.md\n---\n\nFollow [git](../../../rules/global/git-commit.md) and run `node <factory>/scripts/check-gates.ts --gate pre-ship`.",
     {
       sourceFilePath: path.join(sourceSkillDir, "SKILL.md"),
       factoryRoot,
@@ -130,11 +127,11 @@ test("rewritePortableMarkdownLinks anchors factory assets to absolute paths for 
 
   assert.match(
     output,
-    /compatibility: Requires \/opt\/typescript-context-factory\/\.rules\/global\/git-commit\.md/,
+    /compatibility: Requires \/opt\/typescript-context-factory\/rules\/global\/git-commit\.md/,
   );
   assert.match(
     output,
-    /\[git\]\(\/opt\/typescript-context-factory\/\.rules\/global\/git-commit\.md\)/,
+    /\[git\]\(\/opt\/typescript-context-factory\/rules\/global\/git-commit\.md\)/,
   );
   assert.match(
     output,

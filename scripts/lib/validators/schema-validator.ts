@@ -5,21 +5,24 @@ import Ajv2020Module from "ajv/dist/2020.js";
 import addFormatsModule from "ajv-formats";
 import type { ErrorObject, ValidateFunction } from "ajv";
 
+import { FACTORY_LAYOUT } from "../config/layout.ts";
 import type { DocumentKind, SchemaFinding } from "../types/validation.ts";
 
 // Handle CJS/ESM default-export interop under NodeNext module resolution.
 const Ajv2020 = Ajv2020Module.default ?? Ajv2020Module;
 const addFormats = addFormatsModule.default ?? addFormatsModule;
 
+const SCHEMA_ROOT = FACTORY_LAYOUT.roots.schemas;
+
 /** Canonical Draft 2020-12 JSON Schema path for each repository document kind. */
 export const SCHEMA_FILES: Record<DocumentKind, string> = {
-  principle: "schemas/principles.schema.json",
-  "global-rule": "schemas/global-rule.schema.json",
-  "typescript-rule": "schemas/typescript-rule.schema.json",
-  agent: "schemas/agent.schema.json",
-  skill: "schemas/skill.schema.json",
-  eval: "schemas/eval.schema.json",
-  index: "schemas/index.schema.json",
+  principle: `${SCHEMA_ROOT}/principles.schema.json`,
+  "global-rule": `${SCHEMA_ROOT}/global-rule.schema.json`,
+  "typescript-rule": `${SCHEMA_ROOT}/typescript-rule.schema.json`,
+  agent: `${SCHEMA_ROOT}/agent.schema.json`,
+  skill: `${SCHEMA_ROOT}/skill.schema.json`,
+  eval: `${SCHEMA_ROOT}/eval.schema.json`,
+  index: `${SCHEMA_ROOT}/index.schema.json`,
 };
 
 export interface CompiledSchemaRegistry {

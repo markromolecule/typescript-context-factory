@@ -28,7 +28,7 @@ contextMap: ../CONTEXT-MAP.md
 | Actor / System | Permissions / Authority                                                          | Boundary Touched                            |
 | -------------- | -------------------------------------------------------------------------------- | ------------------------------------------- |
 | User / Author  | Asks questions, aligns goals, approves `CONTEXT.md` / ADRs / `TASK.md`           | Chat turns, `docs/context/`, `docs/tasks/`  |
-| AI Agent       | Read-only on Q&A/alignment; routes changes via `/context` or explicit override   | `AGENTS.md`, `CLAUDE.md`, `.skills/`        |
+| AI Agent       | Read-only on Q&A/alignment; routes changes via `/context` or explicit override   | `AGENTS.md`, `CLAUDE.md`, `skills/`         |
 | `sync-skills`  | Rewrites Markdown links, `compatibility:`, and `<factory>/` on skill export      | `scripts/lib/utils/markdown-links.ts`       |
 | `validate.ts`  | Validates schemas, index completeness, and links in root agent instruction files | `scripts/lib/validators/index-integrity.ts` |
 
@@ -43,10 +43,10 @@ contextMap: ../CONTEXT-MAP.md
   - Update `docs/guide/submodule-setup.md` with a copy-ready host `AGENTS.md` / `CLAUDE.md` intent-gating snippet, and update root `README.md` for discoverability.
   - Extend `scripts/lib/validators/index-integrity.ts` (and unit tests) to validate relative Markdown links in root `AGENTS.md` and `CLAUDE.md` when present.
   - Rewrite `<factory>/` placeholders in `scripts/lib/utils/markdown-links.ts` (submodule `.context-factory/`, in-repo `scripts/`, global `<abs>/`) while preserving fenced code blocks + add unit/E2E tests.
-  - Remove _"when available"_ hedging on `check-gates.ts` and `resolve-context.ts` in `.skills/productivity/{plan,execute,ship}/SKILL.md` and `.skills/engineering/review/SKILL.md`.
+  - Remove _"when available"_ hedging on `check-gates.ts` and `resolve-context.ts` in `skills/productivity/{plan,execute,ship}/SKILL.md` and `skills/engineering/review/SKILL.md`.
 - **Non-Goals (Explicitly Excluded):**
-  - Multi-client `.rules/` exporter (`.cursor/rules/*.mdc`, `.claude/rules/*.md`) — Codex/ADE `/` and `@` discovery already works.
-  - Reusable `.templates/AGENTS.md` file — copy-ready host snippet in `docs/guide/submodule-setup.md` avoids extra template surface area.
+  - Multi-client `rules/` exporter (`.cursor/rules/*.mdc`, `.claude/rules/*.md`) — Codex/ADE `/` and `@` discovery already works.
+  - Reusable `templates/AGENTS.md` file — copy-ready host snippet in `docs/guide/submodule-setup.md` avoids extra template surface area.
   - Executable LLM eval harness or vendor-specific `hooks.json` runtime hooks — defer until proven needed.
 
 ## 4. Key Scenarios & Recovery
@@ -67,10 +67,10 @@ contextMap: ../CONTEXT-MAP.md
 | ----------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------- |
 | `AGENTS.md`, `CLAUDE.md`                        | `new`      | Root instruction entrypoints (single source in `AGENTS.md`, thin pointer in `CLAUDE.md`). |
 | `scripts/lib/utils/markdown-links.ts:170-257`   | `verified` | Rewrites Markdown links & `compatibility:`, not `<factory>/` command prefixes.            |
-| `.skills/productivity/plan/SKILL.md:32,47`      | `verified` | Uses `<factory>/` with _"when available"_ hedging on `check-gates`/`resolve-context`.     |
-| `.skills/productivity/execute/SKILL.md:19,29`   | `verified` | Uses `<factory>/` with _"When available"_ on `pre-execute` gate.                          |
-| `.skills/engineering/review/SKILL.md:22`        | `verified` | Uses `<factory>/` with _"when available"_ on `resolve-context.ts --diff`.                 |
-| `.skills/productivity/ship/SKILL.md:35`         | `verified` | Uses `<factory>/` with _"when available"_ on `pre-ship` gate.                             |
+| `skills/productivity/plan/SKILL.md:32,47`       | `verified` | Uses `<factory>/` with _"when available"_ hedging on `check-gates`/`resolve-context`.     |
+| `skills/productivity/execute/SKILL.md:19,29`    | `verified` | Uses `<factory>/` with _"When available"_ on `pre-execute` gate.                          |
+| `skills/engineering/review/SKILL.md:22`         | `verified` | Uses `<factory>/` with _"when available"_ on `resolve-context.ts --diff`.                 |
+| `skills/productivity/ship/SKILL.md:35`          | `verified` | Uses `<factory>/` with _"when available"_ on `pre-ship` gate.                             |
 | `docs/guide/submodule-setup.md:95-106`          | `verified` | Existing host `AGENTS.md`/`CLAUDE.md` snippet lacks intent-gating guardrails.             |
 | `scripts/lib/validators/index-integrity.ts:327` | `verified` | Validates README & guide links; natural hook to validate root agent instruction links.    |
 

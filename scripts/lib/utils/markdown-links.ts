@@ -1,5 +1,6 @@
 import path from "node:path";
 
+import { FACTORY_LAYOUT } from "../config/layout.ts";
 import { toPosix } from "./fs.ts";
 
 /**
@@ -12,11 +13,19 @@ const MARKDOWN_LINK_PATTERN = /\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g;
  */
 const FENCED_CODE_BLOCK_PATTERN = /^```[\s\S]*?^```/gm;
 
-/**
- * Matches dot-prefixed factory asset paths inside a `compatibility:` frontmatter line.
- */
-const COMPATIBILITY_PATH_PATTERN =
-  /(?<![A-Za-z0-9._/-])\.(?:templates|rules|skills|principles|agents)\/[A-Za-z0-9._/-]+/g;
+const COMPATIBILITY_ROOTS = [
+  FACTORY_LAYOUT.roots.templates,
+  FACTORY_LAYOUT.roots.rules,
+  FACTORY_LAYOUT.roots.skills,
+  FACTORY_LAYOUT.roots.principles,
+  FACTORY_LAYOUT.roots.agents,
+].join("|");
+
+/** Matches canonical factory asset paths inside a `compatibility:` line. */
+const COMPATIBILITY_PATH_PATTERN = new RegExp(
+  `(?<![A-Za-z0-9._/-])(?:${COMPATIBILITY_ROOTS})/[A-Za-z0-9._/-]+`,
+  "g",
+);
 
 /**
  * Returns true when a Markdown link target is external or a same-file anchor
@@ -75,12 +84,12 @@ export interface PortableLinkRewriteOptions {
   readonly destSkillsRoot: string;
   /**
    * Host working directory when running project-scoped sync (used to compute
-   * portable `compatibility:` prefixes such as `.context-factory/.templates/...`).
+   * portable `compatibility:` prefixes such as `.context-factory/templates/...`).
    */
   readonly hostRoot?: string;
   /**
-   * When true, links to shared factory assets (`.rules/`, `.principles/`,
-   * `.templates/`, `.agents/`) rewrite to portable relative paths instead of
+   * When true, links to shared factory assets (`rules/`, `principles/`,
+   * `templates/`, `agents/`) rewrite to portable relative paths instead of
    * machine-specific absolute paths.
    */
   readonly preferRelativeFactoryLinks?: boolean;
@@ -112,7 +121,7 @@ function resolveFactoryPathPrefix(options: PortableLinkRewriteOptions): string {
 }
 
 /**
- * Rewrites dot-prefixed factory paths inside a leading YAML frontmatter
+ * Rewrites factory-rooted paths inside a leading YAML frontmatter
  * `compatibility:` line so synced host copies point cleanly to the submodule
  * (or absolute `factoryRoot` on global installs).
  */
@@ -248,7 +257,7 @@ function rewriteLinksInSegment(
  * skill files so they stay valid across project-scoped submodule installs
  * (portable relative paths) and global installs:
  * - Links to sibling skills rewrite to their installed relative path (`../<skill>/...`).
- * - Links to shared factory assets (`.rules/`, `.principles/`, `.templates/`, `.agents/`)
+ * - Links to shared factory assets (`rules/`, `principles/`, `templates/`, `agents/`)
  *   and `<factory>/` command prefixes rewrite to relative paths when
  *   `preferRelativeFactoryLinks` is true, or anchor to absolute `factoryRoot`
  *   on global/out-of-tree installs.

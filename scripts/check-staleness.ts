@@ -7,6 +7,7 @@ import { listFlatMarkdownFiles } from "./lib/loaders/document-discovery.ts";
 import { parseMarkdownFrontmatter } from "./lib/parsers/frontmatter.ts";
 import { todayIsoDate, toPosixRelative, walkFiles } from "./lib/utils/fs.ts";
 import { resolveFactoryRoot } from "./lib/utils/paths.ts";
+import { FACTORY_LAYOUT } from "./lib/config/layout.ts";
 import { getStringField } from "./lib/utils/records.ts";
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -67,7 +68,7 @@ async function checkPrincipleReviews(
   findings: StalenessFinding[],
 ): Promise<number> {
   const principleFiles = await listFlatMarkdownFiles(
-    path.resolve(rootDir, ".principles"),
+    path.resolve(rootDir, FACTORY_LAYOUT.roots.principles),
   );
 
   for (const fullPath of principleFiles) {
@@ -116,7 +117,7 @@ async function checkStaleContexts(
   findings: StalenessFinding[],
 ): Promise<number> {
   const contextFiles = await walkFiles(
-    path.resolve(rootDir, "docs/context"),
+    path.resolve(rootDir, FACTORY_LAYOUT.roots.docs, "context"),
     (name) => name === "CONTEXT.md",
   );
 

@@ -20,7 +20,7 @@ tags: [task, context, grill-with-docs, adr, agents]
 - **Context Map:** [`CONTEXT-MAP.md`](../../context/CONTEXT-MAP.md)
 - **Feature Context:** [`CONTEXT.md`](../../context/grill-context-agent-alignment-2026-12-17/CONTEXT.md)
 - **Accepted ADRs:** [`ADR-0002`](../../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md)
-- **Governing Rules & Principles:** [`1-3-1-rule.md`](../../../.rules/global/1-3-1-rule.md), [`pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`module-and-imports.md`](../../../.rules/typescript/common/module-and-imports.md), [`single-responsibility.md`](../../../.principles/single-responsibility.md), [`open-closed.md`](../../../.principles/open-closed.md), [`kiss.md`](../../../.principles/kiss.md)
+- **Governing Rules & Principles:** [`1-3-1-rule.md`](../../../rules/global/1-3-1-rule.md), [`pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`type-safety.md`](../../../rules/typescript/common/type-safety.md), [`module-and-imports.md`](../../../rules/typescript/common/module-and-imports.md), [`single-responsibility.md`](../../../principles/single-responsibility.md), [`open-closed.md`](../../../principles/open-closed.md), [`kiss.md`](../../../principles/kiss.md)
 
 ## 2. Branch Allocation
 
@@ -34,7 +34,7 @@ tags: [task, context, grill-with-docs, adr, agents]
 
 | Phase | File                                                                                             | Goal                                                                                    | Depends On | Verification                                                                                                                   | Status |
 | ----- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| `01`  | [`01-context-template-and-workflow-skills.md`](./01-context-template-and-workflow-skills.md)     | Add `grill_status` template field & hard stop-and-wait gates across workflow skills     | `—`        | `wc -l .skills/*/*/SKILL.md && pnpm validate && pnpm format:check`                                                             | `done` |
+| `01`  | [`01-context-template-and-workflow-skills.md`](./01-context-template-and-workflow-skills.md)     | Add `grill_status` template field & hard stop-and-wait gates across workflow skills     | `—`        | `wc -l skills/*/*/SKILL.md && pnpm validate && pnpm format:check`                                                              | `done` |
 | `02`  | [`02-core-agent-prompts-and-skill-alignment.md`](./02-core-agent-prompts-and-skill-alignment.md) | Align `pm-agent`↔`adr` bi-link, add `prompts/` parity for `pm` & `architect` agents     | `01`       | `pnpm validate && pnpm format:check`                                                                                           | `done` |
 | `03`  | [`03-agent-integrity-validator.md`](./03-agent-integrity-validator.md)                           | Implement `agent-integrity.ts` validator for registered agent prompts & relative links  | `02`       | `pnpm typecheck && pnpm build && pnpm validate`                                                                                | `done` |
 | `04`  | [`04-evals-guide-and-full-verification.md`](./04-evals-guide-and-full-verification.md)           | Update `context-to-plan` evals, `HOME.md` usage guide, and run full factory check suite | `01`–`03`  | `pnpm typecheck && pnpm build && pnpm format:check && pnpm validate && node dist/cli/index.js install --targets all --dry-run` | `done` |
@@ -42,9 +42,9 @@ tags: [task, context, grill-with-docs, adr, agents]
 ## 4. Risks & Blockers
 
 - Every edited `SKILL.md` must remain ≤ 120 lines (`skill-integrity.ts:12`) and link all files under its `references/` folder.
-- Adding the `pm-agent` link in `adr/SKILL.md` and `.skills/productivity/adr/SKILL.md` in `pm-agent/AGENT.md` must happen together in Phase 02 to satisfy `cross-references.ts` bidirectional validation.
-- Phase 03's `agent-integrity.ts` must only inspect discovered registered agents (`AGENT.md` present) so empty stub dirs (`.agents/db-agent/`, `.agents/devops-agent/`) do not cause false failures.
-- Pre-existing baseline: 8 `.principles/*.md` files currently report `/sources: must NOT have fewer than 1 items` under `pnpm validate:strict`; verify zero findings across all agents, skills, rules, evals, and indexes via `pnpm validate`.
+- Adding the `pm-agent` link in `adr/SKILL.md` and `skills/productivity/adr/SKILL.md` in `pm-agent/AGENT.md` must happen together in Phase 02 to satisfy `cross-references.ts` bidirectional validation.
+- Phase 03's `agent-integrity.ts` must only inspect discovered registered agents (`AGENT.md` present) so empty stub dirs (`agents/db-agent/`, `agents/devops-agent/`) do not cause false failures.
+- Pre-existing baseline: 8 `principles/*.md` files currently report `/sources: must NOT have fewer than 1 items` under `pnpm validate:strict`; verify zero findings across all agents, skills, rules, evals, and indexes via `pnpm validate`.
 
 ## 5. Approval & Completion Gate
 

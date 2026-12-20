@@ -18,7 +18,7 @@ coverage/
 *.generated.*
 
 # Eval outputs & logs
-.evals/results/
+evals/results/
 *.log
 tmp/
 

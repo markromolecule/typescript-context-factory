@@ -39,14 +39,14 @@ test("resolveContextForFiles routes service + prisma files to layer rules, core 
     files: ["src/orders/order.service.ts", "prisma/schema.prisma"],
   });
 
-  assert.ok(resolved.rules.includes(".rules/typescript/api/service-layer.md"));
-  assert.ok(resolved.rules.includes(".rules/typescript/database/schema-db.md"));
-  assert.ok(resolved.rules.includes(".rules/typescript/common/type-safety.md"));
-  assert.ok(!resolved.rules.includes(".rules/typescript/ui/frontend.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/api/service-layer.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/database/schema-db.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/common/type-safety.md"));
+  assert.ok(!resolved.rules.includes("rules/typescript/ui/frontend.md"));
   assert.ok(
-    resolved.principles.includes(".principles/single-responsibility.md"),
+    resolved.principles.includes("principles/single-responsibility.md"),
   );
-  assert.deepEqual(resolved.specialists, [".agents/db-agent/AGENT.md"]);
+  assert.deepEqual(resolved.specialists, ["agents/db-agent/AGENT.md"]);
 });
 
 test("resolveContextForFiles routes UI + GitHub workflow files to ui-ux-agent and devops-agent", async () => {
@@ -57,10 +57,10 @@ test("resolveContextForFiles routes UI + GitHub workflow files to ui-ux-agent an
     includeAlways: false,
   });
 
-  assert.ok(resolved.rules.includes(".rules/typescript/ui/frontend.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/ui/frontend.md"));
   assert.deepEqual(resolved.specialists, [
-    ".agents/devops-agent/AGENT.md",
-    ".agents/ui-ux-agent/AGENT.md",
+    "agents/devops-agent/AGENT.md",
+    "agents/ui-ux-agent/AGENT.md",
   ]);
 });
 
@@ -78,13 +78,13 @@ test("resolveContextForFiles prefixes paths cleanly when invoked from a parent h
 
   assert.ok(
     resolved.rules.includes(
-      `${folderName}/.rules/typescript/api/service-layer.md`,
+      `${folderName}/rules/typescript/api/service-layer.md`,
     ),
   );
   assert.ok(
     (
       resolved.ruleDescriptions[
-        `${folderName}/.rules/typescript/api/service-layer.md`
+        `${folderName}/rules/typescript/api/service-layer.md`
       ] ?? ""
     ).length > 0,
   );
@@ -105,23 +105,23 @@ test("resolveContextForFiles matches Turborepo monorepo paths across apps/* and 
   });
 
   assert.ok(
-    resolved.rules.includes(".rules/typescript/api/module-architecture.md"),
+    resolved.rules.includes("rules/typescript/api/module-architecture.md"),
   );
   assert.ok(
-    resolved.rules.includes(".rules/typescript/api/dto-and-serialization.md"),
+    resolved.rules.includes("rules/typescript/api/dto-and-serialization.md"),
   );
   assert.ok(
-    resolved.rules.includes(".rules/typescript/api/controllers-and-routes.md"),
+    resolved.rules.includes("rules/typescript/api/controllers-and-routes.md"),
   );
-  assert.ok(resolved.rules.includes(".rules/typescript/database/schema-db.md"));
-  assert.ok(resolved.rules.includes(".rules/typescript/hooks/query-hooks.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/database/schema-db.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/hooks/query-hooks.md"));
   assert.ok(
-    resolved.rules.includes(".rules/typescript/common/project-structure.md"),
+    resolved.rules.includes("rules/typescript/common/project-structure.md"),
   );
-  assert.ok(resolved.rules.includes(".rules/typescript/ui/frontend.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/ui/frontend.md"));
   assert.deepEqual(resolved.specialists, [
-    ".agents/db-agent/AGENT.md",
-    ".agents/ui-ux-agent/AGENT.md",
+    "agents/db-agent/AGENT.md",
+    "agents/ui-ux-agent/AGENT.md",
   ]);
 });
 
@@ -134,20 +134,16 @@ test("resolveContextForFiles resolves pre-file layers by domain shortcut and gra
   });
 
   assert.deepEqual(fullStack.layers, ["api", "database", "ui"]);
-  assert.ok(fullStack.rules.includes(".rules/typescript/ui/frontend.md"));
+  assert.ok(fullStack.rules.includes("rules/typescript/ui/frontend.md"));
   assert.ok(
-    fullStack.rules.includes(".rules/typescript/api/module-architecture.md"),
+    fullStack.rules.includes("rules/typescript/api/module-architecture.md"),
   );
-  assert.ok(fullStack.rules.includes(".rules/typescript/api/service-layer.md"));
-  assert.ok(
-    fullStack.rules.includes(".rules/typescript/database/schema-db.md"),
-  );
-  assert.ok(
-    fullStack.rules.includes(".rules/typescript/common/type-safety.md"),
-  );
+  assert.ok(fullStack.rules.includes("rules/typescript/api/service-layer.md"));
+  assert.ok(fullStack.rules.includes("rules/typescript/database/schema-db.md"));
+  assert.ok(fullStack.rules.includes("rules/typescript/common/type-safety.md"));
   assert.deepEqual(fullStack.specialists, [
-    ".agents/db-agent/AGENT.md",
-    ".agents/ui-ux-agent/AGENT.md",
+    "agents/db-agent/AGENT.md",
+    "agents/ui-ux-agent/AGENT.md",
   ]);
 
   const apiOnlyNoAlways = await resolveContextForFiles({
@@ -158,10 +154,10 @@ test("resolveContextForFiles resolves pre-file layers by domain shortcut and gra
   });
 
   assert.ok(
-    apiOnlyNoAlways.rules.includes(".rules/typescript/api/service-layer.md"),
+    apiOnlyNoAlways.rules.includes("rules/typescript/api/service-layer.md"),
   );
   assert.ok(
-    !apiOnlyNoAlways.rules.includes(".rules/typescript/common/type-safety.md"),
+    !apiOnlyNoAlways.rules.includes("rules/typescript/common/type-safety.md"),
   );
   assert.deepEqual(apiOnlyNoAlways.specialists, []);
 
@@ -173,11 +169,11 @@ test("resolveContextForFiles resolves pre-file layers by domain shortcut and gra
   });
   assert.ok(
     controllersOnly.rules.includes(
-      ".rules/typescript/api/controllers-and-routes.md",
+      "rules/typescript/api/controllers-and-routes.md",
     ),
   );
   assert.ok(
-    !controllersOnly.rules.includes(".rules/typescript/api/service-layer.md"),
+    !controllersOnly.rules.includes("rules/typescript/api/service-layer.md"),
   );
 });
 
@@ -202,13 +198,13 @@ test("resolveContextForFiles unions files and layers and formats compact rule de
     layers: ["api"],
   });
 
-  assert.ok(resolved.rules.includes(".rules/typescript/api/service-layer.md"));
-  assert.ok(resolved.rules.includes(".rules/typescript/common/type-safety.md"));
-  assert.deepEqual(resolved.specialists, [".agents/devops-agent/AGENT.md"]);
+  assert.ok(resolved.rules.includes("rules/typescript/api/service-layer.md"));
+  assert.ok(resolved.rules.includes("rules/typescript/common/type-safety.md"));
+  assert.deepEqual(resolved.specialists, ["agents/devops-agent/AGENT.md"]);
 
   const compact = formatResolvedContextCompact(resolved);
-  assert.match(compact, /- \.rules\/typescript\/api\/service-layer\.md — .+/);
-  assert.match(compact, /- \.rules\/typescript\/common\/type-safety\.md — .+/);
+  assert.match(compact, /- rules\/typescript\/api\/service-layer\.md — .+/);
+  assert.match(compact, /- rules\/typescript\/common\/type-safety\.md — .+/);
 });
 
 test("non-backend tests/ folders (e.g. scripts/tests/) do not falsely trigger database rules or db-agent", async () => {
@@ -220,10 +216,10 @@ test("non-backend tests/ folders (e.g. scripts/tests/) do not falsely trigger da
 
   assert.ok(
     !resolved.rules.includes(
-      ".rules/typescript/database/testing-data-access-layer.md",
+      "rules/typescript/database/testing-data-access-layer.md",
     ),
   );
-  assert.ok(!resolved.rules.includes(".rules/typescript/api/testing.md"));
+  assert.ok(!resolved.rules.includes("rules/typescript/api/testing.md"));
   assert.deepEqual(resolved.specialists, []);
 });
 
@@ -241,18 +237,18 @@ test("resolve-context.ts CLI handles --layers --json and exits non-zero on unkno
   assert.deepEqual(getStringListField(parsed, "layers"), ["database", "ui"]);
 
   const rules = getStringListField(parsed, "rules");
-  assert.ok(rules.includes(".rules/typescript/ui/frontend.md"));
-  assert.ok(rules.includes(".rules/typescript/database/schema-db.md"));
+  assert.ok(rules.includes("rules/typescript/ui/frontend.md"));
+  assert.ok(rules.includes("rules/typescript/database/schema-db.md"));
 
   const descriptions = parsed["ruleDescriptions"];
   assert.ok(isRecord(descriptions));
   assert.ok(
-    (getStringField(descriptions, ".rules/typescript/ui/frontend.md") ?? "")
+    (getStringField(descriptions, "rules/typescript/ui/frontend.md") ?? "")
       .length > 0,
   );
   assert.deepEqual(getStringListField(parsed, "specialists"), [
-    ".agents/db-agent/AGENT.md",
-    ".agents/ui-ux-agent/AGENT.md",
+    "agents/db-agent/AGENT.md",
+    "agents/ui-ux-agent/AGENT.md",
   ]);
 
   assert.throws(() => {
@@ -266,7 +262,7 @@ test("resolve-context.ts CLI handles --layers --json and exits non-zero on unkno
 
 test("resolveContextForFiles lazy-loads monorepo-turborepo.md on Turborepo files/layer and skips single-app files", async () => {
   const factoryRoot = resolveFactoryRoot();
-  const monorepoRule = ".rules/typescript/common/monorepo-turborepo.md";
+  const monorepoRule = "rules/typescript/common/monorepo-turborepo.md";
 
   for (const file of [
     "turbo.json",
@@ -293,14 +289,12 @@ test("resolveContextForFiles lazy-loads monorepo-turborepo.md on Turborepo files
     includeAlways: false,
   });
   assert.deepEqual(byLayer.rules, [monorepoRule]);
+  assert.ok(byLayer.principles.includes("principles/single-responsibility.md"));
+  assert.ok(byLayer.principles.includes("principles/dependency-inversion.md"));
   assert.ok(
-    byLayer.principles.includes(".principles/single-responsibility.md"),
+    byLayer.principles.includes("principles/law-of-demeter-tell-dont-ask.md"),
   );
-  assert.ok(byLayer.principles.includes(".principles/dependency-inversion.md"));
-  assert.ok(
-    byLayer.principles.includes(".principles/law-of-demeter-tell-dont-ask.md"),
-  );
-  assert.ok(byLayer.principles.includes(".principles/kiss.md"));
+  assert.ok(byLayer.principles.includes("principles/kiss.md"));
 
   const singleApp = await resolveContextForFiles({
     factoryRoot,

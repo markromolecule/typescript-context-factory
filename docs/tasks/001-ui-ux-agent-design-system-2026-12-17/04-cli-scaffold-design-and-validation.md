@@ -14,7 +14,7 @@ tags: [task, phase, cli, validation]
 
 ## Objective
 
-- Add `ctx scaffold design <project-name>` to stamp repo-root `DESIGN.md` from `.templates/DESIGN.md` in zero tokens, rebuild `dist/`, and verify the entire factory end-to-end.
+- Add `ctx scaffold design <project-name>` to stamp repo-root `DESIGN.md` from `templates/DESIGN.md` in zero tokens, rebuild `dist/`, and verify the entire factory end-to-end.
 
 ## Prerequisites
 
@@ -28,12 +28,12 @@ tags: [task, phase, cli, validation]
   - `app/src/cli/commands/scaffold.command.ts` — Add `scaffoldDesign` handler and `design` subcommand (`ctx scaffold design <name>`), updating `summary`, `usage`, `details`, and error messages.
   - `dist/` — Rebuilt compiled CLI artifacts via `pnpm build`.
 - **Out of Scope:**
-  - Changes to `install.command.ts` or `asset-catalog.ts` (both already auto-discover `.skills/engineering/ui-ux/` and `.templates/DESIGN.md`).
-- **Applicable Rules & Principles:** [`.rules/typescript/common/type-safety.md`](../../../.rules/typescript/common/type-safety.md), [`.rules/typescript/common/error-handling.md`](../../../.rules/typescript/common/error-handling.md), [`.rules/typescript/common/pragmatic-design.md`](../../../.rules/typescript/common/pragmatic-design.md), [`.principles/open-closed.md`](../../../.principles/open-closed.md).
+  - Changes to `install.command.ts` or `asset-catalog.ts` (both already auto-discover `skills/engineering/ui-ux/` and `templates/DESIGN.md`).
+- **Applicable Rules & Principles:** [`rules/typescript/common/type-safety.md`](../../../rules/typescript/common/type-safety.md), [`rules/typescript/common/error-handling.md`](../../../rules/typescript/common/error-handling.md), [`rules/typescript/common/pragmatic-design.md`](../../../rules/typescript/common/pragmatic-design.md), [`principles/open-closed.md`](../../../principles/open-closed.md).
 
 ## Tasks
 
-- [x] `T04-1` — Implement `scaffoldDesign(ctx, rawName, slug, date)` in `app/src/cli/commands/scaffold.command.ts` reading `.templates/DESIGN.md`, substituting `{{project_name}}`, `{{project_slug}}`, and `{{date}}` (or `YYYY-MM-DD`), and writing `<cwd>/DESIGN.md` via `writeNewFile` (never overwriting existing `DESIGN.md`).
+- [x] `T04-1` — Implement `scaffoldDesign(ctx, rawName, slug, date)` in `app/src/cli/commands/scaffold.command.ts` reading `templates/DESIGN.md`, substituting `{{project_name}}`, `{{project_slug}}`, and `{{date}}` (or `YYYY-MM-DD`), and writing `<cwd>/DESIGN.md` via `writeNewFile` (never overwriting existing `DESIGN.md`).
 - [x] `T04-2` — Update `scaffoldCommand` help metadata (`summary`, `usage`, `details`) and switch statement to support `design`.
 - [x] `T04-3` — Run `pnpm build`, `pnpm typecheck`, `pnpm validate:strict`, `pnpm format:check`, `pnpm ctx list agents`, `pnpm ctx list skills`, `pnpm ctx list templates`, `pnpm ctx install --targets all --dry-run`, and a `/tmp` smoke test for `ctx scaffold design` (both fresh creation and overwrite-protection failure).
 
@@ -47,4 +47,4 @@ tags: [task, phase, cli, validation]
 
 ## Risks & Rollback
 
-- Ensure placeholder names in `scaffoldDesign` exactly match placeholders written in `.templates/DESIGN.md` (Phase 01). Revert cleanly via `git checkout -- app/src/cli/commands/scaffold.command.ts dist/`.
+- Ensure placeholder names in `scaffoldDesign` exactly match placeholders written in `templates/DESIGN.md` (Phase 01). Revert cleanly via `git checkout -- app/src/cli/commands/scaffold.command.ts dist/`.

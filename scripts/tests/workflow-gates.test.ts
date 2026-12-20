@@ -11,8 +11,9 @@ import {
   isConventionalCommitSubject,
   isSecretFilename,
 } from "../lib/gates/workflow-gates.ts";
+import { classifyStagedPaths } from "../lib/staged-checks.ts";
 
-test("isConventionalCommitSubject enforces .rules/global/git-commit.md", () => {
+test("isConventionalCommitSubject enforces rules/global/git-commit.md", () => {
   assert.equal(
     isConventionalCommitSubject("feat(scripts): add context resolver"),
     true,
@@ -39,6 +40,34 @@ test("isSecretFilename flags .env and private keys while allowing .env.example",
   assert.equal(isSecretFilename("certs/server.key"), true);
   assert.equal(isSecretFilename(".env.example"), false);
   assert.equal(isSecretFilename("src/config/env.ts"), false);
+});
+
+test("classifyStagedPaths selects format, strict-validation, and secret checks", () => {
+  const checks = classifyStagedPaths([
+    "docs/context/CONTEXT-MAP.md",
+    "scripts/validate.ts",
+    "images/mock.png",
+    ".env.local",
+  ]);
+
+  assert.deepEqual(checks.formatting, [
+    "docs/context/CONTEXT-MAP.md",
+    "scripts/validate.ts",
+  ]);
+  assert.equal(checks.requiresStrictValidation, true);
+  assert.deepEqual(checks.secretPaths, [".env.local"]);
+});
+
+test("ordinary non-content staged changes skip strict validation", () => {
+  const checks = classifyStagedPaths([
+    ".github/workflows/ci.yml",
+    "package.json",
+  ]);
+  assert.equal(checks.requiresStrictValidation, false);
+  assert.deepEqual(checks.formatting, [
+    ".github/workflows/ci.yml",
+    "package.json",
+  ]);
 });
 
 test("checkPrePlanGate blocks pending grill_status and warns on soft line budgets unless strict", async () => {
