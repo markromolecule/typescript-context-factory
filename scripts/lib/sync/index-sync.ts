@@ -1,9 +1,8 @@
-import { readFile, stat, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { collectIndexTargets } from "../loaders/index-targets.ts";
 import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
-import { pathExists } from "../utils/fs.ts";
 import { replaceGeneratedIndexBlock } from "../utils/marked-index.ts";
 import { getStringField } from "../utils/records.ts";
 
@@ -16,6 +15,7 @@ function escapeTableCell(value: string): string {
   return value
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/\s+/g, " ")
+    .replace(/\\/g, "\\\\")
     .replace(/\|/g, "\\|")
     .trim();
 }
@@ -84,25 +84,32 @@ function summarizeTypeScriptFile(raw: string, targetRel: string): string {
   return "TypeScript script module";
 }
 
-async function summarizeTarget(
-  rootDir: string,
-  targetRel: string,
-): Promise<string> {
-  const fullPath = path.resolve(rootDir, targetRel);
-  if (!(await pathExists(fullPath))) {
-    return targetRel;
-  }
-
-  const info = await stat(fullPath);
-  if (info.isDirectory()) {
-    const dirReadme = path.join(fullPath, "README.md");
-    if (await pathExists(dirReadme)) {
-      return summarizeTarget(rootDir, path.posix.join(targetRel, "README.md"));
+async function readFileOrKind(
+  fullPath: string,
+): Promise<
+  | { readonly kind: "file"; readonly content: string }
+  | { readonly kind: "directory" }
+  | { readonly kind: "missing" }
+> {
+  try {
+    const content = await readFile(fullPath, "utf8");
+    return { kind: "file", content };
+  } catch (error: unknown) {
+    const code =
+      typeof error === "object" && error !== null && "code" in error
+        ? error.code
+        : undefined;
+    if (code === "EISDIR") {
+      return { kind: "directory" };
     }
-    return `Directory: \`${targetRel}/\``;
+    if (code === "ENOENT") {
+      return { kind: "missing" };
+    }
+    throw error;
   }
+}
 
-  const raw = await readFile(fullPath, "utf8");
+function summarizeFileContent(targetRel: string, raw: string): string {
   if (targetRel.endsWith(".md")) {
     const parsed = parseMarkdownFrontmatter(raw);
     if (parsed.hasFrontmatter) {
@@ -149,6 +156,29 @@ async function summarizeTarget(
   }
 
   return targetRel;
+}
+
+async function summarizeTarget(
+  rootDir: string,
+  targetRel: string,
+): Promise<string> {
+  const fullPath = path.resolve(rootDir, targetRel);
+  const loaded = await readFileOrKind(fullPath);
+  if (loaded.kind === "missing") {
+    return targetRel;
+  }
+  if (loaded.kind === "directory") {
+    const dirReadmeRel = path.posix.join(targetRel, "README.md");
+    const readmeLoaded = await readFileOrKind(
+      path.resolve(rootDir, dirReadmeRel),
+    );
+    if (readmeLoaded.kind === "file") {
+      return summarizeFileContent(dirReadmeRel, readmeLoaded.content);
+    }
+    return `Directory: \`${targetRel}/\``;
+  }
+
+  return summarizeFileContent(targetRel, loaded.content);
 }
 
 /**

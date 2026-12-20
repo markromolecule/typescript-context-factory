@@ -122,17 +122,22 @@ test("renderIndexTable strips embedded relative Markdown links and escapes pipes
     await mkdir(path.join(rootDir, "rules/global"), { recursive: true });
     await writeFile(
       path.join(rootDir, "rules/global/demo.md"),
-      "---\nname: demo\ndescription: Keep [rules](../rules/README.md) crisp | concise.\n---\n\n# Demo\n",
+      '---\nname: demo\ndescription: "Keep [rules](../rules/README.md) crisp \\\\ | concise."\n---\n\n# Demo\n',
       "utf8",
     );
 
     const table = await renderIndexTable(rootDir, "rules/global/README.md", [
       "rules/global/demo.md",
+      "rules/global/missing.md",
     ]);
     assert.match(table, /\| Entry\s+\| Summary\s+\|/);
     assert.match(
       table,
-      /\| \[`demo\.md`\]\(demo\.md\)\s+\| Keep rules crisp \\\| concise\.\s+\|/,
+      /\| \[`demo\.md`\]\(demo\.md\)\s+\| Keep rules crisp \\\\ \\\| concise\.\s+\|/,
+    );
+    assert.match(
+      table,
+      /\| \[`missing\.md`\]\(missing\.md\)\s+\| rules\/global\/missing\.md\s+\|/,
     );
     assert.doesNotMatch(table, /\.\.\/rules\/README\.md/);
 
