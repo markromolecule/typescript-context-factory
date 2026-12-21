@@ -6,6 +6,7 @@ phase: "{{phase_number}}"
 task_branch: "{{task_branch}}"
 base_commit: "{{base_commit}}"
 status: planned # planned | in-progress | done
+commit: "" # optional short SHA recorded at closeout
 created: "{{date}}"
 tags: [task, phase]
 ---
@@ -38,6 +39,7 @@ tags: [task, phase]
 
 - **Checks:** `{{verification_commands}}`
 - **Test Cases:** {{happy_path_edge_and_failure_cases}}
+- **Atomic Commit:** Phase must pass checks and pre-commit hooks cleanly on its own (scoped `git add <phase-files>`, zero `--no-verify`).
 
 ## Risks & Rollback
 

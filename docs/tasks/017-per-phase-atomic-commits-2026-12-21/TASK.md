@@ -2,7 +2,7 @@
 title: "Per-Phase Atomic Commits & Grouped PR Workflow"
 type: task
 task_id: "017"
-status: approved # draft | approved | in-progress | done
+status: in-progress # draft | approved | in-progress | done
 created: "2026-12-21"
 context_brief: "../../context/per-phase-atomic-commits-2026-12-21/CONTEXT.md"
 target_branch: "main"
@@ -34,7 +34,7 @@ tags: [task, workflow, git, commits, pr]
 
 | Phase | File                                                                                   | Goal                                                                        | Depends On | Verification                                                               | Commit | Status    |
 | ----- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------- | ------ | --------- |
-| `01`  | [`01-templates-and-commit-rule.md`](./01-templates-and-commit-rule.md)                 | Update `TASK.md`, `PHASE.md`, `PR.md` templates & `git-commit.md` rule      | `—`        | `pnpm validate:strict && pnpm format:check`                                | `—`    | `planned` |
+| `01`  | [`01-templates-and-commit-rule.md`](./01-templates-and-commit-rule.md)                 | Update `TASK.md`, `PHASE.md`, `PR.md` templates & `git-commit.md` rule      | `—`        | `pnpm validate:strict && pnpm format:check`                                | `—`    | `done`    |
 | `02`  | [`02-workflow-skills-per-phase-commits.md`](./02-workflow-skills-per-phase-commits.md) | Update `plan`, `execute`, `test`, `review`, `ship`, & `handoff.md` skills   | `01`       | `pnpm validate:strict && pnpm format:check`                                | `—`    | `planned` |
 | `03`  | [`03-agents-guides-and-index-sync.md`](./03-agents-guides-and-index-sync.md)           | Align `architect-agent`, `pr-agent`, `README.md`, `workflow-guide.md`, sync | `02`       | `pnpm typecheck && pnpm test && pnpm validate:strict && pnpm format:check` | `—`    | `planned` |
 

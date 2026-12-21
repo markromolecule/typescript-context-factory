@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "01"
 task_branch: "feat/017-per-phase-atomic-commits"
 base_commit: "f7201a9"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: ""
 created: "2026-12-21"
 tags: [task, phase, templates, git-commit]
@@ -35,9 +35,9 @@ tags: [task, phase, templates, git-commit]
 
 ## Tasks
 
-- [ ] 01.1 — Update `templates/TASK.md` and `templates/PHASE.md` with per-phase commit SHA tracking.
-- [ ] 01.2 — Add **Phase Commits** breakdown table to `templates/PR.md`.
-- [ ] 01.3 — Document per-phase atomic commit & grouped-PR discipline in `rules/global/git-commit.md`.
+- [x] 01.1 — Update `templates/TASK.md` and `templates/PHASE.md` with per-phase commit SHA tracking.
+- [x] 01.2 — Add **Phase Commits** breakdown table to `templates/PR.md`.
+- [x] 01.3 — Document per-phase atomic commit & grouped-PR discipline in `rules/global/git-commit.md`.
 
 ## Verification
 

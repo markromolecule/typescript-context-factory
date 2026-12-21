@@ -17,6 +17,16 @@
 - **Accepted ADRs:** `<link to docs/adr/ADR-NNNN-*.md or None>`
 - **Task Plan:** `<link to TASK.md or Standalone>`
 
+## Phase Commits
+
+| Phase / Stage | Commit  | Summary                                               |
+| ------------- | ------- | ----------------------------------------------------- |
+| `plan`        | `<sha>` | `<optional docs(plan) commit or omit if not created>` |
+| `01`          | `<sha>` | `<Phase 01 Conventional Commit subject>`              |
+| `02`          | `<sha>` | `<Phase 02 Conventional Commit subject>`              |
+| `test/review` | `<sha>` | `<focused test/fix commit(s) if modified, else omit>` |
+| `ship`        | `<sha>` | `<CHANGELOG.md / docs / archive commit if modified>`  |
+
 ## Verification Matrix
 
 | Check / Surface        | Command / Workflow                       | Status             | Notes                   |
