@@ -1,4 +1,4 @@
 interface:
   display_name: "Execute"
-  short_description: "Autonomously execute approved TASK.md phases continuously through testing, review, docs, and branch shipping"
-  default_prompt: "Use $execute to verify HEAD matches task_branch, run Phases 01 through N of the approved TASK.md continuously with targeted per-phase checks and a 3-attempt circuit-breaker, then chain test, review, and ship automatically."
+  short_description: "Execute approved TASK.md phases with 1 atomic Conventional Commit per phase, test/review, and Pre-PR Review Gate"
+  default_prompt: "Use $execute to verify HEAD matches task_branch, commit planning docs if uncommitted, run Phases 01 through N with one hook-passing Conventional Commit per verified phase, chain test and review, and pause at the Pre-PR Review Gate (or auto-ship if explicitly opted in)."

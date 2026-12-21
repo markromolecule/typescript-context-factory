@@ -51,14 +51,14 @@ Before committing or pushing, verify every check exits `0`:
 - **Host check discovery (zero scripts):** Discover and run declared checks from `package.json` and `.github/workflows/*.yml` (typecheck, lint/format, affected tests, build/validators).
 - Mark `TASK.md` `status: done` and check off completed verification gates.
 
-### 3. Audit Commits, Push & Open/Update PR (`templates/PR.md`)
+### 3. Finalize Docs Commit, Audit Phase Commits, Push & Open Grouped PR (`templates/PR.md`)
 
 Follow [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`branching.md`](../plan/references/branching.md), and [`references/pr-workflow.md`](./references/pr-workflow.md):
 
-- Stage only task-related files and create atomic Conventional Commit(s) (`feat:`, `fix:`, `docs:`, etc.; imperative lowercase ≤ 72 chars, no trailing period).
-- Audit `git log --format=%s <base_commit>..HEAD` before pushing; amend locally if any subject fails.
-- **Authorization rule:** Approving `TASK.md` in `plan` pre-authorizes committing, pushing to `origin/<task_branch>`, opening/updating the PR, and running bounded CI/review fix commits (never auto-merging, pushing to `main`, or pushing release tags). When invoked standalone (`/ship`), confirm push/PR authorization first.
-- Push via `git push -u origin <task_branch>` (never force-push, never `--no-verify`), then open (`gh pr create`) or update (`gh pr edit`) the PR with an explicit Conventional Commit `--title` and filled [`templates/PR.md`](../../../templates/PR.md) via `--body-file -`.
+- **Preserve per-phase commits (`ADR-0017`):** Phases `01..N` are already committed atomically by `execute`. Stage **only** remaining ship-stage files (`CHANGELOG.md`, host-first docs, synced indexes/archive, updated `TASK.md` SHAs & `status: done`—never unrelated local edits) and create one final `docs(...)` or `chore(ship): ...` commit only if files changed.
+- Audit **every** commit in `git log --format=%s <base_commit>..HEAD` before pushing; fix any non-conforming subject locally.
+- **Authorization rule:** Confirm push/PR authorization at the Pre-PR Review Gate (or when invoked standalone via `/ship`), unless explicit full auto-ship was authorized at `TASK.md` approval (never auto-merging, pushing to `main`, or pushing release tags).
+- Push all grouped commits via `git push -u origin <task_branch>` (never force-push, never `--no-verify`), then open (`gh pr create`) or update (`gh pr edit`) **one grouped PR** with an explicit Conventional Commit `--title` and filled [`templates/PR.md`](../../../templates/PR.md) (including the **Phase Commits** table from `git log --reverse --format="%h %s" <base_commit>..HEAD`) via `--body-file -`.
 
 ### 4. Watch CI/CD & PR Reviews — Bounded Fix Loop (≤ 3 Iterations)
 

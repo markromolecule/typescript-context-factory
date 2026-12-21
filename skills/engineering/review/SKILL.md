@@ -34,12 +34,12 @@ Evaluate the diff across five lenses:
 ### 3. Auto-Fix Violations & Re-Verify (≤ 3 Attempts)
 
 - **Auto-fix** all `critical` / `high` / localized `medium` findings cleanly (applying [`refactor`](../refactor/SKILL.md) extraction discipline when splitting responsibilities without breaking public contracts).
-- **Re-verify:** After applying fixes, re-run affected [`test`](../test/SKILL.md) suites (adding regression tests for any bug found), `typecheck`, and formatter/linter checks.
+- **Re-verify & commit atomically:** After applying fixes, re-run affected [`test`](../test/SKILL.md) suites (adding regression tests for any bug found), `typecheck`, and formatter/linter checks. If files changed on a phased `task_branch`, stage only the reviewed fix files and create one focused `fix(<scope>): ...` or `refactor(<scope>): ...` Conventional Commit (skip if zero files changed).
 - **Circuit-breaker:** Pause and escalate to the user ONLY if a violation requires an unapproved architectural fork (`adr`) or checks still fail after 3 remediation cycles.
 
 ### 4. Report Concise Review Verdict
 
-Summarize any findings and fixes in a compact `Severity | File:Line | Rule/Principle | Fix / Status` table, then proceed automatically to [`ship`](../../productivity/ship/SKILL.md) when running inside an autonomous `execute` flow.
+Summarize any findings and fixes in a compact `Severity | File:Line | Rule/Principle | Fix / Status` table, then proceed to the Pre-PR Review Gate (`⏸` default in [`execute`](../../productivity/execute/SKILL.md)) or directly to [`ship`](../../productivity/ship/SKILL.md) when full auto-ship was explicitly authorized.
 
 ## Quality Gates
 

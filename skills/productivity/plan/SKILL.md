@@ -43,9 +43,10 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
   - **New Branch Mode:** Verify a clean working tree on a base branch (`main`/`master`/`develop`), capture `target_branch` and `base_commit`, increment `<task#>`, and run `git checkout -b <type>/<task#>-<feature-slug>`. If `HEAD` is on an already-merged or unrelated feature branch, stop and warn per `branching.md` instead of nesting branches.
 - Push upstream (`git push -u origin <task_branch>`) only when authorized by the user.
 
-### 3. Break Work into Sequential Phases
+### 3. Break Work into Sequential, Independently Committable Phases
 
 - Partition the feature into small, independently verifiable phases ordered by dependency (e.g., `01-schema-and-types`, `02-data-and-service`, `03-controller-and-routes`, `04-ui-and-integration`).
+- **Hook-safe slicing (`ADR-0017`):** Every phase MUST keep typecheck, validators, and pre-commit hooks green on its own so `execute` can create one clean Conventional Commit per phase without `--no-verify` or broken intermediate states.
 - Select only the applicable [`rules/typescript/`](../../../rules/typescript/) and [`principles/`](../../../principles/) files for each phase by running `node <factory>/scripts/resolve-context.ts --layers <csv>` (before files exist) or `--files <in-scope-csv>` instead of scanning the full rules folder, and read the matched rules before finalizing phase boundaries.
 - Keep each phase focused on one vertical slice or boundary with explicit `In Scope` / `Out of Scope` paths and exact verification commands.
 
@@ -59,7 +60,9 @@ docs/tasks/<task#>-<feature-name>-<YYYY-MM-DD>/
 ### 5. Present Structured Plan & Wait for Approval (`⏸`)
 
 - Show the user the branch name, created task folder, and a concise phase table (`Phase | File | Goal | Depends On | Verification`).
-- **Stop and wait for explicit user approval** before execution starts. State clearly that approving `TASK.md` launches autonomous [`execute`](../execute/SKILL.md) (`Phase 01 → N → test → review → ship`) and pre-authorizes committing, pushing to `origin/<task_branch>`, and opening/updating a Conventional Commit PR via `gh` (never `main`, never force-push, never auto-merge).
+- **Stop and wait for explicit user approval** before execution starts. Offer two clear execution modes:
+  1. **Default — Pre-PR Review Gate (`ADR-0017`):** `execute` creates an atomic Conventional Commit for each verified phase (`01 → N`), runs `test` and `review` (committing focused fixes only if modified), then **pauses (`⏸`) before `ship`** with a per-phase commit table so the user can review each phase locally before approving the grouped PR.
+  2. **Explicit Full Auto-Ship:** Opt in at `TASK.md` approval to chain straight through `ship` (pushing all per-phase commits to `origin/<task_branch>`, opening/updating 1 grouped Conventional Commit PR via `gh`, and running bounded CI/review fix commits — never `main`, never force-push, never auto-merge, never auto-tag).
 
 ## Quality Gates
 

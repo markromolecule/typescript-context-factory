@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "02"
 task_branch: "feat/017-per-phase-atomic-commits"
 base_commit: "f7201a9"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: ""
 created: "2026-12-21"
 tags: [task, phase, skills, execute, ship]
@@ -36,9 +36,9 @@ tags: [task, phase, skills, execute, ship]
 
 ## Tasks
 
-- [ ] 02.1 — Update `plan/SKILL.md`, `execute/SKILL.md`, and `execute/agents/openai.yaml`.
-- [ ] 02.2 — Update `test/SKILL.md` and `review/SKILL.md` with atomic post-phase commit rules.
-- [ ] 02.3 — Update `ship/SKILL.md`, `ship/references/pr-workflow.md`, and `context/references/handoff.md`.
+- [x] 02.1 — Update `plan/SKILL.md`, `execute/SKILL.md`, and `execute/agents/openai.yaml`.
+- [x] 02.2 — Update `test/SKILL.md` and `review/SKILL.md` with atomic post-phase commit rules.
+- [x] 02.3 — Update `ship/SKILL.md`, `ship/references/pr-workflow.md`, and `context/references/handoff.md`.
 
 ## Verification
 
