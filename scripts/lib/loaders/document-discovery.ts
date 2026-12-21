@@ -13,7 +13,7 @@ export const REQUIRED_INDEX_READMES: readonly string[] = [
   FACTORY_LAYOUT.roots.readme,
   `${FACTORY_LAYOUT.roots.agents}/README.md`,
   `${FACTORY_LAYOUT.roots.evals}/README.md`,
-  `${FACTORY_LAYOUT.roots.github}/README.md`,
+  FACTORY_LAYOUT.roots.githubIndex,
   `${FACTORY_LAYOUT.roots.principles}/README.md`,
   `${FACTORY_LAYOUT.roots.rules}/README.md`,
   `${FACTORY_LAYOUT.roots.rules}/global/README.md`,
@@ -116,18 +116,21 @@ export async function listEvalJsonFiles(evalsDir: string): Promise<string[]> {
 }
 
 /**
- * Dynamically discovers every `README.md` across the repository (excluding
- * generated `evals/results/`, `node_modules/`, `.git/`, and `dist/`).
+ * Dynamically discovers every index `README.md` across the repository plus
+ * `.github/AUTOMATION.md` (excluding generated `evals/results/`, `node_modules/`,
+ * `.git/`, and `dist/`).
  */
 export async function listIndexReadmes(rootDir: string): Promise<string[]> {
-  return walkFiles(
-    rootDir,
-    (name, fullPath) =>
+  return walkFiles(rootDir, (name, fullPath) => {
+    const relPath = toPosixRelative(rootDir, fullPath);
+    if (relPath === FACTORY_LAYOUT.roots.githubIndex) {
+      return true;
+    }
+    return (
       name === "README.md" &&
-      !toPosixRelative(rootDir, fullPath).startsWith(
-        `${FACTORY_LAYOUT.roots.evals}/results/`,
-      ),
-  );
+      !relPath.startsWith(`${FACTORY_LAYOUT.roots.evals}/results/`)
+    );
+  });
 }
 
 /**

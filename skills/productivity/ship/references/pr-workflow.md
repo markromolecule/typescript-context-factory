@@ -19,14 +19,18 @@ Iteration 0 (Preflight) ──► Push & Open/Update PR (templates/PR.md)
   (Never Auto-Merge)          ──► Re-watch (≤ 3 loops)     Diagnostic Brief
 ```
 
-## 1. Iteration 0: Zero-Script Local Preflight & PR Authoring
+## 1. Iteration 0: Zero-Script Local Preflight, `CHANGELOG.md` & PR Authoring
 
-1. **Discover checks from the host repo (zero wrapper scripts):** Inspect `package.json` (`scripts`: `typecheck`, `lint`, `format:check`, `test`, `build`, `validate*`) and `.github/workflows/*.yml` to run the exact checks CI enforces before pushing.
-2. **Verify branch & diff hygiene:**
+1. **Document user-facing changes in `CHANGELOG.md` (`[Unreleased]` only — never tag here):**
+   - Update repo-root `CHANGELOG.md` under `## [Unreleased]` using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) categories (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`).
+   - If the repo has no `CHANGELOG.md`, scaffold it from [`templates/CHANGELOG.md`](../../../../templates/CHANGELOG.md) and drop unused empty placeholder bullets under `[Unreleased]`.
+   - Skip `CHANGELOG.md` edits **only** for non-user-facing formatting/typo-only chores. **Never** promote `[Unreleased]` to a version number or create/push a Git tag during normal PR shipping.
+2. **Discover checks from the host repo (zero wrapper scripts):** Inspect `package.json` (`scripts`: `typecheck`, `lint`, `format:check`, `test`, `build`, `validate*`) and `.github/workflows/*.yml` to run the exact checks CI enforces before pushing.
+3. **Verify branch & diff hygiene:**
    - Confirm `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`).
    - Run `git status --short` and `git diff --stat` — abort if secrets (`.env`, keys, tokens), debug dumps, or unrelated files appear.
    - Audit every branch commit subject (`git log --format=%s <base_commit>..HEAD`) against [`rules/global/git-commit.md`](../../../../rules/global/git-commit.md); amend locally before pushing if any subject fails.
-3. **Push & open/update PR from [`templates/PR.md`](../../../../templates/PR.md):**
+4. **Push & open/update PR from [`templates/PR.md`](../../../../templates/PR.md):**
    - Push cleanly: `git push -u origin <task_branch>` (never force-push, never `--no-verify`).
    - Verify `gh auth status`. Check for an existing PR via `gh pr view --json number,url,title`.
    - Author an explicit Conventional Commit PR title (`<type>(<optional-scope>): <imperative lowercase subject>`, ≤ 72 chars, no trailing period) and fill [`templates/PR.md`](../../../../templates/PR.md) via stdin (`--body-file -`) so zero temp files remain in the workspace:
@@ -94,4 +98,29 @@ Include only: `PR URL`, `Iteration Count`, `Failing Check / Review Link`, `Key L
 Once all required CI/CD and PR checks pass, `mergeStateStatus` has no drift/conflicts, and actionable review comments are resolved:
 
 1. Update the PR body's **Verification Matrix** and **Merge-Readiness Checklist** via `gh pr edit --body-file -` to reflect final passing CI checks and iteration count.
-2. Report the concise Merge-Ready summary (branch, commit SHAs, docs updated, local + CI check status, PR URL) and **STOP**—wait for the user/maintainer to review and merge. **Never run `gh pr merge` automatically.**
+2. Report the concise Merge-Ready summary (branch, commit SHAs, `CHANGELOG.md` + docs updated, local + CI check status, PR URL) and **STOP**—wait for the user/maintainer to review and merge. **Never run `gh pr merge` or push a Git release tag automatically.**
+
+## 6. Opt-In Release Tagging Workflow (`/ship release vX.Y.Z`)
+
+Run this workflow **only when explicitly requested by the user** (never auto-chained after a feature PR). Tag pushes (`v*.*.*`) commonly trigger production releases, package publishes, or GitHub Release workflows (e.g., `.github/workflows/release.yml`), so every step is guarded:
+
+1. **Verify release preconditions:**
+   - Confirm SemVer tag format (`vX.Y.Z` or prerelease `vX.Y.Z-rc.1`) and verify the tag does not already exist (`git tag -l "vX.Y.Z"` and `git ls-remote --tags origin "refs/tags/vX.Y.Z"`).
+   - Confirm clean working tree on the synced release branch (`git status --short` empty, up to date with `origin/main`).
+   - Confirm `CHANGELOG.md` has non-empty entries under `## [Unreleased]`.
+2. **Prepare release metadata & commit:**
+   - Promote `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD`, leave a fresh empty `## [Unreleased]` section above it, omit empty subsections in `[X.Y.Z]`, and update bottom compare links.
+   - If `package.json` exists with a `version` field, update `"version": "X.Y.Z"` so `v<package.json.version>` matches the release tag cleanly.
+   - Run the repo's local verification checks (`typecheck`, `test`, `format:check`, validators) before committing.
+   - Create a release-prep commit (via a release PR if `main` is branch-protected, or directly if authorized): `chore(release): prepare vX.Y.Z`.
+3. **Create annotated Git tag & STOP before pushing (`⏸` Hard Gate):**
+   ```bash
+   git tag -a "vX.Y.Z" -m "Release vX.Y.Z"
+   git show --no-patch "vX.Y.Z"
+   ```
+   - **STOP and ask the user for explicit confirmation** showing the tag name, target commit SHA, `CHANGELOG.md` release notes, and any tag-triggered CI/CD workflow (`.github/workflows/release.yml`) that will fire.
+   - Only after explicit confirmation, push the tag:
+     ```bash
+     git push origin "vX.Y.Z"
+     ```
+   - Optionally watch the release workflow (`gh run list --limit 3` / `gh run watch`) and report the published GitHub Release URL.
