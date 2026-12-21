@@ -1,7 +1,7 @@
 ---
 feature: per-phase-atomic-commits
 date: 2026-12-21
-status: ready # draft | grilling | ready | shipped | archived
+status: shipped
 grill_status: completed # pending | completed | user-opted-out
 owner: pm-agent
 reviewers: [architect-agent]

@@ -10,9 +10,8 @@ updated: 2026-12-21
 
 ## Active Feature Contexts
 
-| Feature                    | Status  | Context Brief                                                    | Task Plan                                                             | Task Branch                         | Owner Agent |
-| -------------------------- | ------- | ---------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- | ----------- |
-| `per-phase-atomic-commits` | `ready` | [`CONTEXT.md`](./per-phase-atomic-commits-2026-12-21/CONTEXT.md) | [`TASK.md`](../tasks/017-per-phase-atomic-commits-2026-12-21/TASK.md) | `feat/017-per-phase-atomic-commits` | `pm-agent`  |
+| Feature | Status | Context Brief | Task Plan | Task Branch | Owner Agent |
+| ------- | ------ | ------------- | --------- | ----------- | ----------- |
 
 ## Architecture Decision Records (`docs/adr/`)
 
