@@ -45,7 +45,7 @@ Once Phase N passes its verification checks, **do not stop**—automatically run
 
 1. **Adversarial End-to-End Testing ([`test`](../../engineering/test/SKILL.md)):** Run targeted affected-module & failure-seeking E2E tests (never weaken failing assertions).
 2. **Holistic Rule & Principle Review ([`review`](../../engineering/review/SKILL.md)):** Audit the full branch diff against `rules/typescript/`, `principles/`, bugs, modularity/scalability, and `DESIGN.md`; auto-fix violations and re-run affected tests (≤ 3 attempts).
-3. **Document & Ship ([`ship`](../ship/SKILL.md)):** Update/generate API & feature documentation, run the final verification gate, create Conventional Commit(s), and push to `origin/<task_branch>`.
+3. **Document, Ship & Verify PR ([`ship`](../ship/SKILL.md) via `pr-agent`):** Update/generate host-first API & feature documentation, run local preflight checks, push Conventional Commit(s) to `origin/<task_branch>`, open/update the PR from `templates/PR.md`, watch & iterate on CI/CD and actionable PR reviews (≤ 3 cycles), and stop cleanly at Merge-Ready.
 
 ## Quality Gates
 

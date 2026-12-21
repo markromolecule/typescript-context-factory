@@ -40,7 +40,7 @@ git commit -m "chore: add typescript-context-factory submodule"
 
 ```text
 Pre-Plan (Interactive ⏸):  /context ──► /grill-with-docs ⏸ ──► /adr ⏸ ──► /context (ready ⏸) ──► /plan ⏸
-Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /review ──► /ship (docs + commit + push + PR)
+Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /review ──► /ship (pr-agent: docs + PR + CI/review loop → Merge-Ready)
 ```
 
 Interactive pre-plan checkpoints align scope and architecture decisions upfront; approving `TASK.md` launches continuous autonomous delivery on an isolated task branch. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
@@ -71,7 +71,7 @@ principles/ ◄──bi-link──► rules/ (global + TS domains) ──► age
 | [`schemas`](schemas)       | Draft 2020-12 JSON Schemas used by `scripts/validate.ts` (via Ajv) to enforce strict frontmatter and fixture contracts across every context document in the repository.                                                                                                                          |
 | [`scripts`](scripts)       | Zero-build native TypeScript maintenance, routing, sync, and gate scripts executed directly by Node.js (`>= 22.18.0`), type-checked via `pnpm typecheck`, and unit-tested via `pnpm test` (`node --test`). See `ADR-0003`, `ADR-0008`, and `ADR-0012`.                                           |
 | [`skills`](skills)         | Canonical, token-efficient agent skills (each `SKILL.md` ≤ 120 lines) exported as flat skill folders with rewritten portable links into AI clients via `scripts/sync-skills.ts`.                                                                                                                 |
-| [`templates`](templates)   | Starter Markdown templates for context briefs, ADRs, phased task plans, design systems, and pre-ship feature/API documentation. Every template enforces strict token budgets so agents read pointers instead of prose walls.                                                                     |
+| [`templates`](templates)   | Starter Markdown templates for context briefs, ADRs, phased task plans, design systems, Pull Requests, and pre-ship feature/API documentation. Every template enforces strict token budgets so agents read pointers instead of prose walls.                                                      |
 
 <!-- factory-index:end -->
 

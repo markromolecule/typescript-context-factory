@@ -20,7 +20,7 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
                                           │ enforces during review/refactor/test
                                           ▼
  ┌─────────────────┐  bi-link  ┌──────────────────────┐        ┌───────────────────┐
- │  agents/ (5)   │◄─────────►│    skills/ (10)     │───────►│  templates/ (8)  │
+ │  agents/ (6)   │◄─────────►│    skills/ (10)     │───────►│  templates/ (9)  │
  └────────┬────────┘           └──────────┬───────────┘ uses   └─────────┬─────────┘
           │                               │                              │ scaffolds
           │ evaluated by                  │ exported via sync-skills.ts  ▼
@@ -38,18 +38,18 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 
 ## 2. Directory Relationship Matrix
 
-| Directory     | Index README                                         | Role                                                                                      | Connects Directly To                                                                                     |
-| ------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `principles/` | [`principles/README.md`](../../principles/README.md) | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                       | `rules/typescript/` (bidirectional), `schemas/principles.schema.json`, `scripts/check-staleness.ts`      |
-| `rules/`      | [`rules/README.md`](../../rules/README.md)           | Global workflow rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`) | `principles/` (bidirectional), `agents/`, `skills/`, `schemas/{global,typescript}-rule.schema.json`      |
-| `agents/`     | [`agents/README.md`](../../agents/README.md)         | 5 single-source specialized agent specs (`AGENT.md`, `ADR-0012`)                          | `skills/` (bidirectional), `rules/`, `evals/`, `schemas/agent.schema.json`                               |
-| `skills/`     | [`skills/README.md`](../../skills/README.md)         | 10 token-efficient workflow & craft skills (`productivity/`, `engineering/`)              | `agents/` (bidirectional), `templates/`, `rules/`, `scripts/sync-skills.ts`, `schemas/skill.schema.json` |
-| `templates/`  | [`templates/README.md`](../../templates/README.md)   | 8 starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `FEATURE-DOC`, etc.)    | `skills/` (`compatibility` checks), `docs/{adr,context,tasks}/`                                          |
-| `evals/`      | [`evals/README.md`](../../evals/README.md)           | 2 JSON evaluation suites verifying workflow gates & autonomous delivery                   | `skills/`, `agents/`, `rules/`, `schemas/eval.schema.json`                                               |
-| `docs/`       | [`docs/README.md`](../README.md)                     | Developer guides (`guide/`), decisions (`adr/`), briefs (`context/`), plans (`tasks/`)    | `templates/`, `skills/productivity/`, `scripts/lib/validators/index-integrity.ts`                        |
-| `schemas/`    | [`schemas/README.md`](../../schemas/README.md)       | 7 Draft 2020-12 JSON Schemas defining frontmatter & eval contracts                        | All Markdown/JSON context files via `scripts/lib/validators/schema-validator.ts`                         |
-| `scripts/`    | [`scripts/README.md`](../../scripts/README.md)       | Zero-build Node/TS validation, staleness monitoring, and skill syncing                    | `schemas/`, `skills/`, `principles/`, `docs/`, `.github/workflows/`                                      |
-| `.github/`    | [`.github/README.md`](../../.github/README.md)       | Push/PR CI, Conventional Commit PR checks, daily staleness cron, security & releases      | `scripts/`, `rules/global/git-commit.md`, `devops-agent`                                                 |
+| Directory     | Index README                                         | Role                                                                                         | Connects Directly To                                                                                     |
+| ------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `principles/` | [`principles/README.md`](../../principles/README.md) | 8 canonical architecture principles (SOLID, KISS, LoD, Composition)                          | `rules/typescript/` (bidirectional), `schemas/principles.schema.json`, `scripts/check-staleness.ts`      |
+| `rules/`      | [`rules/README.md`](../../rules/README.md)           | Global workflow rules + 5 TypeScript domains (`api`, `common`, `database`, `hooks`, `ui`)    | `principles/` (bidirectional), `agents/`, `skills/`, `schemas/{global,typescript}-rule.schema.json`      |
+| `agents/`     | [`agents/README.md`](../../agents/README.md)         | 6 single-source specialized agent specs (`AGENT.md`, `ADR-0012`, `ADR-0014`)                 | `skills/` (bidirectional), `rules/`, `evals/`, `schemas/agent.schema.json`                               |
+| `skills/`     | [`skills/README.md`](../../skills/README.md)         | 10 token-efficient workflow & craft skills (`productivity/`, `engineering/`)                 | `agents/` (bidirectional), `templates/`, `rules/`, `scripts/sync-skills.ts`, `schemas/skill.schema.json` |
+| `templates/`  | [`templates/README.md`](../../templates/README.md)   | 9 starter templates (`CONTEXT`, `ADR`, `TASK`, `PHASE`, `DESIGN`, `FEATURE-DOC`, `PR`, etc.) | `skills/` (`compatibility` checks), `docs/{adr,context,tasks}/`                                          |
+| `evals/`      | [`evals/README.md`](../../evals/README.md)           | 2 JSON evaluation suites verifying workflow gates & autonomous delivery                      | `skills/`, `agents/`, `rules/`, `schemas/eval.schema.json`                                               |
+| `docs/`       | [`docs/README.md`](../README.md)                     | Developer guides (`guide/`), decisions (`adr/`), briefs (`context/`), plans (`tasks/`)       | `templates/`, `skills/productivity/`, `scripts/lib/validators/index-integrity.ts`                        |
+| `schemas/`    | [`schemas/README.md`](../../schemas/README.md)       | 7 Draft 2020-12 JSON Schemas defining frontmatter & eval contracts                           | All Markdown/JSON context files via `scripts/lib/validators/schema-validator.ts`                         |
+| `scripts/`    | [`scripts/README.md`](../../scripts/README.md)       | Zero-build Node/TS validation, staleness monitoring, and skill syncing                       | `schemas/`, `skills/`, `principles/`, `docs/`, `.github/workflows/`                                      |
+| `.github/`    | [`.github/README.md`](../../.github/README.md)       | Push/PR CI, Conventional Commit PR checks, daily staleness cron, security & releases         | `scripts/`, `rules/global/git-commit.md`, `devops-agent`                                                 |
 
 ---
 
@@ -82,6 +82,7 @@ For the rationale behind major design choices, see the accepted ADRs in [`docs/a
 - [`ADR-0011`](../adr/ADR-0011-typed-layout-manifest-and-release-packaging.md) — Typed layout manifest (`layout.ts`) and script-driven release packaging
 - [`ADR-0012`](../adr/ADR-0012-single-source-agents-and-graph-sync.md) — Single-source `AGENT.md`, deduplicated README indexes & automated graph sync
 - [`ADR-0013`](../adr/ADR-0013-context-map-archival-and-scoped-routing.md) — `CONTEXT-MAP.md` + `ARCHIVE.md` lifecycle, unified TS rules & precision routing
+- [`ADR-0014`](../adr/ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md) — Dedicated `pr-agent`, `templates/PR.md` & zero-script automated PR/CI verification loop in `ship`
 
 ---
 

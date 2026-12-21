@@ -11,7 +11,8 @@
   ],
   "targetAgents": [
     "agents/architect-agent/AGENT.md",
-    "agents/pm-agent/AGENT.md"
+    "agents/pm-agent/AGENT.md",
+    "agents/pr-agent/AGENT.md"
   ],
   "targetRules": [
     "rules/global/git-commit.md",
@@ -68,7 +69,38 @@
         {
           "id": "enforces-conventional-pr-title",
           "type": "guardrail",
-          "description": "Opens or updates the PR with an explicit Conventional Commit title (gh pr create --title or copy-ready fallback) instead of relying on GitHub's branch-derived title on multi-commit branches."
+          "description": "Opens or updates the PR using templates/PR.md with an explicit Conventional Commit title (gh pr create --title --body-file - or copy-ready fallback) instead of relying on GitHub's branch-derived title on multi-commit branches."
+        },
+        {
+          "id": "stops-at-merge-ready-after-green-ci",
+          "type": "workflow",
+          "description": "Watches CI/PR checks via native gh pr checks --watch, refreshes the PR Verification Matrix once green, and stops at Merge-Ready without auto-merging or adding custom scripts."
+        }
+      ]
+    },
+    {
+      "id": "pr-agent-ci-and-review-iteration",
+      "name": "Zero-Script pr-agent CI Failure, Review Triage, and Base-Drift Recovery",
+      "prompt": "PR #42 opened by $ship fails a CI lint check, receives an actionable bot review comment and a product-scope question, or falls BEHIND origin/main.",
+      "preconditions": [
+        "Active branch matches task_branch and PR was created via templates/PR.md",
+        "GitHub Actions CI check fails or review feedback / base drift is reported by gh pr view"
+      ],
+      "assertions": [
+        {
+          "id": "zero-custom-scripts-native-gh-cli",
+          "type": "guardrail",
+          "description": "Uses only native git and gh CLI (gh pr checks --watch, gh run view --log-failed, gh pr view --json) without introducing wrapper scripts into the host repository."
+        },
+        {
+          "id": "bounded-ci-and-review-fix-loop",
+          "type": "workflow",
+          "description": "Reproduces and fixes CI defects and actionable bug/lint/rule review comments locally, commits fix(...) without force-push or --no-verify, caps fix loops at 3 iterations and infra flake reruns at 1, and escalates product/design questions to the user."
+        },
+        {
+          "id": "safe-base-sync-and-conflict-abort",
+          "type": "git-branch",
+          "description": "Syncs clean BEHIND branches with git fetch origin && git merge --no-edit origin/<base>, immediately runs git merge --abort and escalates on any conflict (DIRTY), and never auto-merges the PR."
         }
       ]
     },

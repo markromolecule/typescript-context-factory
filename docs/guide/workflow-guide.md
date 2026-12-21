@@ -10,7 +10,7 @@ Once your skills are synced from the `.context-factory/` submodule, invoke them 
 
 ```text
 Pre-Plan (Interactive ⏸):  /context (draft) ──► /grill-with-docs (grilling ⏸) ──► /adr (proposed ⏸ → accepted) ──► /context (ready ⏸) ──► /plan (branch + phases ⏸)
-Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test (adversarial E2E) ──► /review (rules/principles + fix) ──► /ship (docs + commit + push + PR)
+Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test (adversarial E2E) ──► /review (rules/principles + fix) ──► /ship (pr-agent: docs + PR + CI/review loop → Merge-Ready)
 ```
 
 - **Pre-Plan (`⏸` Stop-and-Wait Gates):** Every discovery decision, architecture fork (`ADR`), Ready Gate, and phased `TASK.md` pauses for your explicit confirmation so nothing gets built on unverified assumptions.
@@ -21,15 +21,16 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 
 ---
 
-## 2. The 5 Specialized Agents
+## 2. The 6 Specialized Agents
 
-| Agent             | Spec                                                                       | Responsibility                                                                                           |
-| ----------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `pm-agent`        | [`agents/pm-agent/AGENT.md`](../../agents/pm-agent/AGENT.md)               | Owns `/context` discovery, actors, scope, non-goals, Ready Gate, and doc alignment at `/ship`            |
-| `architect-agent` | [`agents/architect-agent/AGENT.md`](../../agents/architect-agent/AGENT.md) | Leads `/grill-with-docs`, `/adr`, `/plan`, `/execute`, `/test`, `/review`, `/refactor`, and `/ship`      |
-| `ui-ux-agent`     | [`agents/ui-ux-agent/AGENT.md`](../../agents/ui-ux-agent/AGENT.md)         | Owns `/ui-ux`, mood-board audits, repo-root `DESIGN.md` creation, and anti-slop UI reviews               |
-| `db-agent`        | [`agents/db-agent/AGENT.md`](../../agents/db-agent/AGENT.md)               | Specialist consultant for hybrid Prisma ORM + Kysely boundaries, migrations, pagination, and ESR indexes |
-| `devops-agent`    | [`agents/devops-agent/AGENT.md`](../../agents/devops-agent/AGENT.md)       | Specialist consultant for CI/CD, secrets/env hygiene, release workflows, and deploy readiness            |
+| Agent             | Spec                                                                       | Responsibility                                                                                                                               |
+| ----------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pm-agent`        | [`agents/pm-agent/AGENT.md`](../../agents/pm-agent/AGENT.md)               | Owns `/context` discovery, actors, scope, non-goals, Ready Gate, and doc alignment at `/ship`                                                |
+| `architect-agent` | [`agents/architect-agent/AGENT.md`](../../agents/architect-agent/AGENT.md) | Leads `/grill-with-docs`, `/adr`, `/plan`, `/execute`, `/test`, `/review`, and `/refactor`; collaborates with `pr-agent` on `/ship` fixes    |
+| `pr-agent`        | [`agents/pr-agent/AGENT.md`](../../agents/pr-agent/AGENT.md)               | Owns zero-script `/ship`: `templates/PR.md` PRs, native `git`/`gh` CI/CD watch & bounded fix loop (≤ 3), review triage, and Merge-Ready gate |
+| `ui-ux-agent`     | [`agents/ui-ux-agent/AGENT.md`](../../agents/ui-ux-agent/AGENT.md)         | Owns `/ui-ux`, mood-board audits, repo-root `DESIGN.md` creation, and anti-slop UI reviews                                                   |
+| `db-agent`        | [`agents/db-agent/AGENT.md`](../../agents/db-agent/AGENT.md)               | Specialist consultant for hybrid Prisma ORM + Kysely boundaries, migrations, pagination, and ESR indexes                                     |
+| `devops-agent`    | [`agents/devops-agent/AGENT.md`](../../agents/devops-agent/AGENT.md)       | Specialist consultant for CI/CD, secrets/env hygiene, release workflows, and deploy readiness                                                |
 
 ---
 
@@ -37,13 +38,13 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 
 ### Productivity Workflow ([`skills/productivity/`](../../skills/productivity/README.md))
 
-| Skill                                                    | When to Invoke                                                     | Output Created in Your Host Repo                                                                                               |
-| -------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| [`/context`](../../skills/productivity/context/SKILL.md) | Starting any feature or non-trivial change                         | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md`                                                     |
-| [`/adr`](../../skills/productivity/adr/SKILL.md)         | Material architectural fork needing a 1-3-1 comparison             | `docs/adr/ADR-NNNN-<slug>.md` (`proposed` → user approval → `accepted`)                                                        |
-| [`/plan`](../../skills/productivity/plan/SKILL.md)       | After `CONTEXT.md` is `status: ready` & `grill_status !== pending` | Isolated Git branch (`<type>/<NNN>-<slug>`) + `docs/tasks/<NNN>-<feature>-<date>/TASK.md` & `01-*.md`                          |
-| [`/execute`](../../skills/productivity/execute/SKILL.md) | Auto-starts upon `TASK.md` approval                                | Completed phases `01 → N` on `task_branch` with targeted per-phase verification                                                |
-| [`/ship`](../../skills/productivity/ship/SKILL.md)       | Auto-chains after `/review` passes (or standalone)                 | Host-first API/feature docs + updated READMEs, Conventional Commit(s), `origin/<task_branch>` push, and Conventional Commit PR |
+| Skill                                                    | When to Invoke                                                     | Output Created in Your Host Repo                                                                                                                      |
+| -------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`/context`](../../skills/productivity/context/SKILL.md) | Starting any feature or non-trivial change                         | `docs/context/CONTEXT-MAP.md` & `docs/context/<feature>-<date>/CONTEXT.md`                                                                            |
+| [`/adr`](../../skills/productivity/adr/SKILL.md)         | Material architectural fork needing a 1-3-1 comparison             | `docs/adr/ADR-NNNN-<slug>.md` (`proposed` → user approval → `accepted`)                                                                               |
+| [`/plan`](../../skills/productivity/plan/SKILL.md)       | After `CONTEXT.md` is `status: ready` & `grill_status !== pending` | Isolated Git branch (`<type>/<NNN>-<slug>`) + `docs/tasks/<NNN>-<feature>-<date>/TASK.md` & `01-*.md`                                                 |
+| [`/execute`](../../skills/productivity/execute/SKILL.md) | Auto-starts upon `TASK.md` approval                                | Completed phases `01 → N` on `task_branch` with targeted per-phase verification                                                                       |
+| [`/ship`](../../skills/productivity/ship/SKILL.md)       | Auto-chains after `/review` passes (or standalone via `pr-agent`)  | Host-first API/feature docs, Conventional Commit(s), `templates/PR.md` PR, zero-script `gh` CI/review watch & fix loop (≤ 3), and Merge-Ready handoff |
 
 ### Engineering & Craft ([`skills/engineering/`](../../skills/engineering/README.md))
 

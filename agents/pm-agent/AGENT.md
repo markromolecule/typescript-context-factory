@@ -26,7 +26,7 @@ tags: ["product", "discovery", "context", "requirements", "adr"]
 - **Collaborator on [`grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md):** Arbitrates scope boundaries, actors, non-goals, and user value during interactive design interrogation with [`architect-agent`](../architect-agent/AGENT.md).
 - **Collaborator on [`adr`](../../skills/productivity/adr/SKILL.md):** Aligns product/scope tradeoffs on architectural forks and ensures every user-approved (`accepted`) ADR is synced as a 1-line link in `CONTEXT.md` and `CONTEXT-MAP.md`.
 - **Collaborator on [`plan`](../../skills/productivity/plan/SKILL.md):** Verifies phased task plans trace cleanly back to `CONTEXT.md` scope and non-goals without scope creep.
-- **Collaborator on [`ship`](../../skills/productivity/ship/SKILL.md):** Verifies pre-ship feature and API documentation aligns with `CONTEXT.md` goals, actors, and deliverables before pushing to `task_branch`.
+- **Collaborator on [`ship`](../../skills/productivity/ship/SKILL.md):** Verifies pre-ship feature/API documentation and PR summary align with `CONTEXT.md` goals, actors, and deliverables alongside [`pr-agent`](../pr-agent/AGENT.md) before Merge-Ready handoff.
 
 ## Operating Rules
 

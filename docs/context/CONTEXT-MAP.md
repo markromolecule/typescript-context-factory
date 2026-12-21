@@ -1,7 +1,7 @@
 ---
 title: Context Map
 type: context-map
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Context Map
@@ -30,6 +30,7 @@ updated: 2026-12-20
 | `ADR-0011` | Typed Layout Manifest and Release Packaging                                                | `accepted` | [`ADR-0011-typed-layout-manifest-and-release-packaging.md`](../adr/ADR-0011-typed-layout-manifest-and-release-packaging.md)             | `visible-content-layout-and-automation`     |
 | `ADR-0012` | Single-Source Agents, Deduplicated Indexes, and Automated Graph Sync                       | `accepted` | [`ADR-0012-single-source-agents-and-graph-sync.md`](../adr/ADR-0012-single-source-agents-and-graph-sync.md)                             | `factory-hardening-and-ts-standards`        |
 | `ADR-0013` | Context Map Archival Lifecycle, Unified TS Rules, and Precision Routing                    | `accepted` | [`ADR-0013-context-map-archival-and-scoped-routing.md`](../adr/ADR-0013-context-map-archival-and-scoped-routing.md)                     | `factory-hardening-and-ts-standards`        |
+| `ADR-0014` | Dedicated `pr-agent` and Zero-Script Automated PR/CI Verification Loop in `ship`           | `accepted` | [`ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md`](../adr/ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md)                         | `agent-driven-ship-workflow`                |
 
 ## Key Codebase Pointers
 

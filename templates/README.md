@@ -6,7 +6,7 @@ tags: [templates, context-engineering]
 
 # Templates (`templates/`)
 
-Starter Markdown templates for context briefs, ADRs, phased task plans, design systems, and pre-ship feature/API documentation. Every template enforces strict token budgets so agents read pointers instead of prose walls.
+Starter Markdown templates for context briefs, ADRs, phased task plans, design systems, Pull Requests, and pre-ship feature/API documentation. Every template enforces strict token budgets so agents read pointers instead of prose walls.
 
 ## Available Templates
 
@@ -21,6 +21,7 @@ Starter Markdown templates for context briefs, ADRs, phased task plans, design s
 | [`FEATURE-DOC.md`](FEATURE-DOC.md) | <Feature or Endpoint Group Name> |
 | [`GLOSSARY.md`](GLOSSARY.md)       | Glossary: <Feature Name>         |
 | [`PHASE.md`](PHASE.md)             | {{title}}                        |
+| [`PR.md`](PR.md)                   | Pull Request                     |
 | [`TASK.md`](TASK.md)               | {{title}}                        |
 
 <!-- factory-index:end -->

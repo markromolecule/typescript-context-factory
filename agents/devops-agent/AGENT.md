@@ -37,7 +37,7 @@ tags:
 
 ## Ownership
 
-- **Specialist Consultant (Lazy-Loaded):** Consulted by [`pm-agent`](../pm-agent/AGENT.md) and [`architect-agent`](../architect-agent/AGENT.md) across [`context`](../../skills/productivity/context/SKILL.md), [`grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md), [`adr`](../../skills/productivity/adr/SKILL.md), [`execute`](../../skills/productivity/execute/SKILL.md), [`review`](../../skills/engineering/review/SKILL.md), and [`ship`](../../skills/productivity/ship/SKILL.md) whenever a change touches CI/CD workflows, secrets/env configuration, cloud infrastructure, observability, or deployment/release boundaries.
+- **Specialist Consultant (Lazy-Loaded):** Consulted by [`pm-agent`](../pm-agent/AGENT.md), [`architect-agent`](../architect-agent/AGENT.md), and [`pr-agent`](../pr-agent/AGENT.md) across [`context`](../../skills/productivity/context/SKILL.md), [`grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md), [`adr`](../../skills/productivity/adr/SKILL.md), [`execute`](../../skills/productivity/execute/SKILL.md), [`review`](../../skills/engineering/review/SKILL.md), and [`ship`](../../skills/productivity/ship/SKILL.md) whenever a change touches CI/CD workflows, secrets/env configuration, cloud infrastructure, observability, or deployment/release boundaries.
 
 ## Core Production Scope
 

@@ -27,6 +27,7 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 | [`011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md`](011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md)             | Context/Branch Reuse, Turborepo @packages Standard & Anti-Sugarcoating Test Rigor |
 | [`012-visible-content-layout-and-automation-2026-12-20/TASK.md`](012-visible-content-layout-and-automation-2026-12-20/TASK.md)               | Visible Content Layout & First-Wave Automation                                    |
 | [`013-factory-hardening-and-ts-standards-2026-12-20/TASK.md`](013-factory-hardening-and-ts-standards-2026-12-20/TASK.md)                     | Factory Hardening, Anti-Bloat Refactor, Friction Automation & Standard TS Rules   |
+| [`014-agent-driven-ship-workflow-2026-12-21/TASK.md`](014-agent-driven-ship-workflow-2026-12-21/TASK.md)                                     | Agent-Driven ship & Automated PR/CI Verification Workflow                         |
 
 <!-- factory-index:end -->
 
