@@ -40,11 +40,11 @@ git commit -m "chore: add typescript-context-factory submodule"
 
 ```text
 Pre-Plan (Interactive ⏸):  /context ──► /grill-with-docs ⏸ ──► /adr ⏸ ──► /context (ready ⏸) ──► /plan ⏸
-Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /review ──► /ship (pr-agent: CHANGELOG [Unreleased] + docs + PR + CI/review loop → Merge-Ready)
+Post-Plan (Per-Phase):     /execute (Phase 01..N: verify + atomic commit each) ──► /test ──► /review ──► Pre-PR Review Gate (⏸ default) ──► /ship (pr-agent: CHANGELOG [Unreleased] + grouped PR + CI/review loop → Merge-Ready)
 Opt-In Release (Gated ⏸):  /ship release vX.Y.Z (promote CHANGELOG → sync version → annotated Git tag → ⏸ confirm before tag push)
 ```
 
-Interactive pre-plan checkpoints align scope and architecture decisions upfront; approving `TASK.md` launches continuous autonomous delivery on an isolated task branch. Every shipped PR records user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) without prematurely firing release pipelines; Git release tags (`vX.Y.Z`) are cut only via explicit opt-in. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
+Interactive pre-plan checkpoints align scope and architecture decisions upfront; approving `TASK.md` runs Phases `01 → N` with **one hook-passing Conventional Commit per phase**, chains `/test` and `/review`, and pauses at the **Pre-PR Review Gate** so you can review each phase commit locally before `/ship` groups them into one PR (or opt into full auto-ship). Every shipped PR records user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) without prematurely firing release pipelines; Git release tags (`vX.Y.Z`) are cut only via explicit opt-in. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
 
 ---
 

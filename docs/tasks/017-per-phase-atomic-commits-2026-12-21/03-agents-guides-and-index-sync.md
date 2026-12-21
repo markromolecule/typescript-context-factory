@@ -5,7 +5,7 @@ parent: "./TASK.md"
 phase: "03"
 task_branch: "feat/017-per-phase-atomic-commits"
 base_commit: "f7201a9"
-status: planned # planned | in-progress | done
+status: done # planned | in-progress | done
 commit: ""
 created: "2026-12-21"
 tags: [task, phase, agents, docs, sync]
@@ -35,9 +35,9 @@ tags: [task, phase, agents, docs, sync]
 
 ## Tasks
 
-- [ ] 03.1 — Update `agents/architect-agent/AGENT.md` and `agents/pr-agent/AGENT.md`.
-- [ ] 03.2 — Update `README.md` and `docs/guide/workflow-guide.md`.
-- [ ] 03.3 — Run `node scripts/sync-indexes.ts`, `pnpm format`, and full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm format:check`).
+- [x] 03.1 — Update `agents/architect-agent/AGENT.md` and `agents/pr-agent/AGENT.md`.
+- [x] 03.2 — Update `README.md` and `docs/guide/workflow-guide.md`.
+- [x] 03.3 — Run `node scripts/sync-indexes.ts`, `pnpm format`, and full verification (`pnpm typecheck && pnpm test && pnpm validate:strict && pnpm format:check`).
 
 ## Verification
 
