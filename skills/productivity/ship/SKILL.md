@@ -1,61 +1,69 @@
 ---
 name: ship
-description: Generate or update host-first API and feature documentation, run final verification checks, audit Conventional Commit subjects, push cleanly to origin/<task_branch>, and open/update a Conventional Commit PR (/ship, [SHIP]).
-compatibility: Requires templates/FEATURE-DOC.md, rules/global/git-commit.md, and skills/productivity/plan/references/branching.md
-tags: [ship, docs, git, delivery, conventional-commits]
+description: Run zero-script agent-driven shipping via native git and gh CLI—update host-first docs, verify local checks & Conventional Commits, open/update a PR from templates/PR.md, watch & iterate on CI/CD and PR reviews (<= 3 cycles), and stop cleanly at Merge-Ready (/ship, [SHIP]).
+compatibility: Requires templates/PR.md, templates/FEATURE-DOC.md, rules/global/git-commit.md, skills/productivity/plan/references/branching.md, and skills/productivity/ship/references/pr-workflow.md
+tags: [ship, pr, ci-cd, docs, git, delivery, conventional-commits]
 ---
 
-# Document & Ship to Task Branch
+# Document, Ship & Verify PR to Merge-Ready
 
-Ensure every new public interface, API endpoint, and user-facing feature is accurately documented before committing and pushing cleanly to `origin/<task_branch>`.
+Drive zero-script, end-to-end branch shipping via native `git` and `gh` CLI: sync host-first docs, verify local checks and Conventional Commits, open/update a structured PR from [`templates/PR.md`](../../../templates/PR.md), watch and iterate on CI/CD & PR reviews, and hand off a verified **Merge-Ready** PR.
 
 ## Agent Role Ownership
 
-- **Primary Owner:** [`architect-agent`](../../../agents/architect-agent/AGENT.md) (final verification gate, technical accuracy of API/contract docs, clean Git delivery).
-- **Collaborator:** [`pm-agent`](../../../agents/pm-agent/AGENT.md) (verifies shipped documentation aligns with `CONTEXT.md` goals, actors, and scope).
-- **Specialist Consultants (lazy-loaded only if touched):** [`devops-agent`](../../../agents/devops-agent/AGENT.md) (CI checks, env/secrets hygiene, deploy & rollback readiness).
+- **Primary Owner:** [`pr-agent`](../../../agents/pr-agent/AGENT.md) (PR authoring, `git`/`gh` delivery, CI/CD watch & bounded fix loop, review-comment triage, base-branch sync, Merge-Ready gate).
+- **Collaborators:** [`architect-agent`](../../../agents/architect-agent/AGENT.md) (post-`review` handoff, complex CI/review code fixes, API contract accuracy), [`pm-agent`](../../../agents/pm-agent/AGENT.md) (verifies docs and PR summary align with `CONTEXT.md` goals and scope).
+- **Specialist Consultant (lazy-loaded only if touched):** [`devops-agent`](../../../agents/devops-agent/AGENT.md) (CI/CD workflow failures, env/secrets hygiene, deploy & rollback readiness).
+- **Workflow Playbook:** [`references/pr-workflow.md`](./references/pr-workflow.md) (complete `git`/`gh` commands, triage matrix, base-drift rules, and circuit-breakers).
 
 ## Procedure
 
 ### 1. Document New Endpoints & Feature Surfaces (Host-First)
 
-Inspect `git diff <base_commit>...HEAD` for any added or modified HTTP/RPC endpoints (e.g., `POST /api/<feature>`), CLI commands, schemas, configuration, or user-facing workflows:
+Inspect `git diff <base_commit>...HEAD` for added or modified HTTP/RPC endpoints, CLI commands, schemas, configuration, or user-facing workflows:
 
-- **Host-first rule ([`api-documentation.md`](../../../rules/typescript/api/api-documentation.md)):** Ensure every added or modified HTTP endpoint is registered in the project's **OpenAPI 3.1 (Scalar/Swagger)** spec AND update existing host docs (`docs/api/`, `docs/features/`, `README.md`) in place instead of creating duplicate doc trees.
-- **Template fallback:** If no host doc exists for the added surface, create a lean doc from [`templates/FEATURE-DOC.md`](../../../templates/FEATURE-DOC.md):
-  - HTTP/RPC endpoints → `docs/api/<domain>/<resource>.md` (plus link in `docs/api/README.md` alongside the live Scalar/Swagger UI URL; include auth/RBAC, behavior, error recovery, and runnable curl/TS examples).
-  - Non-API features → `docs/features/<feature>.md` (purpose, entry points, config/env, verified edge cases).
-- **Directory `README.md`, graph & context archival sync (run automatically):** Whenever rules, principles, agents, skills, templates, scripts, ADRs, or guides change, run `node <factory>/scripts/sync-indexes.ts` (when inside the factory) to keep `principles/` and `README.md` indexes synced; archive the shipped `CONTEXT.md` out of `CONTEXT-MAP.md` into `docs/context/ARCHIVE.md` via `node <factory>/scripts/archive-context.ts --context <CONTEXT.md> --status shipped`.
-- Skip creating a new feature/API doc file when the change is purely internal refactoring with zero public API, route, config, directory-structure, or behavioral change.
+- **Host-first rule ([`api-documentation.md`](../../../rules/typescript/api/api-documentation.md)):** Register added/modified HTTP endpoints in the project's **OpenAPI 3.1 (Scalar/Swagger)** spec and update existing host docs (`docs/api/`, `docs/features/`, `README.md`) in place.
+- **Template fallback:** If no host doc exists for a new public surface, create a lean doc from [`templates/FEATURE-DOC.md`](../../../templates/FEATURE-DOC.md) (`docs/api/<domain>/<resource>.md` or `docs/features/<feature>.md`). Skip new feature docs for purely internal refactors.
+- **Factory-only maintenance (conditional — run ONLY when editing `typescript-context-factory` itself):** Run `node scripts/sync-indexes.ts` when rules, principles, agents, skills, templates, ADRs, or guides change, and archive the shipped context via `node scripts/archive-context.ts --context <CONTEXT.md> --status shipped`. Never require or add custom scripts in consumer host repos.
 
-### 2. Final Verification & Hygiene Gate
+### 2. Local Preflight & Hygiene Gate (Iteration 0)
 
-Before staging any files, run and verify all checks pass with exit code `0`:
+Before committing or pushing, verify every check exits `0`:
 
-- Branch & mechanical gate: verify `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`) and run `node <factory>/scripts/check-gates.ts --gate pre-ship --task <TASK.md>` before pushing.
-- Quality checks: project typecheck, formatter/linter, affected tests, and repo validators (e.g., `pnpm typecheck`, `pnpm format:check`, `pnpm test`).
-- Diff audit: run `git status --short` and `git diff --stat` to confirm **zero** secrets (`.env`, API keys, tokens), debug logs, stray temp files, or unrelated edits. Abort and report if any are found.
-- Mark `TASK.md` `status: done` and check off completed approval/verification gates.
+- **Branch & diff hygiene:** Verify `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`); inspect `git status --short` and `git diff --stat` to confirm **zero** secrets (`.env`, API keys, tokens), debug logs, stray temp files, or unrelated edits.
+- **Factory-only pre-ship gate (conditional):** When inside `typescript-context-factory`, run `node scripts/check-gates.ts --gate pre-ship --task <TASK.md>`.
+- **Host check discovery (zero scripts):** Discover and run the repo's declared checks from `package.json` and `.github/workflows/*.yml` (typecheck, lint/format, affected tests, build/validators).
+- Mark `TASK.md` `status: done` and check off completed verification gates.
 
-### 3. Commit, Audit Subjects & Push to `origin/<task_branch>`
+### 3. Audit Commits, Push & Open/Update PR (`templates/PR.md`)
 
-Follow [`rules/global/git-commit.md`](../../../rules/global/git-commit.md) and [`branching.md`](../plan/references/branching.md) strictly:
+Follow [`rules/global/git-commit.md`](../../../rules/global/git-commit.md), [`branching.md`](../plan/references/branching.md), and [`references/pr-workflow.md`](./references/pr-workflow.md):
 
-- Stage only task-related files and create clean, atomic Conventional Commit(s) (`feat:`, `fix:`, `refactor:`, `docs:`, etc.) with imperative lowercase subjects (≤ 72 chars, no trailing period) explaining _why_.
-- **Pre-push commit audit:** Run `git log --format=%s <base_commit>..HEAD` and verify **every** commit subject conforms to `rules/global/git-commit.md` before pushing. Amend/reword locally if any subject fails.
-- **Authorization rule:** Approving `TASK.md` in `plan` pre-authorizes committing, pushing to `origin/<task_branch>`, and opening/updating the PR via `gh` (never auto-merging or pushing to `main`). When invoked standalone (`/ship` outside an approved `TASK.md`), confirm push/PR authorization with the user first.
-- Push upstream: `git push -u origin <task_branch>`. **Never** force-push, use `--no-verify`, or push directly to `main`.
+- Stage only task-related files and create atomic Conventional Commit(s) (`feat:`, `fix:`, `docs:`, etc.; imperative lowercase ≤ 72 chars, no trailing period).
+- Audit `git log --format=%s <base_commit>..HEAD` before pushing; amend locally if any subject fails.
+- **Authorization rule:** Approving `TASK.md` in `plan` pre-authorizes committing, pushing to `origin/<task_branch>`, opening/updating the PR, and running bounded CI/review fix commits (never auto-merging or pushing to `main`). When invoked standalone (`/ship`), confirm push/PR authorization first.
+- Push via `git push -u origin <task_branch>` (never force-push, never `--no-verify`), then open (`gh pr create`) or update (`gh pr edit`) the PR using an explicit Conventional Commit `--title` and filled [`templates/PR.md`](../../../templates/PR.md) via `--body-file -` (use the copy-ready fallback in `references/pr-workflow.md` if `gh` is unavailable).
 
-### 4. Open / Update Conventional Commit PR & Report Summary
+### 4. Watch CI/CD & PR Reviews — Bounded Fix Loop (≤ 3 Iterations)
 
-- **PR title gate (mandatory):** Check repository PR workflows (e.g., `.github/workflows/pr-checks.yml`) and author an explicit PR title strictly matching `rules/global/git-commit.md` (`<type>(<optional-scope>): <imperative lowercase subject>`, ≤ 72 chars, no trailing period). Never rely on GitHub's auto-generated branch-name title on multi-commit branches.
-- **Create or update PR via `gh`:** When authorized and `gh` is authenticated, open a ready-for-review PR via `gh pr create --base <target_branch> --title "<conventional title>" --body "..."` referencing `CONTEXT.md`, accepted `ADR-NNNN`s, and `TASK.md` (or update an existing branch PR's title via `gh pr edit --title`). Never auto-merge.
-- **Fallback (when `gh` is unavailable/unauthenticated):** Output the exact validated Conventional Commit PR title **and** a copy-ready `gh pr create --base <target_branch> --title "..."` command—never provide only a bare `/pull/new/<branch>` link.
-- Present a concise final summary with branch name, commit SHA(s), docs created/updated, verification commands/results, and the PR URL (plus PR check status if available).
+Follow the triage matrix in [`references/pr-workflow.md`](./references/pr-workflow.md):
+
+- Watch checks via `gh pr checks --watch` and inspect PR state via `gh pr view --json mergeStateStatus,reviewDecision,statusCheckRollup,reviews,comments`.
+- **Code/lint/test failures & actionable review comments:** Pull logs (`gh run view <id> --log-failed`), reproduce & fix locally (never weaken tests/CI), push `fix(<scope>): ...`, reply with commit SHA on addressed comments, and re-watch (**max 3 fix iterations** total).
+- **PR title/metadata failure:** Fix directly via `gh pr edit --title` / `--body-file -`.
+- **Transient CI flake:** Allow at most **1** `gh run rerun <id> --failed` when logs confirm an infra flake.
+- **Base branch drift:** If `BEHIND` with zero conflicts, sync cleanly via `git fetch origin <base> && git merge --no-edit origin/<base>`, re-verify locally, and push; on any conflict (`DIRTY`), run `git merge --abort` and escalate.
+- **Circuit-breaker:** Halt and report a compact diagnostic brief after **3** failed fix iterations, **2** consecutive identical failures, or any unapproved architecture/product dispute.
+
+### 5. Merge-Ready Handoff (Hard Stop — Never Auto-Merge)
+
+- Refresh the PR's **Verification Matrix** and **Merge-Readiness Checklist** (`gh pr edit --body-file -`) once all required checks are green and actionable feedback is resolved.
+- Report a concise Merge-Ready summary (branch, commit SHAs, docs updated, local + CI check verdict, iteration count, and PR URL) and **stop** for maintainer merge approval.
 
 ## Quality Gates
 
-- All newly added or changed endpoints/features are accurately documented in both OpenAPI (Scalar/Swagger) and `docs/api/<domain>/<resource>.md` (or `templates/FEATURE-DOC.md` fallback), and affected directory `README.md` indexes & cross-references are up to date.
-- Zero failing checks, zero secrets/stray files, and `HEAD === task_branch !== main`.
-- Every commit subject (`git log --format=%s <base_commit>..HEAD`) and the PR title strictly follow `rules/global/git-commit.md`; pushed cleanly to `origin/<task_branch>` without force-push or `--no-verify`.
-- **No-Echo discipline:** Report only branch, commit SHA(s), docs updated, verification status, and PR URL/command.
+- Zero new custom scripts added; host-repo shipping uses native `git` and `gh` CLI exclusively.
+- Host-first API/feature docs and affected `README.md` indexes are updated; zero secrets/stray files; `HEAD === task_branch !== main`.
+- Every commit subject and PR title conforms to `rules/global/git-commit.md`; PR body uses `templates/PR.md`.
+- Required GitHub Actions CI/CD checks pass (or circuit-breaker escalated cleanly), and PR stops at **Merge-Ready** without auto-merging.
+- **No-Echo discipline:** Report only branch, commit SHAs, docs updated, local/CI verification status, iterations, and PR URL/fallback command.

@@ -1,7 +1,7 @@
 ---
 title: Archived Feature Contexts
 type: context-archive
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Archived Feature Contexts
@@ -25,3 +25,4 @@ Completed and archived feature contexts moved out of [`CONTEXT-MAP.md`](./CONTEX
 | `context-reuse-turborepo-and-test-rigor`       | `shipped` | [`context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md`](./context-reuse-turborepo-and-test-rigor-2026-12-20/CONTEXT.md)             | [`TASK.md`](../tasks/011-context-reuse-turborepo-and-test-rigor-2026-12-20/TASK.md)       | `feat/011-context-reuse-turborepo-and-test-rigor`       | `pm-agent`  |
 | `visible-content-layout-and-automation`        | `shipped` | [`visible-content-layout-and-automation-2026-12-20/CONTEXT.md`](./visible-content-layout-and-automation-2026-12-20/CONTEXT.md)               | [`TASK.md`](../tasks/012-visible-content-layout-and-automation-2026-12-20/TASK.md)        | `feat/012-visible-content-layout-and-automation`        | `pm-agent`  |
 | `factory-hardening-and-ts-standards`           | `shipped` | [`factory-hardening-and-ts-standards-2026-12-20/CONTEXT.md`](./factory-hardening-and-ts-standards-2026-12-20/CONTEXT.md)                     | [`TASK.md`](../tasks/013-factory-hardening-and-ts-standards-2026-12-20/TASK.md)           | `feat/013-factory-hardening-and-ts-standards`           | `pm-agent`  |
+| `agent-driven-ship-workflow`                   | `shipped` | [`CONTEXT.md`](./agent-driven-ship-workflow-2026-12-21/CONTEXT.md)                                                                           | [`TASK.md`](../tasks/014-agent-driven-ship-workflow-2026-12-21/TASK.md)                   | `feat/014-agent-driven-ship-workflow`                   | `pm-agent`  |
