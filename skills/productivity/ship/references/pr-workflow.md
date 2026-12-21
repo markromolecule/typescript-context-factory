@@ -26,14 +26,15 @@ Iteration 0 (Preflight) ──► Push & Open/Update PR (templates/PR.md)
    - If the repo has no `CHANGELOG.md`, scaffold it from [`templates/CHANGELOG.md`](../../../../templates/CHANGELOG.md) and drop unused empty placeholder bullets under `[Unreleased]`.
    - Skip `CHANGELOG.md` edits **only** for non-user-facing formatting/typo-only chores. **Never** promote `[Unreleased]` to a version number or create/push a Git tag during normal PR shipping.
 2. **Discover checks from the host repo (zero wrapper scripts):** Inspect `package.json` (`scripts`: `typecheck`, `lint`, `format:check`, `test`, `build`, `validate*`) and `.github/workflows/*.yml` to run the exact checks CI enforces before pushing.
-3. **Verify branch & diff hygiene:**
+3. **Verify branch, per-phase commits & diff hygiene:**
    - Confirm `git symbolic-ref --quiet --short HEAD` matches `task_branch` (never `main`/`master`).
-   - Run `git status --short` and `git diff --stat` — abort if secrets (`.env`, keys, tokens), debug dumps, or unrelated files appear.
-   - Audit every branch commit subject (`git log --format=%s <base_commit>..HEAD`) against [`rules/global/git-commit.md`](../../../../rules/global/git-commit.md); amend locally before pushing if any subject fails.
-4. **Push & open/update PR from [`templates/PR.md`](../../../../templates/PR.md):**
+   - Run `git status --short` and `git diff --stat` — never stage secrets (`.env`, keys, tokens), debug dumps, or unrelated local edits.
+   - Commit remaining ship-stage docs (`CHANGELOG.md`, host-first docs, archive/indexes, `TASK.md` `Commit` SHAs + `status: done`) via explicit scoped `git add <paths>` into a focused `docs(...)` / `chore(ship): ...` commit (skip if working tree is clean); preserve all prior per-phase commits intact.
+   - Audit every branch commit subject (`git log --reverse --format="%h %s" <base_commit>..HEAD`) against [`rules/global/git-commit.md`](../../../../rules/global/git-commit.md); fix locally before pushing if any subject fails.
+4. **Push & open/update 1 grouped PR from [`templates/PR.md`](../../../../templates/PR.md):**
    - Push cleanly: `git push -u origin <task_branch>` (never force-push, never `--no-verify`).
    - Verify `gh auth status`. Check for an existing PR via `gh pr view --json number,url,title`.
-   - Author an explicit Conventional Commit PR title (`<type>(<optional-scope>): <imperative lowercase subject>`, ≤ 72 chars, no trailing period) and fill [`templates/PR.md`](../../../../templates/PR.md) via stdin (`--body-file -`) so zero temp files remain in the workspace:
+   - Author an explicit Conventional Commit PR title (`<type>(<optional-scope>): <imperative lowercase subject>`, ≤ 72 chars, no trailing period) and fill [`templates/PR.md`](../../../../templates/PR.md) — including the **Phase Commits** table mapping each phase commit SHA (`git log --reverse --format="%h %s" <base_commit>..HEAD`) — via stdin (`--body-file -`) so zero temp files remain in the workspace:
      ```bash
      # New PR:
      gh pr create --base <target_branch> --title "<type>(<scope>): <subject>" --body-file - <<'EOF'

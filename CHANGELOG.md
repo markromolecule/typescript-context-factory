@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Per-phase atomic Conventional Commits in `/execute`, hook-safe phase slicing in `/plan`, default Pre-PR Review Gate (`⏸` before `/ship`), and a **Phase Commits** breakdown table in [`templates/PR.md`](./templates/PR.md) (`ADR-0017`).
 - Standardized [`templates/CHANGELOG.md`](./templates/CHANGELOG.md) and mandatory `[Unreleased]` changelog updates in `/ship` (`ADR-0016`).
 - Explicit opt-in Release Tagging Mode in `/ship` (`/ship release vX.Y.Z`) with annotated SemVer Git tags and a mandatory `⏸` confirmation gate before pushing tags (`ADR-0016`).
 - Dedicated `pr-agent`, canonical [`templates/PR.md`](./templates/PR.md), and zero-script native `git`/`gh` PR & CI/review verification loop in `/ship` (`ADR-0014`).

@@ -46,6 +46,7 @@ Consult [`references/adversarial-testing.md`](./references/adversarial-testing.m
 - **Prove tests can fail (mandatory on critical invariants):** For the 1–2 highest-risk invariants per touched contract, verify failure sensitivity via **TDD red→green** (test failed before the fix/feature) **or** a **Targeted Mutation Probe** per [`adversarial-testing.md`](./references/adversarial-testing.md) (temporarily break the invariant → run the affected test → confirm it fails → immediately revert the probe and re-run green). Rewrite any test that stays green while its invariant is broken.
 - Execute only the affected test files/suites first, then run the full project test/typecheck gate if fast and applicable.
 - For any failure: diagnose root cause, distinguish **code bug** (fix & re-run, ≤ 3 attempts) vs. **unconsidered use case** (pause & escalate to user).
+- **Atomic test commit (on phased `task_branch`):** If new or updated tests were written, stage only those test files and create one focused `test(<scope>): ...` Conventional Commit (skip if zero files changed) before handing off to [`review`](../review/SKILL.md).
 - Output the compact **Invariant & Probe Matrix** from [`adversarial-testing.md`](./references/adversarial-testing.md) before handing off to [`review`](../review/SKILL.md).
 
 ## Quality Gates

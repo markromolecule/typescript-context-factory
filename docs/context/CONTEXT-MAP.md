@@ -33,6 +33,7 @@ updated: 2026-12-21
 | `ADR-0014` | Dedicated `pr-agent` and Zero-Script Automated PR/CI Verification Loop in `ship`           | `accepted`   | [`ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md`](../adr/ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md)                         | `agent-driven-ship-workflow`                |
 | `ADR-0015` | Hybrid External UI/UX Source Routing & Mandatory `DESIGN.md` Grill Contract                | `accepted`   | [`ADR-0015-ui-ux-external-source-routing-and-design-grill.md`](../adr/ADR-0015-ui-ux-external-source-routing-and-design-grill.md)       | `ui-ux-skill-and-design-template`           |
 | `ADR-0016` | Two-Mode `/ship` Changelog & Opt-In Release Tagging + `.github/AUTOMATION.md` Index        | `accepted`   | [`ADR-0016-ship-changelog-release-tagging-and-github-index.md`](../adr/ADR-0016-ship-changelog-release-tagging-and-github-index.md)     | `ship-changelog-release-and-readme-fix`     |
+| `ADR-0017` | Per-Phase Atomic Commits, Hook-Safe Phase Slicing & Pre-PR Review Gate                     | `accepted`   | [`ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md`](../adr/ADR-0017-per-phase-atomic-commits-and-pre-pr-review-gate.md)     | `per-phase-atomic-commits`                  |
 
 ## Key Codebase Pointers
 

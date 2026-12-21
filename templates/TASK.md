@@ -32,10 +32,10 @@ tags: [task]
 
 ## 3. Phases
 
-| Phase | File                             | Goal              | Depends On | Verification      | Status    |
-| ----- | -------------------------------- | ----------------- | ---------- | ----------------- | --------- |
-| `01`  | [`01-<desc>.md`](./01-<desc>.md) | `<phase outcome>` | `—`        | `<exact command>` | `planned` |
-| `02`  | [`02-<desc>.md`](./02-<desc>.md) | `<phase outcome>` | `01`       | `<exact command>` | `planned` |
+| Phase | File                             | Goal              | Depends On | Verification      | Commit | Status    |
+| ----- | -------------------------------- | ----------------- | ---------- | ----------------- | ------ | --------- |
+| `01`  | [`01-<desc>.md`](./01-<desc>.md) | `<phase outcome>` | `—`        | `<exact command>` | `—`    | `planned` |
+| `02`  | [`02-<desc>.md`](./02-<desc>.md) | `<phase outcome>` | `01`       | `<exact command>` | `—`    | `planned` |
 
 ## 4. Risks & Blockers
 
@@ -45,5 +45,5 @@ tags: [task]
 
 - [ ] Task branch created and verified (`{{task_branch}}`)
 - [ ] User approved phase breakdown before `execute` starts
-- [ ] All phases verified with passing commands (`pnpm typecheck`, `pnpm format:check`, tests)
-- [ ] Ready to open PR from `{{task_branch}}` into `{{target_branch}}`
+- [ ] All phases verified and committed atomically (`pnpm typecheck`, `pnpm format:check`, tests)
+- [ ] Per-phase commits reviewed (Pre-PR Review Gate or explicit auto-ship) and ready for grouped PR into `{{target_branch}}`

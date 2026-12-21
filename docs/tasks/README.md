@@ -30,6 +30,7 @@ Sequential, phased implementation plans (`TASK.md` + `01-*.md` … `0N-*.md`) sc
 | [`014-agent-driven-ship-workflow-2026-12-21/TASK.md`](014-agent-driven-ship-workflow-2026-12-21/TASK.md)                                     | Agent-Driven ship & Automated PR/CI Verification Workflow                         |
 | [`015-ui-ux-skill-and-design-template-2026-12-21/TASK.md`](015-ui-ux-skill-and-design-template-2026-12-21/TASK.md)                           | UI/UX Skill External Source Routing & Anti-Generic DESIGN.md                      |
 | [`016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md`](016-ship-changelog-release-and-readme-fix-2026-12-21/TASK.md)               | Ship Changelog & Opt-In Release Tagging + Root README Fix                         |
+| [`017-per-phase-atomic-commits-2026-12-21/TASK.md`](017-per-phase-atomic-commits-2026-12-21/TASK.md)                                         | Per-Phase Atomic Commits & Grouped PR Workflow                                    |
 
 <!-- factory-index:end -->
 
