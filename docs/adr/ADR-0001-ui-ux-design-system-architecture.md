@@ -2,7 +2,7 @@
 id: ADR-0001
 title: Modular UI/UX Skill Architecture & DESIGN.md Enforcement Contract
 date: 2026-12-17
-status: accepted
+status: superseded # superseded by ADR-0015-ui-ux-external-source-routing-and-design-grill.md
 owner: architect-agent
 featureContext: ../context/ui-ux-agent-design-system-2026-12-17/CONTEXT.md
 ---

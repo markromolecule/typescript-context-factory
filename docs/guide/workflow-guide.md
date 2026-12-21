@@ -28,7 +28,7 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 | `pm-agent`        | [`agents/pm-agent/AGENT.md`](../../agents/pm-agent/AGENT.md)               | Owns `/context` discovery, actors, scope, non-goals, Ready Gate, and doc alignment at `/ship`                                                |
 | `architect-agent` | [`agents/architect-agent/AGENT.md`](../../agents/architect-agent/AGENT.md) | Leads `/grill-with-docs`, `/adr`, `/plan`, `/execute`, `/test`, `/review`, and `/refactor`; collaborates with `pr-agent` on `/ship` fixes    |
 | `pr-agent`        | [`agents/pr-agent/AGENT.md`](../../agents/pr-agent/AGENT.md)               | Owns zero-script `/ship`: `templates/PR.md` PRs, native `git`/`gh` CI/CD watch & bounded fix loop (≤ 3), review triage, and Merge-Ready gate |
-| `ui-ux-agent`     | [`agents/ui-ux-agent/AGENT.md`](../../agents/ui-ux-agent/AGENT.md)         | Owns `/ui-ux`, mood-board audits, repo-root `DESIGN.md` creation, and anti-slop UI reviews                                                   |
+| `ui-ux-agent`     | [`agents/ui-ux-agent/AGENT.md`](../../agents/ui-ux-agent/AGENT.md)         | Owns `/ui-ux`, mood-board audits, canonical source routing, interactive Design Grill, repo-root `DESIGN.md`, and anti-generic UX reviews     |
 | `db-agent`        | [`agents/db-agent/AGENT.md`](../../agents/db-agent/AGENT.md)               | Specialist consultant for hybrid Prisma ORM + Kysely boundaries, migrations, pagination, and ESR indexes                                     |
 | `devops-agent`    | [`agents/devops-agent/AGENT.md`](../../agents/devops-agent/AGENT.md)       | Specialist consultant for CI/CD, secrets/env hygiene, release workflows, and deploy readiness                                                |
 
@@ -48,13 +48,13 @@ See the full handoff contract in [`skills/productivity/context/references/handof
 
 ### Engineering & Craft ([`skills/engineering/`](../../skills/engineering/README.md))
 
-| Skill                                                                   | When to Invoke                                                | Output / Guarantee                                                                                                 |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md) | Triggered automatically by `/context`                         | Stop-and-wait Q&A sharpening `CONTEXT.md` (`grill_status: completed`) + optional `glossary.md`                     |
-| [`/test`](../../skills/engineering/test/SKILL.md)                       | Auto-chains after Phase N (or standalone)                     | Targeted affected-module & adversarial E2E tests (never weaken failing assertions)                                 |
-| [`/review`](../../skills/engineering/review/SKILL.md)                   | Auto-chains after `/test` (or standalone)                     | Holistic diff audit for bugs, `rules/typescript/`, `principles/`, README/API docs, and `DESIGN.md` with auto-fixes |
-| [`/refactor`](../../skills/engineering/refactor/SKILL.md)               | Modularizing controllers, services, DB layers, hooks, or UI   | Clean, contract-preserving extraction aligned with `rules/typescript/` & `principles/`                             |
-| [`/ui-ux`](../../skills/engineering/ui-ux/SKILL.md)                     | Auditing mood boards, setting up `DESIGN.md`, or reviewing UI | Repo-root `DESIGN.md` + four-pillar anti-slop web/mobile review                                                    |
+| Skill                                                                   | When to Invoke                                              | Output / Guarantee                                                                                                 |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [`/grill-with-docs`](../../skills/engineering/grill-with-docs/SKILL.md) | Triggered automatically by `/context`                       | Stop-and-wait Q&A sharpening `CONTEXT.md` (`grill_status: completed`) + optional `glossary.md`                     |
+| [`/test`](../../skills/engineering/test/SKILL.md)                       | Auto-chains after Phase N (or standalone)                   | Targeted affected-module & adversarial E2E tests (never weaken failing assertions)                                 |
+| [`/review`](../../skills/engineering/review/SKILL.md)                   | Auto-chains after `/test` (or standalone)                   | Holistic diff audit for bugs, `rules/typescript/`, `principles/`, README/API docs, and `DESIGN.md` with auto-fixes |
+| [`/refactor`](../../skills/engineering/refactor/SKILL.md)               | Modularizing controllers, services, DB layers, hooks, or UI | Clean, contract-preserving extraction aligned with `rules/typescript/` & `principles/`                             |
+| [`/ui-ux`](../../skills/engineering/ui-ux/SKILL.md)                     | Auditing mood boards, grilling `DESIGN.md`, or reviewing UI | Canonical external UI/UX source routing + grilled repo-root `DESIGN.md` + anti-generic UX review                   |
 
 ---
 
