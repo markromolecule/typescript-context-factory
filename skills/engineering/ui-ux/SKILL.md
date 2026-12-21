@@ -1,58 +1,64 @@
 ---
 name: ui-ux
-description: Audit user mood boards as a pre-requisite, create or maintain repo-root DESIGN.md from templates/DESIGN.md, and enforce anti-slop web/mobile UI craftsmanship across emil-design-eng, apple-design, better-ui, and ui-ux-pro-max (/ui-ux, [UI-UX]).
+description: Audit mood boards, consult canonical external UI/UX sources (emilkowalski/apple-design, nextlevelbuilder/ui-ux-pro-max, live Apple HIG Markdown), grill layout and chrome choices, author repo-root DESIGN.md, and enforce anti-generic web/mobile craft (/ui-ux, [UI-UX]).
 compatibility: Requires templates/DESIGN.md and rules/typescript/ui/frontend.md
-tags: [ui-ux, design-system, frontend, mobile, anti-slop]
+tags: [ui-ux, design-system, frontend, mobile, anti-slop, design-grill]
 ---
 
-# UI/UX Design System & Anti-Slop Craftsmanship
+# UI/UX Design System, Source Routing & Anti-Generic Craft
 
-Establish a mood-board-grounded `DESIGN.md` at the user's repository root and enforce consistent, high-craft web and mobile UI implementation across every styling and component task.
+Establish a mood-board-grounded, **grill-verified** repo-root `DESIGN.md` backed by canonical upstream design sources and enforce non-generic web/mobile UI craftsmanship on every styling, layout, and component task.
 
 ## Agent Role Ownership
 
-- **Primary Owner:** [`ui-ux-agent`](../../../agents/ui-ux-agent/AGENT.md) (mood board audit, `DESIGN.md` authorship, design engineering reviews, anti-slop enforcement).
+- **Primary Owner:** [`ui-ux-agent`](../../../agents/ui-ux-agent/AGENT.md) (mood board audit, Design Grill, `DESIGN.md` authorship, external source routing, anti-generic UX reviews).
 - **Governing Rule:** [`rules/typescript/ui/frontend.md`](../../../rules/typescript/ui/frontend.md).
 
-## Four Craft Pillars (Load on Demand)
+## Modular References (Load on Demand)
 
-| Pillar                                                  | Primary Focus                                                                           |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| [`emil-design-eng.md`](./references/emil-design-eng.md) | Animation decision framework, <300ms curves, interruptible transitions, origin-aware UI |
-| [`apple-design.md`](./references/apple-design.md)       | Apple HIG clarity, spring physics, concentric radii, optical alignment, mobile targets  |
-| [`better-ui.md`](./references/better-ui.md)             | Hairline borders, layered shadows, `tabular-nums`, explicit states, layout rhythm       |
-| [`ui-ux-pro-max.md`](./references/ui-ux-pro-max.md)     | Structured `DESIGN.md` tokens, design dials, WCAG AA/AAA, SVG-only icons, CLS hygiene   |
+| Reference                                                       | Purpose                                                                                                             |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| [`external-sources.md`](./references/external-sources.md)       | Resolution router for `apple-design`, `ui-ux-pro-max`, live Apple HIG `.md` topic URLs, install cmds, offline floor |
+| [`design-grill-and-ux.md`](./references/design-grill-and-ux.md) | Mandatory `⏸` Design Grill protocol, anti-card-soup & chrome/footer playbook, tactile craft checks, audit table     |
 
 ## Procedure
 
 ### 1. Mood Board Pre-Requisite Gate (Mandatory Before `DESIGN.md`)
 
-- Before creating or redefining a visual system, check for user mood boards in:
-  1. Repo paths: `docs/design/moodboard/`, `design/moodboard/`, or mood board links inside `docs/context/`.
+- Check for user mood boards in:
+  1. Repo paths: `docs/design/moodboard/`, `design/moodboard/`, or visual references linked in `docs/context/`.
   2. Conversation inputs: attached images, screenshots, Figma links, or reference URLs.
-- Extract concrete visual cues from the mood board: palette temperature, neutral tint, typographic personality, density, corner radius character, surface elevation/materials, and motion feel.
-- **If no mood board is found:** Pause and ask the user to share mood board files, screenshots, Figma links, or reference sites before drafting `DESIGN.md`. Only proceed from a written brief or archetype if the user explicitly confirms they have no mood board and opts in.
+- Extract concrete visual cues: palette temperature, neutral tint, typographic personality, density, layout character, surface materials, and motion feel.
+- **If no mood board is found:** Pause and ask for mood board files, screenshots, Figma links, or reference sites before drafting `DESIGN.md`. Only proceed from a written brief if the user explicitly confirms they have none.
 
-### 2. Create or Update Repo-Root `DESIGN.md`
+### 2. Resolve Canonical External Sources
 
-- Scaffold repo-root `DESIGN.md` from [`templates/DESIGN.md`](../../../templates/DESIGN.md).
-- Populate every section with concrete values derived from the mood board: Design Dials, Primitive/Semantic/Component color tokens (Light + Dark), Web + Mobile typography scale, 4px/8px spacing & safe areas, concentric radii, shadows/materials, motion/spring tokens, component state contracts, and anti-slop rules.
-- Verify WCAG AA contrast (≥ 4.5:1 body, ≥ 3:1 large/UI) and present `DESIGN.md` for user approval before component implementation.
+- Follow [`external-sources.md`](./references/external-sources.md) in strict order:
+  1. Check locally installed `apple-design` and `ui-ux-pro-max` skills first (use `ui-ux-pro-max`'s local search CLI when installed).
+  2. Fetch targeted live Apple HIG `.md` topic URLs from `https://developer.apple.com/design/human-interface-guidelines.md` (e.g., `layout.md`, `navigation-and-search.md`, `materials.md`, `typography.md`).
+  3. If upstream skills are missing locally, reference their canonical `ui-skills.com` pages when online and offer the `npx skills add` install commands; if offline, apply the non-negotiable floor and state which source was unavailable.
 
-### 3. Enforce Read-First Discipline on Every Styling / Component Task
+### 3. Run Mandatory Interactive Design Grill (`⏸` Stop & Wait)
 
-- Whenever creating, styling, or modifying any web or mobile component, screen, or stylesheet:
-  1. **Read repo-root `DESIGN.md` first** — treat it as the single source of truth for fonts, sizes, colors, spacing, radii, shadows, and motion.
-  2. **If `DESIGN.md` is missing**, stop and ask to run Steps 1–2 (mood board gate → `DESIGN.md`) instead of improvising styles.
-  3. **Use semantic tokens only** — never hardcode hex values, arbitrary spacing, raw `ease-in` / `scale(0)` entrances, or unapproved fonts; propose adding missing tokens to `DESIGN.md` first.
-  4. **Consult the relevant craft pillar reference(s)** above for animations, overlays, mobile ergonomics, visual polish, and accessibility.
+- Follow [`design-grill-and-ux.md`](./references/design-grill-and-ux.md) to grill the user (1–3 focused questions per turn, stopping to wait for replies) across: product archetype & primary action, page composition & Card Discipline (no card soup), navigation/header/footer paradigm, Design Dials, and explicit Design Anti-Goals.
+- Never self-answer open UX decisions. Skip grilling **only** on explicit user opt-out (`grill_status: user-opted-out`).
 
-### 4. Anti-Slop Review & Polish (`Before | After | Why`)
+### 4. Author or Update Repo-Root `DESIGN.md` & Confirm (`⏸`)
 
-- When reviewing existing UI code or finishing a component, audit against all four pillars and report micro-improvements in a concise `Before | After | Why` table referencing exact `DESIGN.md` tokens and craft rules.
+- Scaffold repo-root `DESIGN.md` from [`templates/DESIGN.md`](../../../templates/DESIGN.md) with `status: approved` (after confirmation) and `grill_status: completed | user-opted-out`.
+- Populate every section with concrete, product-specific decisions: Visual Direction, **UX Architecture & Page Composition Grammar** (Card Discipline + Page Archetype Map), **Navigation, Chrome & Footer Architecture**, Color Tokens (WCAG AA verified), Typography, Layout/Radii/Elevation, Motion & States, **Design Anti-Goals**, and Anti-Slop Rejection Gate.
+- **Pause and present `DESIGN.md` for explicit user approval** before component implementation.
+
+### 5. Enforce Read-First Discipline & Anti-Generic Review
+
+- Before creating, styling, or editing any web/mobile screen, layout, or component:
+  1. **Read repo-root `DESIGN.md` first** — follow its layout grammar, chrome rules, anti-goals, and semantic tokens strictly.
+  2. **If `DESIGN.md` is missing or unapproved**, stop and run Steps 1–4 instead of improvising styles or generic templates.
+  3. **Audit finished UI** against `DESIGN.md`, [`design-grill-and-ux.md`](./references/design-grill-and-ux.md), and resolved canonical sources; report improvements in a concise `Before | After | Why` table.
 
 ## Quality Gates
 
-- Mood board pre-requisite verified (or explicit user opt-in recorded in `DESIGN.md` Section 1).
-- Repo-root `DESIGN.md` exists, matches `templates/DESIGN.md` structure, and covers both web and mobile tokens where applicable.
-- Zero generic AI clichés (raw `#0000FF`, untouched Tailwind defaults, neon glows, generic `rounded-lg shadow-md` cards, emojis as icons, missing focus rings, or sluggish >300ms animations).
+- Mood board pre-requisite verified (or explicit opt-in recorded) and Design Grill completed (`grill_status: completed | user-opted-out`).
+- Canonical upstream sources resolved cleanly without stale paraphrased clones.
+- Repo-root `DESIGN.md` defines explicit page layout grammar, Card Discipline, navigation/footer policy, Design Anti-Goals, and semantic tokens.
+- Zero generic AI UX clichés (card soup, boilerplate 4-column footers/navbars, raw `#0000FF`/`blue-500`, purple-gradient heroes, neon glows, emojis as icons, missing focus rings, or `>300ms`/`ease-in`/`scale(0)` motion).

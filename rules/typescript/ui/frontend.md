@@ -20,17 +20,18 @@ This rule defines the core guidelines for frontend styling. It replaces generic 
 
 ## Mandatory `DESIGN.md` Read-First Contract
 
-- **Check repo-root `DESIGN.md` before any styling or component edit:** Every task that creates, styles, or modifies UI components, screens, layouts, or stylesheets MUST read the repository's root `DESIGN.md` first and use its declared tokens, typography scale, spacing grid, radii, elevation, and motion curves.
+- **Check repo-root `DESIGN.md` before any styling or component edit:** Every task that creates, styles, or modifies UI screens, layouts, components, or stylesheets MUST read an approved repo-root `DESIGN.md` (`status: approved`, `grill_status: completed | user-opted-out`) first and enforce its **UX Architecture** (layout paradigm, Card Discipline, navigation/footer policy, Design Anti-Goals) alongside its declared semantic tokens.
 - **No ad-hoc token invention:** Never hardcode raw hex values, arbitrary spacing, or unapproved font stacks when `DESIGN.md` defines semantic tokens. If a required token is missing, propose adding it to `DESIGN.md` first.
-- **Missing `DESIGN.md` fallback:** If the repository has no root `DESIGN.md`, pause and instruct the user to run the `ui-ux` skill (checking mood boards first) and scaffold from `templates/DESIGN.md` before inventing a visual system.
-- **Four-pillar anti-slop discipline:** Align all UI craft with `emil-design-eng` (snappy interruptible motion, origin-aware overlays, tactile press feedback), `apple-design` (concentric radii, optical alignment, spring physics, mobile safe areas and 44×44pt targets), `better-ui` (hairline borders, layered shadows, `tabular-nums`, explicit interactive states), and `ui-ux-pro-max` (WCAG AA contrast, SVG-only iconography, CLS stability, structured design tokens).
+- **Missing or ungrilled `DESIGN.md` fallback:** If the repository has no approved root `DESIGN.md`, pause and instruct the user to run the `ui-ux` skill (Mood Board → canonical external sources → mandatory `⏸` Design Grill → `DESIGN.md`) scaffolded from `templates/DESIGN.md` before inventing a visual system.
+- **Canonical source & anti-generic discipline:** Ground layout, motion, materials, and accessibility in the canonical upstream sources routed by `ui-ux` (`emilkowalski/apple-design`, `nextlevelbuilder/ui-ux-pro-max`, and live Apple HIG Markdown) rather than generic LLM templates—prioritizing content-first deference, whitespace/hairline dividers over boxed card soup, concentric radii, interruptible `<300ms` transitions/springs, `tabular-nums`, WCAG AA contrast, SVG-only iconography, and `CLS < 0.1`.
 
 ## Anti-Patterns to Avoid
 
-- **Oversaturated blues & AI clichés** — no raw/default blue accents (`#0000ff`, untouched Tailwind `blue-500`), purple-gradient hero clichés, or emojis used as UI icons; use curated palette tokens and vector SVG icons.
+- **Card soup & box-in-a-box layouts** — never wrap every page section, KPI row, form, or prose block in generic `bg-white rounded-lg shadow-md p-6` cards; use whitespace, alignment, typographic hierarchy, hairline translucent dividers, and subtle surface stepping (max 3 tiers) first, reserving cards strictly for discrete, heterogeneous, or clickable peer items.
+- **Generic boilerplate headers, footers & heroes** — never slap a 6-link centered marketing navbar, oversized welcome banner, or bloated 4-column link-farm footer onto an app workspace; keep chrome quiet and context-aware with at most one primary action per surface.
+- **Oversaturated blues & AI clichés** — no raw/default blue accents (`#0000ff`, untouched Tailwind `blue-500`), purple-gradient hero clichés, decorative badge spam above every heading, or emojis used as UI icons; use curated palette tokens and a single vector SVG icon family.
 - **Neon button glows** — no bright drop-shadows or glow effects on interactive elements.
-- **Generic template cards** — no unstyled default "card" boilerplate (white box, `rounded-lg`, `shadow-md`, nothing else distinguishing it); use hairline translucent borders, layered shadows, and concentric radii (`outerRadius = innerRadius + padding`).
-- **Decorative or sluggish animation** — no looping, bouncing, or attention-seeking motion; never use `ease-in` or `scale(0)` on UI entrances, and keep standard UI transitions under `300ms`.
+- **Decorative or sluggish animation** — no looping, bouncing, or attention-seeking motion; never animate routine high-frequency actions, never use `ease-in` or `scale(0)` on UI entrances, and keep standard UI transitions under `300ms`.
 - **Missing focus rings** — never remove keyboard focus indicators (`outline: none`) without providing a high-contrast `:focus-visible` replacement.
 
 ## Typography

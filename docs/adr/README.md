@@ -28,6 +28,7 @@ Compact, user-approved 1-3-1 records capturing material, hard-to-reverse archite
 | [`ADR-0012-single-source-agents-and-graph-sync.md`](ADR-0012-single-source-agents-and-graph-sync.md)                             | Single-Source Agents, Deduplicated Indexes, and Automated Graph Sync                                  |
 | [`ADR-0013-context-map-archival-and-scoped-routing.md`](ADR-0013-context-map-archival-and-scoped-routing.md)                     | Context Map Archival Lifecycle, Unified TS Rules, and Precision Routing                               |
 | [`ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md`](ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md)                         | Dedicated pr-agent and Zero-Script Automated PR/CI Verification Loop in ship                          |
+| [`ADR-0015-ui-ux-external-source-routing-and-design-grill.md`](ADR-0015-ui-ux-external-source-routing-and-design-grill.md)       | Hybrid External UI/UX Source Routing & Mandatory DESIGN.md Grill Contract                             |
 
 <!-- factory-index:end -->
 

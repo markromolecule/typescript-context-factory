@@ -69,7 +69,7 @@ Every folder in `typescript-context-factory` plays one clear role and is explici
 
 For the rationale behind major design choices, see the accepted ADRs in [`docs/adr/README.md`](../adr/README.md):
 
-- [`ADR-0001`](../adr/ADR-0001-ui-ux-design-system-architecture.md) — Modular UI/UX skill & `DESIGN.md` enforcement
+- [`ADR-0001`](../adr/ADR-0001-ui-ux-design-system-architecture.md) — Modular UI/UX skill & `DESIGN.md` enforcement _(superseded by `ADR-0015`)_
 - [`ADR-0002`](../adr/ADR-0002-workflow-grill-gates-and-agent-alignment.md) — Mandatory grill stop-gates & agent alignment
 - [`ADR-0003`](../adr/ADR-0003-scripts-automation-and-cli-removal.md) — Zero-build native TypeScript `scripts/` & daily CI
 - [`ADR-0004`](../adr/ADR-0004-autonomous-post-plan-delivery-pipeline.md) — Autonomous post-plan delivery (`execute → test → review → ship`)
@@ -83,6 +83,7 @@ For the rationale behind major design choices, see the accepted ADRs in [`docs/a
 - [`ADR-0012`](../adr/ADR-0012-single-source-agents-and-graph-sync.md) — Single-source `AGENT.md`, deduplicated README indexes & automated graph sync
 - [`ADR-0013`](../adr/ADR-0013-context-map-archival-and-scoped-routing.md) — `CONTEXT-MAP.md` + `ARCHIVE.md` lifecycle, unified TS rules & precision routing
 - [`ADR-0014`](../adr/ADR-0014-pr-agent-and-zero-script-ship-ci-loop.md) — Dedicated `pr-agent`, `templates/PR.md` & zero-script automated PR/CI verification loop in `ship`
+- [`ADR-0015`](../adr/ADR-0015-ui-ux-external-source-routing-and-design-grill.md) — Hybrid external UI/UX source router (`apple-design`, `ui-ux-pro-max`, live Apple HIG `.md`) & mandatory `DESIGN.md` grill contract
 
 ---
 
