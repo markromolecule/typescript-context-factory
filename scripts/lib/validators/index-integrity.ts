@@ -7,6 +7,7 @@ import {
 } from "../loaders/document-discovery.ts";
 import { collectIndexTargets } from "../loaders/index-targets.ts";
 import type { DocumentValidationResult } from "../types/validation.ts";
+import { pathExists } from "../utils/fs.ts";
 import { checkContextMapIntegrity } from "./context-map-integrity.ts";
 import {
   checkGuideLinks,
@@ -70,12 +71,51 @@ function checkReadmeCoversTargets(
   }
 }
 
+function ensureRootDoc(
+  documents: DocumentValidationResult[],
+  docsByPath: Map<string, DocumentValidationResult>,
+): DocumentValidationResult {
+  const existing = docsByPath.get("README.md");
+  if (existing !== undefined) {
+    return existing;
+  }
+  const created: DocumentValidationResult = {
+    filePath: "README.md",
+    kind: "index",
+    schemaPath: `${SCHEMAS_DIR}/index.schema.json`,
+    valid: false,
+    findings: [],
+  };
+  documents.push(created);
+  docsByPath.set("README.md", created);
+  return created;
+}
+
+// Rejects `.github/README.md` because GitHub gives it precedence over root
+// `README.md` on the repository homepage (`ADR-0016`).
+export async function checkForbiddenGithubReadme(
+  rootDir: string,
+  documents: DocumentValidationResult[],
+  docsByPath: Map<string, DocumentValidationResult>,
+): Promise<void> {
+  const forbiddenRel = `${FACTORY_LAYOUT.roots.github}/README.md`;
+  if (
+    docsByPath.has(forbiddenRel) ||
+    (await pathExists(path.resolve(rootDir, forbiddenRel)))
+  ) {
+    recordValidationFinding(
+      ensureRootDoc(documents, docsByPath),
+      "/github-readme",
+      `Forbidden "${forbiddenRel}" shadows root "README.md" on GitHub; use "${FACTORY_LAYOUT.roots.githubIndex}" instead.`,
+    );
+  }
+}
+
 async function checkRequiredIndexReadmes(
   rootDir: string,
   documents: DocumentValidationResult[],
   docsByPath: Map<string, DocumentValidationResult>,
 ): Promise<void> {
-  let rootDoc = docsByPath.get("README.md");
   const required = new Set<string>(REQUIRED_INDEX_READMES);
 
   for (const tsDomain of await listImmediateSubdirectories(
@@ -92,19 +132,8 @@ async function checkRequiredIndexReadmes(
 
   for (const requiredReadme of [...required].sort()) {
     if (!docsByPath.has(requiredReadme)) {
-      if (rootDoc === undefined) {
-        rootDoc = {
-          filePath: "README.md",
-          kind: "index",
-          schemaPath: `${SCHEMAS_DIR}/index.schema.json`,
-          valid: false,
-          findings: [],
-        };
-        documents.push(rootDoc);
-        docsByPath.set("README.md", rootDoc);
-      }
       recordValidationFinding(
-        rootDoc,
+        ensureRootDoc(documents, docsByPath),
         "/completeness",
         `Missing required directory index "${requiredReadme}".`,
       );
@@ -114,8 +143,8 @@ async function checkRequiredIndexReadmes(
 
 /**
  * Enforces repository-wide index completeness, required category-hub presence,
- * `docs/guide/*.md` link health, `CONTEXT-MAP.md` single-source coverage, and
- * root agent instruction file link health.
+ * `.github/README.md` shadowing protection, `docs/guide/*.md` link health,
+ * `CONTEXT-MAP.md` single-source coverage, and root agent instruction file link health.
  */
 export async function validateIndexGraph(
   rootDir: string,
@@ -124,6 +153,7 @@ export async function validateIndexGraph(
 ): Promise<void> {
   const docsByPath = new Map(documents.map((doc) => [doc.filePath, doc]));
 
+  await checkForbiddenGithubReadme(rootDir, documents, docsByPath);
   await checkRequiredIndexReadmes(rootDir, documents, docsByPath);
 
   const expectedTargetsByIndex = await collectIndexTargets(rootDir);

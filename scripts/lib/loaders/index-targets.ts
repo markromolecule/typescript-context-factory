@@ -23,7 +23,7 @@ export async function collectIndexTargets(
   add(roots.readme, [
     roots.agents,
     roots.evals,
-    roots.github,
+    roots.githubIndex,
     roots.principles,
     roots.rules,
     roots.skills,
@@ -63,7 +63,7 @@ export async function collectIndexTargets(
   if (await pathExists(dependabotPath)) {
     githubTargets.push(`${roots.github}/dependabot.yaml`);
   }
-  add(`${roots.github}/README.md`, githubTargets);
+  add(roots.githubIndex, githubTargets);
 
   const principleFiles = await listFlatMarkdownFiles(
     path.resolve(rootDir, roots.principles),

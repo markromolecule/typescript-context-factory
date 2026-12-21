@@ -12,6 +12,7 @@ export const FACTORY_LAYOUT = {
     scripts: "scripts",
     readme: "README.md",
     github: ".github",
+    githubIndex: ".github/AUTOMATION.md",
   },
   generatedSkillTargets: {
     codex: ".agents/skills",
@@ -38,6 +39,7 @@ export const FACTORY_LAYOUT = {
     "skills",
     "templates",
     "package.json",
+    "CHANGELOG.md",
     "README.md",
   ],
 } as const;

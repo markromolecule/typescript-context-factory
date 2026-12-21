@@ -1,4 +1,4 @@
 interface:
   display_name: "Ship"
-  short_description: "Zero-script pr-agent delivery: docs, Conventional Commits, templates/PR.md PR, bounded CI/review fix loop, and Merge-Ready handoff"
-  default_prompt: "Use $ship (owned by pr-agent) to sync host-first docs, run local preflight checks, audit Conventional Commits, push to origin/<task_branch>, open/update a PR using templates/PR.md, watch and iterate on CI/CD and actionable PR reviews (<= 3 cycles) via native git/gh CLI, and stop at Merge-Ready."
+  short_description: "Zero-script pr-agent delivery: CHANGELOG.md ([Unreleased]), PR & CI/review loop, Merge-Ready handoff, and opt-in gated release tags"
+  default_prompt: "Use $ship (owned by pr-agent) to document user-facing changes in CHANGELOG.md ([Unreleased]), sync host-first docs, run local preflight checks, push Conventional Commits, open/update a PR using templates/PR.md, watch and iterate on CI/CD and PR reviews (<= 3 cycles), and stop at Merge-Ready without auto-tagging (run release tagging only on explicit opt-in)."

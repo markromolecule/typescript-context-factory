@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { FACTORY_LAYOUT } from "../config/layout.ts";
 import { collectIndexTargets } from "../loaders/index-targets.ts";
 import { parseMarkdownFrontmatter } from "../parsers/frontmatter.ts";
 import { replaceGeneratedIndexBlock } from "../utils/marked-index.ts";
@@ -119,7 +120,11 @@ function summarizeFileContent(targetRel: string, raw: string): string {
       }
       const title = getStringField(parsed.data, "title");
       const firstLine = firstMarkdownProseLine(parsed.body);
-      if (targetRel.endsWith("/README.md") && firstLine !== undefined) {
+      if (
+        (targetRel.endsWith("/README.md") ||
+          targetRel === FACTORY_LAYOUT.roots.githubIndex) &&
+        firstLine !== undefined
+      ) {
         return firstLine;
       }
       if (title !== undefined && title.length > 0) {

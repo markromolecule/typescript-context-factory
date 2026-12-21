@@ -158,6 +158,34 @@ test("renderIndexTable strips embedded relative Markdown links and escapes pipes
     ]);
     assert.match(tsTable, /Real module summary\./);
     assert.doesNotMatch(tsTable, /src\/\*\*/);
+
+    await mkdir(path.join(rootDir, ".github"), { recursive: true });
+    await writeFile(
+      path.join(rootDir, ".github/AUTOMATION.md"),
+      [
+        "---",
+        "title: GitHub Automation & CI Index",
+        "type: index",
+        "---",
+        "",
+        "# GitHub Automation",
+        "",
+        "Automated CI/CD and release workflows for this repository.",
+        "",
+      ].join("\n"),
+      "utf8",
+    );
+    const rootTable = await renderIndexTable(rootDir, "README.md", [
+      ".github/AUTOMATION.md",
+    ]);
+    assert.match(
+      rootTable,
+      /\[`\.github\/AUTOMATION\.md`\]\(\.github\/AUTOMATION\.md\)/,
+    );
+    assert.match(
+      rootTable,
+      /Automated CI\/CD and release workflows for this repository\./,
+    );
   } finally {
     await rm(rootDir, { recursive: true, force: true });
   }

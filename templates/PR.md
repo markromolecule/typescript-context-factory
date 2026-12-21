@@ -29,6 +29,7 @@
 
 ## Docs, Risks & Rollback
 
+- **Changelog (`CHANGELOG.md`):** `<Updated under ## [Unreleased] (Added/Changed/Fixed/...) or N/A (trivial formatting/typo-only chore)>`
 - **Docs Updated:** `<API OpenAPI/Scalar, docs/api/, docs/features/, READMEs, or None (internal refactor)>`
 - **Risks / Migrations / Env:** `<schema migrations, new env vars, breaking changes, or None>`
 - **Rollback Plan:** `<git revert / deployment rollback step>`
@@ -36,6 +37,7 @@
 ## Merge-Readiness Checklist
 
 - [ ] Branch isolated (`HEAD === task_branch !== main`) with zero secrets, `.env` files, or stray edits
+- [ ] User-facing changes documented in `CHANGELOG.md` under `## [Unreleased]` (no release tag created or pushed)
 - [ ] Every commit subject and PR title conforms to Conventional Commits (`rules/global/git-commit.md`)
 - [ ] Local checks (typecheck, lint/format, tests, build) passed prior to push
 - [ ] All required GitHub Actions CI/CD & PR checks passed (`gh pr checks`)

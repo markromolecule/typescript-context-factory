@@ -18,7 +18,7 @@ From the **root of your TypeScript project** (requires Git, Node.js `>= 22.18.0`
 
 ```bash
 # 1. Add typescript-context-factory as a top-level Git submodule
-git submodule add https://github.com/markromolecule/typescript-context-factory.git .context-factory
+git submodule add https://github.com/markromolecule/typescript-context-harness.git .context-factory
 git submodule update --init --recursive
 
 # 2. Install submodule dependencies (zero build step)
@@ -32,7 +32,7 @@ git add .gitmodules .context-factory
 git commit -m "chore: add typescript-context-factory submodule"
 ```
 
-> **Start building:** Invoke `/context` in your AI client to run the guided workflow. See the [**Developer Guides Hub**](docs/guide/README.md) and [**Submodule Setup Guide**](docs/guide/submodule-setup.md) for teammate cloning, host `AGENTS.md`/`CLAUDE.md` wiring, updates, and troubleshooting.
+> **Start building:** Invoke `/context` in your AI client to run the guided workflow. See the [**Developer Guides Hub**](docs/guide/README.md), [**Submodule Setup Guide**](docs/guide/submodule-setup.md), and [**Changelog**](CHANGELOG.md) for teammate cloning, host `AGENTS.md`/`CLAUDE.md` wiring, updates, and release history.
 
 ---
 
@@ -40,10 +40,11 @@ git commit -m "chore: add typescript-context-factory submodule"
 
 ```text
 Pre-Plan (Interactive ⏸):  /context ──► /grill-with-docs ⏸ ──► /adr ⏸ ──► /context (ready ⏸) ──► /plan ⏸
-Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /review ──► /ship (pr-agent: docs + PR + CI/review loop → Merge-Ready)
+Post-Plan (Autonomous):    /execute (Phase 01 → N) ──► /test ──► /review ──► /ship (pr-agent: CHANGELOG [Unreleased] + docs + PR + CI/review loop → Merge-Ready)
+Opt-In Release (Gated ⏸):  /ship release vX.Y.Z (promote CHANGELOG → sync version → annotated Git tag → ⏸ confirm before tag push)
 ```
 
-Interactive pre-plan checkpoints align scope and architecture decisions upfront; approving `TASK.md` launches continuous autonomous delivery on an isolated task branch. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
+Interactive pre-plan checkpoints align scope and architecture decisions upfront; approving `TASK.md` launches continuous autonomous delivery on an isolated task branch. Every shipped PR records user-facing changes under `## [Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) without prematurely firing release pipelines; Git release tags (`vX.Y.Z`) are cut only via explicit opt-in. Read the full details in [`docs/guide/workflow-guide.md`](docs/guide/workflow-guide.md).
 
 ---
 
@@ -59,19 +60,19 @@ principles/ ◄──bi-link──► rules/ (global + TS domains) ──► age
 
 <!-- factory-index:start -->
 
-| Entry                      | Summary                                                                                                                                                                                                                                                                                          |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`.github`](.github)       | Automated CI/CD, PR hygiene, dependency updates, security scanning, and scheduled maintenance workflows that keep the TypeScript Context Factory validated and healthy.                                                                                                                          |
-| [`agents`](agents)         | Role-specific, single-source agent definitions (`agents/<agent-name>/AGENT.md`), validated by `schemas/agent.schema.json` and `agent-integrity.ts` (`ADR-0012`).                                                                                                                                 |
-| [`docs`](docs)             | Guides, architecture decisions, feature discovery briefs, and phased execution plans for the TypeScript Context Factory.                                                                                                                                                                         |
-| [`docs/guide`](docs/guide) | Step-by-step onboarding and operational guides for mounting `typescript-context-factory` as a top-level Git submodule in your TypeScript repository, syncing skills to your AI tools, and running the full delivery workflow.                                                                    |
-| [`evals`](evals)           | Evaluation suites, fixtures, and rubrics verifying that rules, principles, skills, and agents reliably uphold pre-plan gates and post-plan autonomous delivery standards.                                                                                                                        |
-| [`principles`](principles) | Canonical software architecture and clean-code principles that anchor every TypeScript rule, code review, and refactor in this factory. Each principle tracks freshness (`created`, `lastVerified`, `reviewAfter`) and is bidirectionally synced with `rules/typescript/` via `sync-indexes.ts`. |
-| [`rules`](rules)           | Modular Markdown rules that translate canonical engineering principles into concrete, scope-targeted TypeScript and delivery standards for AI coding agents and engineers.                                                                                                                       |
-| [`schemas`](schemas)       | Draft 2020-12 JSON Schemas used by `scripts/validate.ts` (via Ajv) to enforce strict frontmatter and fixture contracts across every context document in the repository.                                                                                                                          |
-| [`scripts`](scripts)       | Zero-build native TypeScript maintenance, routing, sync, and gate scripts executed directly by Node.js (`>= 22.18.0`), type-checked via `pnpm typecheck`, and unit-tested via `pnpm test` (`node --test`). See `ADR-0003`, `ADR-0008`, and `ADR-0012`.                                           |
-| [`skills`](skills)         | Canonical, token-efficient agent skills (each `SKILL.md` ≤ 120 lines) exported as flat skill folders with rewritten portable links into AI clients via `scripts/sync-skills.ts`.                                                                                                                 |
-| [`templates`](templates)   | Starter Markdown templates for context briefs, ADRs, phased task plans, design systems, Pull Requests, and pre-ship feature/API documentation. Every template enforces strict token budgets so agents read pointers instead of prose walls.                                                      |
+| Entry                                            | Summary                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`.github/AUTOMATION.md`](.github/AUTOMATION.md) | Automated CI/CD, PR hygiene, dependency updates, security scanning, and scheduled maintenance workflows that keep the TypeScript Context Factory validated and healthy.                                                                                                                          |
+| [`agents`](agents)                               | Role-specific, single-source agent definitions (`agents/<agent-name>/AGENT.md`), validated by `schemas/agent.schema.json` and `agent-integrity.ts` (`ADR-0012`).                                                                                                                                 |
+| [`docs`](docs)                                   | Guides, architecture decisions, feature discovery briefs, and phased execution plans for the TypeScript Context Factory.                                                                                                                                                                         |
+| [`docs/guide`](docs/guide)                       | Step-by-step onboarding and operational guides for mounting `typescript-context-factory` as a top-level Git submodule in your TypeScript repository, syncing skills to your AI tools, and running the full delivery workflow.                                                                    |
+| [`evals`](evals)                                 | Evaluation suites, fixtures, and rubrics verifying that rules, principles, skills, and agents reliably uphold pre-plan gates and post-plan autonomous delivery standards.                                                                                                                        |
+| [`principles`](principles)                       | Canonical software architecture and clean-code principles that anchor every TypeScript rule, code review, and refactor in this factory. Each principle tracks freshness (`created`, `lastVerified`, `reviewAfter`) and is bidirectionally synced with `rules/typescript/` via `sync-indexes.ts`. |
+| [`rules`](rules)                                 | Modular Markdown rules that translate canonical engineering principles into concrete, scope-targeted TypeScript and delivery standards for AI coding agents and engineers.                                                                                                                       |
+| [`schemas`](schemas)                             | Draft 2020-12 JSON Schemas used by `scripts/validate.ts` (via Ajv) to enforce strict frontmatter and fixture contracts across every context document in the repository.                                                                                                                          |
+| [`scripts`](scripts)                             | Zero-build native TypeScript maintenance, routing, sync, and gate scripts executed directly by Node.js (`>= 22.18.0`), type-checked via `pnpm typecheck`, and unit-tested via `pnpm test` (`node --test`). See `ADR-0003`, `ADR-0008`, and `ADR-0012`.                                           |
+| [`skills`](skills)                               | Canonical, token-efficient agent skills (each `SKILL.md` ≤ 120 lines) exported as flat skill folders with rewritten portable links into AI clients via `scripts/sync-skills.ts`.                                                                                                                 |
+| [`templates`](templates)                         | Starter Markdown templates for context briefs, ADRs, phased task plans, design systems, Pull Requests, changelogs, and pre-ship feature/API documentation. Every template enforces strict token budgets so agents read pointers instead of prose walls.                                          |
 
 <!-- factory-index:end -->
 

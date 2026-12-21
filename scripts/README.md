@@ -56,7 +56,7 @@ Zero-build native TypeScript maintenance, routing, sync, and gate scripts execut
 | [`lib/validators/context-map-integrity.ts`](lib/validators/context-map-integrity.ts) | Validates `docs/context/CONTEXT-MAP.md` (active contexts) and optional `docs/context/ARCHIVE.md` (shipped/archived contexts) as the c... |
 | [`lib/validators/cross-references.ts`](lib/validators/cross-references.ts)           | TypeScript script module                                                                                                                 |
 | [`lib/validators/document-validators.ts`](lib/validators/document-validators.ts)     | Tracks bidirectional references collected while validating individual files so graph-level integrity checks can run once all document... |
-| [`lib/validators/index-integrity.ts`](lib/validators/index-integrity.ts)             | Enforces repository-wide index completeness, required category-hub presence, `docs/guide/*.md` link health, `CONTEXT-MAP.md` single-s... |
+| [`lib/validators/index-integrity.ts`](lib/validators/index-integrity.ts)             | Enforces repository-wide index completeness, required category-hub presence, `.github/README.md` shadowing protection,...                |
 | [`lib/validators/principle-rule-links.ts`](lib/validators/principle-rule-links.ts)   | Enforces bidirectional consistency between `principles/` (`appliesTo`) and `rules/typescript/` (`principles`): - Every principle refe... |
 | [`lib/validators/readme-link-integrity.ts`](lib/validators/readme-link-integrity.ts) | Verifies every relative Markdown link inside a single Markdown file resolves to an existing filesystem path and returns all resolved...  |
 | [`lib/validators/schema-validator.ts`](lib/validators/schema-validator.ts)           | Canonical Draft 2020-12 JSON Schema path for each repository document kind.                                                              |
@@ -84,5 +84,5 @@ Zero-build native TypeScript maintenance, routing, sync, and gate scripts execut
 
 - **Root Index:** [Repository Overview](../README.md)
 - **JSON Schemas:** [`schemas/`](../schemas/README.md)
-- **CI & Daily Cron:** [`.github/`](../.github/README.md) (`ci.yml`, `daily-maintenance.yml`)
+- **CI & Daily Cron:** [`.github/AUTOMATION.md`](../.github/AUTOMATION.md) (`ci.yml`, `daily-maintenance.yml`)
 - **Developer Guides:** [`docs/guide/README.md`](../docs/guide/README.md)

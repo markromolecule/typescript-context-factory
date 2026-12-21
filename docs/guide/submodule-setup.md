@@ -17,7 +17,7 @@ Add `typescript-context-factory` as a **Git submodule at the top of your TypeScr
 From the **root of your application repository**, add the factory under `.context-factory/`:
 
 ```bash
-git submodule add https://github.com/markromolecule/typescript-context-factory.git .context-factory
+git submodule add https://github.com/markromolecule/typescript-context-harness.git .context-factory
 git submodule update --init --recursive
 ```
 

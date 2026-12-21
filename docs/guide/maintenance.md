@@ -53,7 +53,7 @@ Because [`index-integrity.ts`](../../scripts/lib/validators/index-integrity.ts) 
 
 ## 3. Automated CI & Scheduled Checks
 
-All repository checks run automatically via [`.github/README.md`](../../.github/README.md):
+All repository checks run automatically via [`.github/AUTOMATION.md`](../../.github/AUTOMATION.md):
 
 - **Push & PR CI ([`ci.yml`](../../.github/workflows/ci.yml)):** Enforces `pnpm format:check`, `pnpm typecheck` (Node 22 & 24), `pnpm test`, and `pnpm validate:strict`.
 - **PR Hygiene ([`pr-checks.yml`](../../.github/workflows/pr-checks.yml)):** Validates Conventional Commit PR titles per [`rules/global/git-commit.md`](../../rules/global/git-commit.md).
